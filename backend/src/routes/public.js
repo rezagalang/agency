@@ -1,0 +1,88 @@
+import { Router } from 'express'
+import { z } from 'zod'
+import crypto from 'node:crypto'
+import { prisma } from '../lib/prisma.js'
+import { httpError } from '../utils/httpError.js'
+
+const router = Router()
+const live = { where: { published: true }, orderBy: { sortOrder: 'asc' } }
+const fmtDate = (d) => new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(d)
+const postCard = (p) => ({ id: p.id, title: p.title, slug: p.slug, category: p.category, date: fmtDate(p.publishedAt), image: p.image })
+
+// Bentuknya sama persis dengan frontend/src/data/homeContent.js
+router.get('/home', async (_req, res) => {
+  const [sections, settings, trust, services, clients, benefits, stats, cases, partners, posts, social, nav] = await Promise.all([
+    prisma.section.findMany({ where: { published: true } }),
+    prisma.setting.findMany(),
+    prisma.trustIndicator.findMany(live),
+    prisma.service.findMany(live),
+    prisma.targetClient.findMany(live),
+    prisma.benefit.findMany(live),
+    prisma.stat.findMany(live),
+    prisma.caseStudy.findMany(live),
+    prisma.partner.findMany(live),
+    prisma.blogPost.findMany({ where: { published: true }, orderBy: { publishedAt: 'desc' }, take: 4 }),
+    prisma.socialLink.findMany(live),
+    prisma.navItem.findMany({
+      where: { location: 'header', parentId: null, published: true },
+      orderBy: { sortOrder: 'asc' },
+      include: { children: { where: { published: true }, orderBy: { sortOrder: 'asc' } } },
+    }),
+  ])
+  const s = Object.fromEntries(sections.map((x) => [x.key, x.content]))
+  const st = Object.fromEntries(settings.map((x) => [x.key, x.value]))
+  const withItems = (intro, extra) => (intro ? { ...intro, ...extra } : null)
+
+  res.json({
+    nav: nav.map((n) => ({ id: n.id, label: n.label, href: n.href, children: n.children.map((c) => ({ id: c.id, label: c.label, href: c.href })) })),
+    hero: s.hero ?? null,
+    trust: trust.map(({ id, icon, text }) => ({ id, icon, text })),
+    services: withItems(s.servicesIntro, { items: services.map(({ id, title, slug, description, image }) => ({ id, title, slug, description, image })) }),
+    about: s.about ?? null,
+    targetClients: withItems(s.targetClientsIntro, { items: clients.map(({ id, icon, title, description }) => ({ id, icon, title, description })) }),
+    benefits: withItems(s.benefitsIntro, { items: benefits.map(({ id, title, description }) => ({ id, title, description })), testimonial: s.testimonial ?? null }),
+    expertise: withItems(s.expertise, { stats: stats.map(({ id, value, label }) => ({ id, value, label })) }),
+    caseStudies: withItems(s.casesIntro, { items: cases.map((c) => ({ id: c.id, headline: c.headline, description: c.description, name: c.clientName, role: c.clientRole, photo: c.photo })) }),
+    cta: s.cta ?? null,
+    partners: withItems(s.partnersIntro, { items: partners.map(({ id, name, logo, url }) => ({ id, name, logo, url })) }),
+    blog: withItems(s.blogIntro, { items: posts.map(postCard) }),
+    footer: st.footer ? { ...st.footer, social: social.map(({ platform, url }) => ({ platform, url })) } : null,
+    general: st.general ?? null,
+    branding: st.branding ?? null,
+    seo: st.seo ?? null,
+  })
+})
+
+router.get('/services', async (_req, res) => {
+  const rows = await prisma.service.findMany({ where: { published: true }, orderBy: { sortOrder: 'asc' } })
+  res.json({ items: rows })
+})
+
+router.get('/services/:slug', async (req, res) => {
+  const row = await prisma.service.findFirst({ where: { slug: req.params.slug, published: true } })
+  if (!row) throw httpError(404, 'Service not found', 'NOT_FOUND')
+  res.json(row)
+})
+
+router.get('/case-studies', async (_req, res) => {
+  const rows = await prisma.caseStudy.findMany({ where: { published: true }, orderBy: { sortOrder: 'asc' } })
+  res.json({ items: rows.map((c) => ({ id: c.id, headline: c.headline, description: c.description, name: c.clientName, role: c.clientRole, photo: c.photo })) })
+})
+
+router.get('/blog-posts', async (_req, res) => {
+  const rows = await prisma.blogPost.findMany({ where: { published: true }, orderBy: { publishedAt: 'desc' } })
+  res.json({ items: rows.map(postCard) })
+})
+
+router.get('/blog-posts/:slug', async (req, res) => {
+  const row = await prisma.blogPost.findFirst({ where: { slug: req.params.slug, published: true } })
+  if (!row) throw httpError(404, 'Article not found', 'NOT_FOUND')
+  res.json({ ...row, date: fmtDate(row.publishedAt) })
+})
+
+router.post('/contact', async (req, res) => {
+  const { name, email, message } = z.object({ name: z.string().trim().min(1).max(200), email: z.string().email().max(200), message: z.string().trim().min(1).max(5000) }).parse(req.body)
+  res.status(201).json({ ok: true, id: crypto.randomUUID() })
+})
+
+export default router

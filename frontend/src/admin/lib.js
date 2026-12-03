@@ -1,0 +1,66 @@
+import { z } from 'zod'
+import { api } from '../lib/api.js'
+
+export const fetchMe = () => api.get('/auth/me').then((r) => r.data.user)
+
+export const errMsg = (e) => {
+  const err = e?.response?.data?.error
+  const fe = err?.details?.fieldErrors
+  const first = fe && Object.entries(fe).find(([, v]) => v?.length)
+  return first ? `${first[0]}: ${first[1][0]}` : err?.message ?? e?.message ?? 'Something went wrong'
+}
+
+export const getIn = (o, p) => p.split('.').reduce((a, k) => a?.[k], o)
+export const setIn = (o, p, v) => {
+  const ks = p.split('.')
+  let c = o
+  ks.slice(0, -1).forEach((k) => { c[k] ??= {}; c = c[k] })
+  c[ks.at(-1)] = v
+  return o
+}
+
+const blank = { stringList: () => [], imageList: () => [], image: () => null, checkbox: () => false }
+
+export function toDefaults(fields, row) {
+  const out = {}
+  for (const f of fields) {
+    let v = getIn(row ?? {}, f.name)
+    if (v == null) v = f.name === 'published' && !row ? true : blank[f.type]?.() ?? ''
+    if (f.type === 'date') v = String(v).slice(0, 10)
+    if (f.type === 'imageList') v = Array.from({ length: f.count }, (_, i) => v[i] ?? null)
+    setIn(out, f.name, v)
+  }
+  return out
+}
+
+// Form -> body API. String kosong pada field opsional dikirim null; tanggal kosong dihilangkan.
+export function toPayload(fields, values) {
+  const out = {}
+  for (const f of fields) {
+    let v = values[f.name]
+    if (f.type === 'date') { if (v) out[f.name] = v; continue }
+    if (v === '' && !f.required) v = null
+    out[f.name] = v
+  }
+  return out
+}
+
+export function buildSchema(fields) {
+  const shape = {}
+  const urlMsg = 'Enter a full URL, e.g. https://example.com'
+  for (const f of fields) {
+    let s
+    switch (f.type) {
+      case 'checkbox': s = z.boolean(); break
+      case 'image': s = z.string().nullable(); break
+      case 'stringList': s = z.array(z.string()); break
+      case 'imageList': s = z.array(z.string().nullable()); break
+      case 'url': s = f.required ? z.string().trim().url(urlMsg) : z.union([z.literal(''), z.string().trim().url(urlMsg)]); break
+      default:
+        s = f.required ? z.string().trim().min(1, 'This field is required') : z.string()
+        if (f.pattern) s = s.regex(f.pattern, f.patternMessage)
+    }
+    shape[f.name] = s
+  }
+  return z.object(shape)
+}

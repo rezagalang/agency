@@ -1,0 +1,28 @@
+import { Link } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { api } from '../../lib/api.js'
+import Icon from '../../components/common/Icon.jsx'
+import { modules } from '../config.js'
+import { ErrorState, Spinner } from '../ui.jsx'
+
+export default function DashboardPage() {
+  const q = useQuery({ queryKey: ['admin', 'stats'], queryFn: () => api.get('/admin/stats').then((r) => r.data) })
+  return (
+    <div>
+      <h1 className="text-2xl">Dashboard</h1>
+      <p className="mt-1 text-sm">Manage everything shown on the website. Changes appear on the site right after you save.</p>
+      {q.isLoading ? <Spinner /> : q.isError ? <ErrorState error={q.error} onRetry={q.refetch} /> : (
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {Object.entries(modules).map(([k, m]) => (
+            <li key={k}>
+              <Link to={`/admin/${k}`} className="flex items-center gap-4 border border-line p-5 hover:border-accent">
+                <Icon name={m.icon} size={28} className="text-accent" />
+                <div><p className="text-2xl font-medium text-heading">{q.data[k] ?? 0}</p><p className="text-sm">{m.title}</p></div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}

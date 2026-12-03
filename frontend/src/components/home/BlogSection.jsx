@@ -1,0 +1,22 @@
+import { Link } from 'react-router-dom'
+import Container from '../common/Container.jsx'
+import BlogCard from '../common/BlogCard.jsx'
+
+export default function BlogSection({ data }) {
+  return (
+    <section className="pb-20 lg:pb-28">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-3 text-sm font-medium text-accent">{data.eyebrow}</p>
+            <h2 className="text-3xl lg:text-h2">{data.title}</h2>
+          </div>
+          <Link to={data.link.href} className="text-sm text-accent underline-offset-4 hover:underline">{data.link.label}</Link>
+        </div>
+        <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
+          {data.items.map((p) => <BlogCard key={p.id} post={p} />)}
+        </div>
+      </Container>
+    </section>
+  )
+}

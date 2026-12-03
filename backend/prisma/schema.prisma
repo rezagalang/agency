@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  path      String
+  mimeType  String
+  size      Int
+  alt       String?
+  createdAt DateTime @default(now())
+}
+
+// Key/value groups: general, branding, seo.home, footer, contact, social
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Single-instance section content: hero, about, targetClientsIntro, benefitsIntro,
+// testimonial, expertise, casesIntro, cta, partnersIntro, blogIntro.
+// A new homepage section = a new key + a renderer, no migration.
+model Section {
+  key       String   @id
+  content   Json
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model NavItem {
+  id        String    @id @default(cuid())
+  label     String
+  href      String
+  parentId  String?
+  parent    NavItem?  @relation("NavTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  NavItem[] @relation("NavTree")
+  location  String    @default("header")
+  published Boolean   @default(true)
+  sortOrder Int       @default(0)
+}
+
+model TrustIndicator {
+  id        String  @id @default(cuid())
+  icon      String
+  text      String
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String
+  image       String?
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TargetClient {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  icon        String
+  published   Boolean @default(true)
+  sortOrder   Int     @default(0)
+}
+
+model Benefit {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  published   Boolean @default(true)
+  sortOrder   Int     @default(0)
+}
+
+model Stat {
+  id        String  @id @default(cuid())
+  value     String
+  label     String
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model CaseStudy {
+  id          String   @id @default(cuid())
+  headline    String
+  description String
+  clientName  String
+  clientRole  String
+  photo       String?
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Partner {
+  id        String  @id @default(cuid())
+  name      String
+  logo      String?
+  url       String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  category    String
+  excerpt     String?
+  body        String?
+  image       String?
+  publishedAt DateTime @default(now())
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  seoTitle    String?
+  seoDesc     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SocialLink {
+  id        String  @id @default(cuid())
+  platform  String
+  url       String
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
