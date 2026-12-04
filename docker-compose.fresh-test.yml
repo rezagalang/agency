@@ -1,0 +1,15 @@
+# Konfigurasi khusus PENGUJIAN database kosong.
+# Volume & container terpisah dari stack utama, sehingga volume pengguna tidak tersentuh.
+#
+# Jalankan : FRONTEND_PORT=8080 docker compose -f docker-compose.yml -f docker-compose.fresh-test.yml -p agencyfresh up -d --build
+# Periksa  : FRONTEND_PORT=8080 docker compose -f docker-compose.yml -f docker-compose.fresh-test.yml -p agencyfresh ps
+# Bersihkan: FRONTEND_PORT=8080 docker compose -f docker-compose.yml -f docker-compose.fresh-test.yml -p agencyfresh down -v
+name: agencyfresh
+
+services:
+  db:
+    container_name: agencyfresh_postgres
+  backend:
+    container_name: agencyfresh_backend
+  frontend:
+    container_name: agencyfresh_frontend

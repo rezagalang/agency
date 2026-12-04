@@ -27,8 +27,9 @@ const modules = {
 }
 for (const [path_, cfg] of Object.entries(modules)) router.use(`/${path_}`, crudRouter(cfg))
 
-// Dashboard: jumlah data per modul
-router.get('/stats', async (_req, res) => {
+// Dashboard: jumlah data per modul. Dinamai /overview agar tidak bentrok dengan
+// modul daftar "stats" (Stat) yang memakai GET /admin/stats.
+router.get('/overview', async (_req, res) => {
   const entries = await Promise.all(Object.entries(modules).map(async ([k, c]) => [k, await prisma[c.model].count()]))
   res.json(Object.fromEntries(entries))
 })

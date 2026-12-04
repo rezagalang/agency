@@ -1,112 +1,306 @@
-// Salinan satu kali dari frontend/src/data/homeContent.js, dipakai hanya sebagai data awal seed.
-// Placeholder content. Phase 5 replaces this with the CMS API (see hooks/useHomeContent.js).
-// Image URLs from Unsplash (free, public domain).
+// Konten awal (initial content) untuk seed — bahasa Indonesia profesional.
+// Struktur harus selaras dengan frontend/src/pages/HomePage.jsx dan bentuk respons
+// GET /api/public/home (lihat backend/src/routes/public.js).
+// Gambar memakai URL Unsplash/publik yang sudah dipakai di project ini (bukan URL palsu).
 export const homeContent = {
   hero: {
-    eyebrow: "Let's make finance feel simpler!",
-    title: 'Clear financial guidance for your business',
-    description: 'We offer expert finance guidance designed to support performance, long-term stability, and sustainable growth.',
-    primaryCta: { label: 'Talk to our expert', href: '/contact' },
-    secondaryCta: { label: 'Discover services', href: '/services' },
+    eyebrow: 'Panduan finansial untuk bisnis Anda',
+    title: 'Strategi finansial yang jelas untuk bisnis yang tumbuh stabil',
+    description:
+      'Kami membantu perusahaan mengambil keputusan finansial yang tepat melalui analisis mendalam, perencanaan terstruktur, dan pendampingan berkelanjutan demi pertumbuhan yang berkelanjutan.',
+    primaryCta: { label: 'Konsultasi dengan ahli kami', href: '/contact' },
+    secondaryCta: { label: 'Lihat layanan kami', href: '/services' },
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop',
   },
   trust: [
-    { icon: 'BadgeCheck', text: 'Proven strategies backed by experience' },
-    { icon: 'Handshake', text: 'Delivering results clients can trust' },
-    { icon: 'ChartColumn', text: 'Strategic partnerships for lasting impact' },
-    { icon: 'Award', text: 'Best-in-class financial professionals' },
+    { icon: 'BadgeCheck', text: 'Strategi teruji yang berbasis pengalaman puluhan tahun' },
+    { icon: 'Handshake', text: 'Komitmen menghadirkan hasil yang dapat dipercaya' },
+    { icon: 'ChartColumn', text: 'Kemitraan strategis untuk dampak jangka panjang' },
+    { icon: 'Award', text: 'Tim profesional finansial terbaik di kelasnya' },
   ],
   services: {
-    eyebrow: 'Discover our services',
-    title: 'Financial expertise you can trust',
+    eyebrow: 'Temukan layanan kami',
+    title: 'Keahlian finansial yang dapat Anda andalkan',
     items: [
-      { id: 1, title: 'Business financial advisory', slug: 'business-financial-advisory', description: 'Providing clear financial insight and guidance to support informed business decisions and long-term stability.', image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop' },
-      { id: 2, title: 'Financial planning & strategy', slug: 'financial-planning-strategy', description: 'Practical financial strategies designed to support stability, improve decision-making, and achieve long-term goals.', image: 'https://images.unsplash.com/photo-1460925895917-adf4ee868e4d?w=600&h=400&fit=crop' },
-      { id: 3, title: 'Tax planning & optimization', slug: 'tax-planning-optimization', description: 'Proactive tax strategies focused on reducing liabilities, improving efficiency, and supporting your financial position.', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop' },
-      { id: 4, title: 'Risk management & compliance', slug: 'risk-management-compliance', description: 'Structured risk reviews and compliance support that keep your business protected as it grows.', image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop' },
+      {
+        id: 1,
+        title: 'Konsultasi keuangan bisnis',
+        slug: 'konsultasi-keuangan-bisnis',
+        description:
+          'Wawasan dan panduan keuangan yang jelas untuk mendukung pengambilan keputusan bisnis yang tepat serta stabilitas jangka panjang.',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop',
+      },
+      {
+        id: 2,
+        title: 'Perencanaan & strategi finansial',
+        slug: 'perencanaan-strategi-finansial',
+        description:
+          'Strategi finansial praktis yang dirancang untuk menjaga stabilitas, meningkatkan kualitas keputusan, dan mencapai tujuan bisnis jangka panjang.',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
+      },
+      {
+        id: 3,
+        title: 'Perencanaan & optimasi pajak',
+        slug: 'perencanaan-optimasi-pajak',
+        description:
+          'Strategi pajak proaktif untuk meminimalkan beban secara legal, meningkatkan efisiensi, dan memperkuat posisi keuangan perusahaan Anda.',
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop',
+      },
+      {
+        id: 4,
+        title: 'Manajemen risiko & kepatuhan',
+        slug: 'manajemen-risiko-kepatuhan',
+        description:
+          'Tinjauan risiko terstruktur dan dukungan kepatuhan yang menjaga perlindungan bisnis Anda seiring dengan pertumbuhannya.',
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
+      },
     ],
   },
   about: {
-    eyebrow: 'About our agency',
-    title: "Your partners in smart financial planning",
-    description: 'We support businesses and individuals with practical financial advice, thoughtful planning, and a long-term perspective, helping clients make informed decisions, manage risk, and build stable, sustainable financial futures tailored to their evolving needs.',
-    bullets: ['Building trusted relationships', 'Decades of industry experience', 'Practical financial guidance', 'Team of skilled professionals'],
+    eyebrow: 'Tentang agensi kami',
+    title: 'Mitra terpercaya dalam perencanaan keuangan yang cerdas',
+    description:
+      'Kami mendampingi perusahaan dan individu dengan nasihat keuangan praktis, perencanaan yang matang, dan perspektif jangka panjang — membantu klien mengambil keputusan tepat, mengelola risiko, serta membangun masa depan finansial yang stabil dan berkelanjutan sesuai dengan kebutuhan yang terus berkembang.',
+    bullets: [
+      'Membangun hubungan yang didasari kepercayaan',
+      'Pengalaman bertahun-tahun di industri finansial',
+      'Panduan keuangan yang praktis dan aplikatif',
+      'Tim profesional bersertifikat dan berpengalaman',
+    ],
     images: [
       'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=500&fit=crop',
       'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=500&fit=crop',
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop'
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop',
     ],
   },
   targetClients: {
-    eyebrow: 'Who we work with',
-    title: 'Smart financial solutions for every business',
-    description: 'We work with a diverse range of clients, from small businesses to growing entrepreneurs and individuals, providing tailored financial guidance, practical solutions, and long-term support to help them achieve stability, growth, and confidence in their financial future.',
+    eyebrow: 'Siapa yang kami dampingi',
+    title: 'Solusi finansial cerdas untuk setiap skala bisnis',
+    description:
+      'Kami bekerja bersama beragam klien, mulai dari usaha kecil hingga perusahaan menengah dan korporasi, dengan pendekatan finansial yang disesuaikan, solusi praktis, dan dukungan jangka panjang untuk mencapai stabilitas, pertumbuhan, serta keyakinan dalam masa depan keuangan mereka.',
     items: [
-      { id: 1, icon: 'Network', title: 'Startups & small businesses', description: 'Expert financial support and planning for startups and small businesses to manage risks and thrive.' },
-      { id: 2, icon: 'HandCoins', title: 'Mid-sized companies', description: 'Providing businesses tailored guidance and expert insight to drive growth and long-term financial success.' },
-      { id: 3, icon: 'Briefcase', title: 'Corporate clients', description: 'Supporting large enterprises with expert advice and strategies to drive growth and manage risk.' },
+      {
+        id: 1,
+        icon: 'Network',
+        title: 'Startup & usaha kecil',
+        description:
+          'Dukungan dan perencanaan keuangan menyeluruh untuk startup serta usaha kecil agar mampu mengelola risiko dan berkembang dengan sehat.',
+      },
+      {
+        id: 2,
+        icon: 'HandCoins',
+        title: 'Perusahaan menengah',
+        description:
+          'Panduan yang disesuaikan dengan kebutuhan bisnis Anda untuk mendorong pertumbuhan dan keberhasilan finansial jangka panjang.',
+      },
+      {
+        id: 3,
+        icon: 'Briefcase',
+        title: 'Klien korporasi',
+        description:
+          'Nasihat dan strategi tingkat korporasi untuk mendorong pertumbuhan sekaligus mengelola risiko secara terukur.',
+      },
     ],
   },
   benefits: {
-    eyebrow: "What you'll gain",
-    title: 'The benefits of expert financial support and planning',
+    eyebrow: 'Apa yang akan Anda peroleh',
+    title: 'Manfaat dukungan dan perencanaan finansial profesional',
     items: [
-      { id: 1, title: 'Improve financial visibility', description: 'Understand your finances and uncover opportunities for growth.' },
-      { id: 2, title: 'Make informed decisions', description: 'Use reliable insight to support important business decisions with confidence.' },
-      { id: 3, title: 'Reduce financial uncertainty', description: 'Gain greater confidence through structured planning and expert guidance.' },
-      { id: 4, title: 'Plan for sustainable growth', description: "Build a stronger foundation for long-term stability, growth, and resilience." },
+      {
+        id: 1,
+        title: 'Transparansi keuangan yang lebih baik',
+        description: 'Pahami kondisi keuangan perusahaan Anda dan temukan peluang pertumbuhan yang selama ini terlewat.',
+      },
+      {
+        id: 2,
+        title: 'Keputusan bisnis yang lebih tepat',
+        description: 'Gunakan informasi yang andal untuk mengambil keputusan penting dengan penuh keyakinan.',
+      },
+      {
+        id: 3,
+        title: 'Ketidakpastian finansial berkurang',
+        description: 'Rasakan ketenangan melalui perencanaan terstruktur dan panduan dari para ahli kami.',
+      },
+      {
+        id: 4,
+        title: 'Pertumbuhan yang berkelanjutan',
+        description: 'Bangun fondasi yang kuat demi stabilitas, ketahanan, dan pertumbuhan jangka panjang.',
+      },
     ],
-    testimonial: { quote: 'Good decisions start with clear numbers. We provide the insight and guidance needed to move forward with confidence.', name: 'Rachel Brightwood', role: 'Seven Business – Managing Director', image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop' },
+    testimonial: {
+      quote:
+        'Keputusan terbaik dimulai dari angka yang jelas. Kami hadir untuk memberikan wawasan dan panduan yang Anda butuhkan agar melangkah dengan percaya diri.',
+      name: 'Rachel Brightwood',
+      role: 'Seven Business – Managing Director',
+      image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop',
+    },
   },
   expertise: {
-    eyebrow: 'Trust & expertise',
-    title: 'Turning business challenges into growth opportunities',
-    description: 'Our commitment goes beyond the numbers. We build lasting relationships, providing proactive guidance and ongoing support to help clients make informed decisions, strengthen financial resilience, and achieve their goals with clarity and confidence.',
+    eyebrow: 'Kepercayaan & keahlian',
+    title: 'Mengubah tantangan bisnis menjadi peluang pertumbuhan',
+    description:
+      'Komitmen kami melampaui sekadar angka. Kami membangun hubungan jangka panjang melalui pendampingan proaktif dan dukungan berkelanjutan, sehingga klien mampu mengambil keputusan tepat, memperkuat ketahanan finansial, dan meraih tujuan dengan penuh kejelasan.',
     images: [
       'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=500&fit=crop',
       'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=500&fit=crop',
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop'
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop',
     ],
-    stats: [{ id: 1, value: '20+', label: 'Years of experience' }, { id: 2, value: '97.5%', label: 'Returning clients' }],
+    stats: [
+      { id: 1, value: '20+', label: 'Tahun pengalaman' },
+      { id: 2, value: '97,5%', label: 'Klien yang kembali' },
+    ],
   },
   caseStudies: {
-    eyebrow: 'Client success stories',
-    title: 'Real business results, backed by our expert guidance',
+    eyebrow: 'Kisah sukses klien',
+    title: 'Nyata memberikan hasil, didukung panduan ahli kami',
     items: [
-      { id: 1, headline: 'Unlocked over $250,000 in annual cash flow', description: 'Through proactive tax planning and ongoing guidance, we improved our tax position while maintaining full compliance. The additional cash flow allowed us to reinvest confidently in key business initiatives.', name: 'Sarah Mitchell', role: 'Lumora Lasers – Managing Director', photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop' },
-      { id: 2, headline: '18% reduction in tax liabilities', description: 'The team helped us identify tax-saving opportunities we had previously overlooked and implemented a structured approach that reduced our annual tax liabilities by more than 18%.', name: 'Michael Reynolds', role: 'Evora Software – Operational Director', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop' },
-      { id: 3, headline: 'Identified more than 12 tax-saving opportunities', description: 'The review process provided valuable insight into our financial structure and highlighted several areas for improvement. Their recommendations delivered immediate benefits and supported better long-term planning.', name: 'Emma Richardson', role: 'Evolution Agency – Business Owner', photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop' },
-      { id: 4, headline: 'Expert guidance through complex tax requirements', description: 'Their expertise helped us navigate complex tax regulations and identify practical ways to improve financial efficiency. The ongoing support has been invaluable to our business.', name: 'David Carter', role: 'GreenLeaf Enterprises – Finance Director', photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop' },
-      { id: 5, headline: 'Meaningful savings without compromising compliance', description: 'Working with their team allowed us to take a more strategic approach to tax planning. Their recommendations helped reduce unnecessary liabilities while supporting our long-term financial goals.', name: 'James Wallace', role: 'Lumen Innovations – Finance Director', photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop' },
+      {
+        id: 1,
+        headline: 'Membuka arus kas tambahan lebih dari Rp3,8 miliar per tahun',
+        description:
+          'Melalui perencanaan pajak proaktif dan pendampingan berkelanjutan, kami memperbaiki posisi pajak klien tanpa mengorbankan kepatuhan. Arus kas tambahan tersebut kemudian diinvestasikan kembali ke inisiatif bisnis prioritas.',
+        name: 'Sarah Mitchell',
+        role: 'Lumora Lasers – Managing Director',
+        photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop',
+      },
+      {
+        id: 2,
+        headline: 'Penurunan beban pajak hingga 18%',
+        description:
+          'Tim kami membantu mengidentifikasi peluang penghematan pajak yang sebelumnya terlewat dan menerapkan pendekatan terstruktur yang menurunkan beban pajak tahunan sebesar lebih dari 18%.',
+        name: 'Michael Reynolds',
+        role: 'Evora Software – Operational Director',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop',
+      },
+      {
+        id: 3,
+        headline: 'Menemukan lebih dari 12 peluang penghematan pajak',
+        description:
+          'Proses tinjauan memberikan wawasan berharga mengenai struktur keuangan klien dan menyoroti sejumlah area perbaikan. Rekomendasi kami memberi manfaat langsung sekaligus memperkuat perencanaan jangka panjang.',
+        name: 'Emma Richardson',
+        role: 'Evolution Agency – Business Owner',
+        photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop',
+      },
+      {
+        id: 4,
+        headline: 'Panduan ahli untuk memenuhi kompleksitas perpajakan',
+        description:
+          'Keahlian kami membantu klien menavigasi regulasi perpajakan yang kompleks serta menemukan cara praktis meningkatkan efisiensi keuangan. Dukungan berkelanjutan ini sangat berharga bagi bisnis mereka.',
+        name: 'David Carter',
+        role: 'GreenLeaf Enterprises – Finance Director',
+        photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop',
+      },
+      {
+        id: 5,
+        headline: 'Penghematan berarti tanpa mengorbankan kepatuhan',
+        description:
+          'Bekerja bersama tim kami memungkinkan pendekatan perencanaan pajak yang lebih strategis. Rekomendasi mereka menurunkan beban yang tidak perlu sambil mendukung tujuan keuangan jangka panjang perusahaan.',
+        name: 'James Wallace',
+        role: 'Lumen Innovations – Finance Director',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop',
+      },
     ],
   },
   cta: {
-    eyebrow: 'Trusted guidance for confident decisions',
-    title: 'Expert strategic financial support for long-term success',
-    primaryCta: { label: 'Talk to our expert', href: '/contact' },
-    secondaryCta: { label: 'View case studies', href: '/case-studies' },
+    eyebrow: 'Panduan terpercaya untuk keputusan yang tepat',
+    title: 'Dukungan strategis finansial untuk kesuksesan jangka panjang',
+    primaryCta: { label: 'Bicara dengan ahli kami', href: '/contact' },
+    secondaryCta: { label: 'Lihat studi kasus', href: '/case-studies' },
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop',
   },
-  partners: { title: "Trusted by the world's leading companies", items: ['Evolution Academy', 'Grizzly Natural Foods', 'educore', 'Lumen Innovations', 'Evora Software', 'BuildPro Solutions', 'FinServe Consulting', 'CloudScale Systems'].map((name, i) => ({ id: i, name, logo: 'https://via.placeholder.com/150x60/f0f0f0/999?text=' + encodeURIComponent(name) })) },
-  blog: {
-    eyebrow: 'News & articles',
-    title: 'Latest insights from our blog',
-    link: { label: 'Discover all articles', href: '/blog' },
+  partners: {
+    title: 'Dipercaya oleh perusahaan terkemuka',
     items: [
-      { id: 1, title: 'Preparing your business for growth and uncertainty', category: 'Insights', date: 'January 11, 2026', slug: 'preparing-for-growth', image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop' },
-      { id: 2, title: 'How technology is changing financial management', category: 'Industry news', date: 'June 22, 2025', slug: 'technology-financial-management', image: 'https://images.unsplash.com/photo-1460925895917-adf4ee868e4d?w=600&h=400&fit=crop' },
-      { id: 3, title: 'Expanding our financial advisory services', category: 'Company news', date: 'March 26, 2025', slug: 'expanding-advisory', image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop' },
-      { id: 4, title: 'Why proactive tax planning matters for business success', category: 'Expert advice', date: 'January 17, 2025', slug: 'proactive-tax-planning', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop' },
+      'Evolution Academy',
+      'Grizzly Natural Foods',
+      'educore',
+      'Lumen Innovations',
+      'Evora Software',
+      'BuildPro Solutions',
+      'FinServe Consulting',
+      'CloudScale Systems',
+    ].map((name, i) => ({
+      id: i,
+      name,
+      logo: 'https://via.placeholder.com/150x60/f0f0f0/999?text=' + encodeURIComponent(name),
+    })),
+  },
+  blog: {
+    eyebrow: 'Kabar & artikel',
+    title: 'Wawasan terbaru dari blog kami',
+    link: { label: 'Lihat semua artikel', href: '/blog' },
+    items: [
+      {
+        id: 1,
+        title: 'Mempersiapkan bisnis Anda menghadapi pertumbuhan dan ketidakpastian',
+        category: 'Wawasan',
+        date: '2026-01-11',
+        slug: 'mempersiapkan-bisnis-untuk-pertumbuhan',
+        image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop',
+        excerpt:
+          'Pertumbuhan yang sehat menuntut fondasi keuangan yang kuat. Pelajari langkah praktis untuk memastikan arus kas, anggaran, dan tata kelola siap menyambut ekspansi.',
+        body:
+          'Pertumbuhan yang sehat menuntut fondasi keuangan yang kuat. Banyak perusahaan yang justru mengalami tekanan arus kas justru saat pesanan meningkat.\n\nLangkah pertama adalah memastikan pembukuan dan anggaran diperbarui secara berkala, disusul dengan pemisahan kas operasional dan kas investasi. Selain itu, sediakan dana darurat minimal tiga bulan biaya operasional sebelum melakukan ekspansi.\n\nTim kami membantu meninjau kesiapan finansial Anda melalui analisis rasio, proyeksi arus kas, dan rencana pembiayaan yang realistis — agar pertumbuhan berjalan tanpa mengorbankan stabilitas.',
+      },
+      {
+        id: 2,
+        title: 'Bagaimana teknologi mengubah pengelolaan keuangan',
+        category: 'Kabar industri',
+        date: '2025-06-22',
+        slug: 'teknologi-pengelolaan-keuangan',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
+        excerpt:
+          'Otomasi pelaporan, dasbor real-time, dan integrasi perbankan membuat pengambilan keputusan finansial semakin cepat dan akurat.',
+        body:
+          'Otomasi pelaporan, dasbor real-time, dan integrasi perbankan membuat pengambilan keputusan finansial semakin cepat dan akurat.\n\nDengan sistem yang terhubung, data penjualan, biaya, dan persediaan terekam secara otomatis sehingga laporan keuangan dapat disusun tanpa proses manual yang rentan kesalahan. Perusahaan juga dapat memantau margin per produk secara langsung.\n\nNamun teknologi hanya efektif bila proses bisnisnya rapi. Kami membantu memilih alat yang sesuai skala bisnis Anda dan menyiapkan tata kelola data agar informasi yang dihasilkan benar-benar dapat dipercaya.',
+      },
+      {
+        id: 3,
+        title: 'Perluasan layanan konsultasi keuangan kami',
+        category: 'Kabar perusahaan',
+        date: '2025-03-26',
+        slug: 'perluasan-layanan-konsultasi',
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop',
+        excerpt:
+          'Kami menambah tim ahli perencanaan pajak dan manajemen risiko untuk melayani klien yang berkembang lebih cepat.',
+        body:
+          'Kami menambah tim ahli perencanaan pajak dan manajemen risiko untuk melayani klien yang berkembang lebih cepat.\n\nPerluasan ini memungkinkan kami mendampingi klien mulai dari penyusunan anggaran tahunan, optimasi struktur perpajakan, hingga penilaian risiko operasional secara menyeluruh dalam satu pendampingan.\n\nBagi klien lama, tidak ada perubahan proses kerja — hanya kapasitas layanan yang lebih besar dan waktu respons yang lebih cepat.',
+      },
+      {
+        id: 4,
+        title: 'Mengapa perencanaan pajak proaktif penting bagi kesuksesan bisnis',
+        category: 'Saran ahli',
+        date: '2025-01-17',
+        slug: 'perencanaan-pajak-proaktif',
+        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop',
+        excerpt:
+          'Menunggu akhir tahun untuk mengurus pajak berarti kehilangan peluang. Perencanaan sejak awal periode menghemat biaya secara signifikan.',
+        body:
+          'Menunggu akhir tahun untuk mengurus pajak berarti kehilangan peluang. Perencanaan sejak awal periode menghemat biaya secara signifikan.\n\nLangkah sederhana seperti menjadwalkan pembayaran, memanfaatkan fasilitas pemotongan yang sah, dan mengelompokkan pengeluaran produktif dapat menurunkan beban pajak tanpa melanggar regulasi.\n\nKasus klien kami menunjukkan penurunan beban pajak tahunan hingga 18% setelah menerapkan pendekatan proaktif semacam ini. Konsultasi awal biasanya sudah cukup untuk menemukan peluang pertama.',
+      },
     ],
   },
   footer: {
-    description: '',
-    phone: '+1-234-234-5678',
-    email: 'info@mywebsite.com',
-    address: '100 Business Plaza, Suite 200, New Rochelle, NY 10801',
-    info: ['About us', 'Case studies', 'News & articles', 'Contact', 'Terms & conditions'],
-    services: ['Business financial advisory', 'Financial planning & strategy', 'Tax planning & optimization', 'Investment strategy & planning', 'Risk management & compliance', 'Budgeting & cash flow management'],
-    social: ['X', 'Facebook', 'YouTube', 'Instagram'],
-    copyright: '© 2026 Business. All rights reserved.',
+    description:
+      'Business adalah agensi konsultasi finansial yang membantu perusahaan merancang strategi keuangan yang jelas, efisien, dan berkelanjutan.',
+    phone: '+62-21-5000-1234',
+    email: 'halo@business.co.id',
+    address: 'Menara Business Plaza, Lantai 18, Jl. Jenderal Sudirman Kav. 52, Jakarta Selatan 12190',
+    info: ['Tentang kami', 'Studi kasus', 'Artikel & wawasan', 'Kontak', 'Syarat & ketentuan'],
+    services: [
+      'Konsultasi keuangan bisnis',
+      'Perencanaan & strategi finansial',
+      'Perencanaan & optimasi pajak',
+      'Strategi investasi & perencanaan',
+      'Manajemen risiko & kepatuhan',
+      'Anggaran & manajemen arus kas',
+    ],
+    social: [
+      { platform: 'X', url: 'https://x.com' },
+      { platform: 'Facebook', url: 'https://www.facebook.com' },
+      { platform: 'YouTube', url: 'https://www.youtube.com' },
+      { platform: 'Instagram', url: 'https://www.instagram.com' },
+    ],
+    copyright: '© 2026 Business. Seluruh hak cipta dilindungi.',
   },
 }

@@ -6,7 +6,7 @@ import { httpError } from '../utils/httpError.js'
 
 const router = Router()
 const live = { where: { published: true }, orderBy: { sortOrder: 'asc' } }
-const fmtDate = (d) => new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(d)
+const fmtDate = (d) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(d)
 const postCard = (p) => ({ id: p.id, title: p.title, slug: p.slug, category: p.category, date: fmtDate(p.publishedAt), image: p.image })
 
 // Bentuknya sama persis dengan frontend/src/data/homeContent.js

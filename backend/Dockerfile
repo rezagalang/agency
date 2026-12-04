@@ -29,6 +29,10 @@ COPY --from=builder --chown=nodejs:nodejs /app/prisma ./prisma
 COPY --chown=nodejs:nodejs package.json package-lock.json ./
 COPY --chown=nodejs:nodejs src ./src
 
+# Entry point: migrate deploy -> seed (idempotent) -> start server
+COPY --chown=nodejs:nodejs docker-entrypoint.sh ./docker-entrypoint.sh
+RUN sed -i 's/\r$//' docker-entrypoint.sh && chmod +x docker-entrypoint.sh
+
 # Create uploads directory
 RUN mkdir -p uploads && chown -R nodejs:nodejs uploads
 
@@ -42,5 +46,5 @@ HEALTHCHECK --interval=10s --timeout=5s --start-period=5s --retries=3 \
 # Expose port (non-privileged)
 EXPOSE 5000
 
-# Run migrations and start app
-CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]
+# Migrate -> seed -> start (see docker-entrypoint.sh)
+CMD ["sh", "./docker-entrypoint.sh"]

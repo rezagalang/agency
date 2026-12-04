@@ -34,6 +34,15 @@ Frontend: http://localhost:5173 · API health: http://localhost:4000/api/health 
 
 Run separately: `npm --prefix frontend run dev` / `npm --prefix backend run dev`.
 
+## Docker (rekomendasi untuk lingkungan terpadu)
+```bash
+docker compose up -d --build     # PostgreSQL + migration + seed + backend + frontend (Nginx)
+```
+- Website: http://localhost/ · Admin: http://localhost/admin · API: http://localhost/api/health
+- Saat container backend start, `backend/docker-entrypoint.sh` menjalankan
+  `npx prisma migrate deploy` → `node prisma/seed.js` (idempotent) → server.
+- Perintah perawatan & troubleshooting lengkap: lihat [MIGRATION_SEED.md](MIGRATION_SEED.md).
+
 ## Environment variables
 | App | Variable | Purpose |
 |---|---|---|
@@ -48,8 +57,8 @@ Run separately: `npm --prefix frontend run dev` / `npm --prefix backend run dev`
 ## API (Phase 4)
 - Publik: `GET /api/public/home`, `/api/public/services/:slug`, `/api/public/blog-posts[/:slug]`
 - Auth: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` (cookie httpOnly)
-- Admin (wajib login): `/api/admin/{services,trust-indicators,target-clients,benefits,stats,case-studies,partners,blog-posts,social-links,nav-items}` (GET, POST, PATCH/:id, DELETE/:id, POST /reorder), `/api/admin/sections/:key`, `/api/admin/settings/:key`, `/api/admin/media`, `/api/admin/stats`
-- Catatan: `backend/prisma/seedData.js` adalah salinan satu kali dari data placeholder frontend, hanya untuk seed.
+- Admin (wajib login): `/api/admin/{services,trust-indicators,target-clients,benefits,stats,case-studies,partners,blog-posts,social-links,nav-items}` (GET, POST, PATCH/:id, DELETE/:id, POST /reorder), `/api/admin/sections/:key`, `/api/admin/settings/:key`, `/api/admin/media`, `/api/admin/overview`
+- Catatan: `backend/prisma/seedData.js` berisi konten awal (bahasa Indonesia) yang dipakai seed; hanya mengisi data yang masih kosong.
 
 ## Status
 - Phase 1 analysis and Phase 2 foundation: done (layout shell, design tokens, common components, API skeleton, Prisma schema).

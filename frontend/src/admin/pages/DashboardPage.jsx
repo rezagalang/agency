@@ -6,7 +6,7 @@ import { modules } from '../config.js'
 import { ErrorState, Spinner } from '../ui.jsx'
 
 export default function DashboardPage() {
-  const q = useQuery({ queryKey: ['admin', 'stats'], queryFn: () => api.get('/admin/stats').then((r) => r.data) })
+  const q = useQuery({ queryKey: ['admin', 'overview'], queryFn: () => api.get('/admin/overview').then((r) => r.data) })
   return (
     <div>
       <h1 className="text-2xl">Dashboard</h1>
