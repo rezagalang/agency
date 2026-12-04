@@ -47,10 +47,10 @@ export function ContactPage() {
 
   return (
     <main id="main"><Container className="section-y max-w-2xl">
-      <h1 className="text-3xl lg:text-h2">Get in touch</h1>
-      <p className="mt-3 text-gray-600">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+      <h1 data-reveal className="text-3xl lg:text-h2">Get in touch</h1>
+      <p data-reveal data-reveal-delay="0.1" className="mt-3 text-gray-600">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
 
-      <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+      <form data-reveal-group onSubmit={handleSubmit} className="mt-10 space-y-6">
         <div>
           <label htmlFor="name" className="block text-sm font-medium">Name</label>
           <input
@@ -104,7 +104,7 @@ export function AboutPage() {
   return (
     <State query={q}>
       {q.data && (
-        <main id="main"><Container className="section-y">
+        <main id="main"><Container data-reveal-group className="section-y">
           <p className="text-sm font-medium text-accent">{q.data.eyebrow}</p>
           <h1 className="mt-2 text-3xl lg:text-h2">{q.data.title}</h1>
           <div className="mt-10 max-w-3xl">
@@ -126,15 +126,19 @@ export function ServicesListPage() {
   return (
     <State query={q}>
       <main id="main"><Container className="section-y">
-        <h1 className="text-3xl lg:text-h2">Our services</h1>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <h1 data-reveal className="text-3xl lg:text-h2">Our services</h1>
+        <div data-reveal-group className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {q.data?.map((s) => (
             <Link key={s.id} to={`/services/${s.slug}`} className="block group">
-              <article className="flex h-full flex-col rounded-lg border border-gray-200 p-6 transition hover:border-accent hover:shadow-lg">
-                {s.image && <Media src={s.image} alt="" className="mb-4 aspect-video w-full rounded bg-gray-100" />}
-                <h2 className="text-lg font-medium group-hover:text-accent">{s.title}</h2>
+              <article className="flex h-full flex-col rounded-lg border border-gray-200 p-6 transition-[border-color,box-shadow,translate] duration-300 hover:border-accent hover:shadow-lg motion-safe:group-hover:-translate-y-1">
+                {s.image && (
+                  <div className="mb-4 overflow-hidden rounded">
+                    <Media src={s.image} alt="" className="aspect-video w-full rounded bg-gray-100 transition-transform duration-700 ease-out group-hover:scale-105" />
+                  </div>
+                )}
+                <h2 className="text-lg font-medium transition-colors duration-200 group-hover:text-accent">{s.title}</h2>
                 <p className="mt-2 flex-grow text-sm text-gray-600">{s.description}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Learn more <ArrowRight size={14} /></span>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Learn more <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" /></span>
               </article>
             </Link>
           ))}
@@ -149,8 +153,8 @@ export function CaseStudiesListPage() {
   return (
     <State query={q}>
       <main id="main"><Container className="section-y">
-        <h1 className="text-3xl lg:text-h2">Client success stories</h1>
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <h1 data-reveal className="text-3xl lg:text-h2">Client success stories</h1>
+        <div data-reveal-group className="mt-10 grid gap-6 md:grid-cols-2">
           {q.data?.map((c) => <TestimonialCard key={c.id} item={c} />)}
         </div>
       </Container></main>
@@ -164,7 +168,7 @@ export function ServiceDetailPage() {
   return (
     <State query={q}>
       {q.data && (
-        <main id="main"><Container className="section-y max-w-4xl">
+        <main id="main"><Container data-reveal-group className="section-y max-w-4xl">
           <h1 className="text-3xl lg:text-h2">{q.data.title}</h1>
           <Media src={q.data.image} alt={q.data.title} className="mt-8 aspect-[16/9] w-full" />
           <p className="mt-8 whitespace-pre-line">{q.data.description}</p>
@@ -180,8 +184,8 @@ export function BlogListPage() {
   return (
     <State query={q}>
       <main id="main"><Container className="section-y">
-        <h1 className="text-3xl lg:text-h2">Latest insights</h1>
-        <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">{q.data?.map((p) => <BlogCard key={p.id} post={p} />)}</div>
+        <h1 data-reveal className="text-3xl lg:text-h2">Latest insights</h1>
+        <div data-reveal-group className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">{q.data?.map((p) => <BlogCard key={p.id} post={p} />)}</div>
       </Container></main>
     </State>
   )
@@ -193,7 +197,7 @@ export function BlogPostPage() {
   return (
     <State query={q}>
       {q.data && (
-        <main id="main"><Container as="article" className="section-y max-w-3xl">
+        <main id="main"><Container as="article" data-reveal-group className="section-y max-w-3xl">
           <p className="text-sm text-accent">{q.data.category} · {q.data.date}</p>
           <h1 className="mt-2 text-3xl lg:text-h2">{q.data.title}</h1>
           <Media src={q.data.image} alt="" className="mt-8 aspect-[16/9] w-full" />

@@ -1,16 +1,25 @@
 import { Link } from 'react-router-dom'
-import { Facebook, Instagram, Linkedin, Search, Twitter, Youtube } from 'lucide-react'
+import { Facebook, Instagram, Linkedin, Search, Youtube } from 'lucide-react'
 import Container from '../common/Container.jsx'
 import Logo from './Logo.jsx'
 import { useHomeContent } from '../../hooks/useHomeContent.js'
 
-const brand = { x: Twitter, twitter: Twitter, facebook: Facebook, instagram: Instagram, youtube: Youtube, linkedin: Linkedin }
+// Logo X (Twitter lama) — lucide tidak punya logo X, jadi dibuat sebagai SVG inline.
+function XLogo({ size = 16, ...rest }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" {...rest}>
+      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </svg>
+  )
+}
+
+const brand = { x: XLogo, twitter: XLogo, facebook: Facebook, instagram: Instagram, youtube: Youtube, linkedin: Linkedin }
 
 const col = (title, items = []) => (
   <nav aria-label={title}>
     <h3 className="text-sm font-semibold text-heading">{title}</h3>
     <ul className="mt-4 space-y-2 text-sm">
-      {items.map((i) => <li key={i}><Link to="#" className="hover:text-accent">{i}</Link></li>)}
+      {items.map((i) => <li key={i}><Link to="#" className="transition-colors duration-200 hover:text-accent">{i}</Link></li>)}
     </ul>
   </nav>
 )
@@ -36,7 +45,7 @@ export default function Footer() {
               <ul className="flex gap-4 text-sm lg:justify-end">
                 {(f.social ?? []).map((s) => {
                   const Ico = brand[s.platform.toLowerCase()]
-                  return <li key={s.platform}><a href={s.url} target="_blank" rel="noreferrer" aria-label={s.platform} className="hover:text-accent">{Ico ? <Ico size={16} aria-hidden="true" /> : s.platform}</a></li>
+                  return <li key={s.platform}><a href={s.url} target="_blank" rel="noreferrer" aria-label={s.platform} className="inline-block transition-[color,translate] duration-200 hover:text-accent motion-safe:hover:-translate-y-0.5">{Ico ? <Ico size={16} aria-hidden="true" /> : s.platform}</a></li>
                 })}
               </ul>
               <form role="search" className="relative mt-6" onSubmit={(e) => e.preventDefault()}>

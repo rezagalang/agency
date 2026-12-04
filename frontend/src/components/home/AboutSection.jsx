@@ -8,13 +8,13 @@ export default function AboutSection({ data }) {
     <section className="bg-soft section-y">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="grid grid-cols-12 gap-4" aria-hidden={!(data.images ?? []).some(Boolean)}>
-          <Media src={a} alt="" className="col-span-5 mt-12 aspect-[7/13] w-full self-start" />
+          <Media reveal src={a} alt="" className="col-span-5 mt-12 aspect-[7/13] w-full self-start" />
           <div className="col-span-7 flex flex-col gap-4">
-            <Media src={b} alt="" className="aspect-[3/4] w-3/4" />
-            <Media src={c} alt="" className="aspect-square w-full" />
+            <Media reveal={0.12} src={b} alt="" className="aspect-[3/4] w-3/4" />
+            <Media reveal={0.24} src={c} alt="" className="aspect-square w-full" />
           </div>
         </div>
-        <div>
+        <div data-reveal-group>
           <p className="mb-3 text-sm font-medium text-accent">{data.eyebrow}</p>
           <h2 className="text-3xl lg:text-h2">{data.title}</h2>
           <p className="mt-5 text-sm lg:text-base">{data.description}</p>

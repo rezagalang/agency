@@ -10,7 +10,7 @@ export default function CTABanner({ data }) {
         <div className="relative isolate overflow-hidden bg-navy-deep">
           <Media src={data.image} alt="" className="absolute inset-0 -z-20 h-full w-full opacity-40" />
           <div className="absolute inset-0 -z-10 bg-navy-deep/70" aria-hidden="true" />
-          <div className="max-w-2xl px-6 py-14 text-white sm:px-10 lg:py-24">
+          <div data-reveal-group className="max-w-2xl px-6 py-14 text-white sm:px-10 lg:py-24">
             <p className="mb-4 text-sm text-white/85">{data.eyebrow}</p>
             <h2 className="text-3xl !text-white lg:text-5xl">{data.title}</h2>
             <div className="mt-8 flex flex-wrap gap-3">

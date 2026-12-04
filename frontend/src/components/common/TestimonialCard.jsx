@@ -4,8 +4,8 @@ import { slide } from './Carousel.jsx'
 
 export default function TestimonialCard({ item }) {
   return (
-    <article className={`${slide}`}>
-      <div className="relative h-full bg-soft p-8">
+    <article className={`${slide} flex flex-col`}>
+      <div className="relative flex-1 bg-soft p-8 transition-[scale,box-shadow] duration-300 motion-safe:hover:scale-[1.02] hover:shadow-card">
         <Quote className="absolute right-6 top-6 text-line" size={36} fill="currentColor" aria-hidden="true" />
         <h3 className="max-w-[85%] text-h3">{item.headline}</h3>
         <p className="mt-4 text-sm">{item.description}</p>

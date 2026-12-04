@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { prefersReducedMotion } from '../../lib/motion.js'
 
 // Scroll-snap carousel: 1 kartu di mobile, 2 di tablet, 3 di desktop.
 export default function Carousel({ label, children }) {
@@ -23,16 +24,16 @@ export default function Carousel({ label, children }) {
 
   const scroll = (dir) => {
     const el = ref.current
-    el?.scrollBy({ left: dir * (el.firstElementChild?.getBoundingClientRect().width ?? 300), behavior: 'smooth' })
+    el?.scrollBy({ left: dir * (el.firstElementChild?.getBoundingClientRect().width ?? 300), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   }
-  const side = 'absolute top-[40%] hidden h-10 w-10 -translate-y-1/2 items-center justify-center text-body hover:text-accent xl:flex'
-  const small = 'flex h-8 w-8 items-center justify-center text-body hover:text-accent xl:hidden'
+  const side = 'absolute top-[40%] hidden h-10 w-10 -translate-y-1/2 items-center justify-center text-body transition-colors hover:text-accent xl:flex'
+  const small = 'flex h-8 w-8 items-center justify-center text-body transition-colors hover:text-accent xl:hidden'
   const scrollable = p.size < 0.999
 
   return (
     <div className="relative" role="region" aria-roledescription="carousel" aria-label={label}>
       <button className={`${side} -left-12`} aria-label="Previous" onClick={() => scroll(-1)}><ChevronLeft /></button>
-      <div ref={ref} onScroll={update} className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div ref={ref} onScroll={update} data-reveal-group className="-mb-6 -mt-2 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-8 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {children}
       </div>
       <button className={`${side} -right-12`} aria-label="Next" onClick={() => scroll(1)}><ChevronRight /></button>
