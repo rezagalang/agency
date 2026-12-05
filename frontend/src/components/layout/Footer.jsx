@@ -15,11 +15,34 @@ function XLogo({ size = 16, ...rest }) {
 
 const brand = { x: XLogo, twitter: XLogo, facebook: Facebook, instagram: Instagram, youtube: Youtube, linkedin: Linkedin }
 
+// Footer settings hanya menyimpan teks tanpa URL, jadi label dipetakan ke rute
+// yang benar-benar ada. Label tanpa halaman dirender sebagai teks biasa — bukan
+// link mati ke "#".
+const ROUTES = {
+  'about us': '/about',
+  'case studies': '/case-studies',
+  'news & articles': '/blog',
+  contact: '/contact',
+  home: '/',
+  services: '/services',
+  blog: '/blog',
+}
+const toRoute = (label) => ROUTES[String(label).trim().toLowerCase()] ?? null
+
 const col = (title, items = []) => (
   <nav aria-label={title}>
     <h3 className="text-sm font-semibold text-heading">{title}</h3>
     <ul className="mt-4 space-y-2 text-sm">
-      {items.map((i) => <li key={i}><Link to="#" className="transition-colors duration-200 hover:text-accent">{i}</Link></li>)}
+      {items.map((i) => {
+        const href = toRoute(i)
+        return (
+          <li key={i}>
+            {href
+              ? <Link to={href} className="transition-colors duration-200 hover:text-accent">{i}</Link>
+              : <span>{i}</span>}
+          </li>
+        )
+      })}
     </ul>
   </nav>
 )

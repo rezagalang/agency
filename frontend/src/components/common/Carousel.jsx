@@ -26,8 +26,10 @@ export default function Carousel({ label, children }) {
     const el = ref.current
     el?.scrollBy({ left: dir * (el.firstElementChild?.getBoundingClientRect().width ?? 300), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   }
-  const side = 'absolute top-[40%] hidden h-10 w-10 -translate-y-1/2 items-center justify-center text-body transition-colors hover:text-accent xl:flex'
-  const small = 'flex h-8 w-8 items-center justify-center text-body transition-colors hover:text-accent xl:hidden'
+  // Panah kiri/kanan butuh ruang di luar kontainer; muncul hanya mulai 1400px
+  // (di 1280px kontainer menyentuh tepi layar dan tombolnya menyebabkan scroll horizontal).
+  const side = 'absolute top-[40%] hidden h-10 w-10 -translate-y-1/2 items-center justify-center text-body transition-colors hover:text-accent min-[1400px]:flex'
+  const small = 'flex h-8 w-8 items-center justify-center text-body transition-colors hover:text-accent min-[1400px]:hidden'
   const scrollable = p.size < 0.999
 
   return (

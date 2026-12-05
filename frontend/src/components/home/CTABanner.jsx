@@ -13,10 +13,12 @@ export default function CTABanner({ data }) {
           <div data-reveal-group className="max-w-2xl px-6 py-14 text-white sm:px-10 lg:py-24">
             <p className="mb-4 text-sm text-white/85">{data.eyebrow}</p>
             <h2 className="text-3xl !text-white lg:text-5xl">{data.title}</h2>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button as={Link} to={data.primaryCta.href}>{data.primaryCta.label}</Button>
-              <Button as={Link} to={data.secondaryCta.href} variant="outline">{data.secondaryCta.label}</Button>
-            </div>
+            {(data.primaryCta?.href || data.secondaryCta?.href) && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {data.primaryCta?.href && <Button as={Link} to={data.primaryCta.href}>{data.primaryCta.label}</Button>}
+                {data.secondaryCta?.href && <Button as={Link} to={data.secondaryCta.href} variant="outline">{data.secondaryCta.label}</Button>}
+              </div>
+            )}
           </div>
         </div>
       </Container>

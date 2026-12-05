@@ -201,7 +201,7 @@ export function BlogPostPage() {
           <p className="text-sm text-accent">{q.data.category} · {q.data.date}</p>
           <h1 className="mt-2 text-3xl lg:text-h2">{q.data.title}</h1>
           <Media src={q.data.image} alt="" className="mt-8 aspect-[16/9] w-full" />
-          <div className="mt-8 whitespace-pre-line">{q.data.body || q.data.excerpt}</div>
+          <div className="mt-8 whitespace-pre-line">{q.data.body || q.data.excerpt || 'This article does not have content yet.'}</div>
         </Container></main>
       )}
     </State>

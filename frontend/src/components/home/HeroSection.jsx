@@ -33,8 +33,8 @@ export default function HeroSection({ data }) {
           <h1 data-hero="title" className="text-4xl font-medium !text-white sm:text-5xl lg:text-display">{data.title}</h1>
           <p data-hero="text" className="mt-6 max-w-md text-sm text-white/80 lg:text-base">{data.description}</p>
           <div data-hero="cta" className="mt-8 flex flex-wrap gap-3">
-            <Button as={Link} to={data.primaryCta.href}>{data.primaryCta.label}</Button>
-            <Button as={Link} to={data.secondaryCta.href} variant="outline">{data.secondaryCta.label}</Button>
+            {data.primaryCta?.href && <Button as={Link} to={data.primaryCta.href}>{data.primaryCta.label}</Button>}
+            {data.secondaryCta?.href && <Button as={Link} to={data.secondaryCta.href} variant="outline">{data.secondaryCta.label}</Button>}
           </div>
         </div>
       </Container>

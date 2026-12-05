@@ -42,7 +42,7 @@ async function main() {
   await seedList('stat', h.expertise.stats.map(({ id, ...r }) => r))
   await seedList('caseStudy', h.caseStudies.items.map((c) => ({ headline: c.headline, description: c.description, clientName: c.name, clientRole: c.role, photo: c.photo })))
   await seedList('partner', h.partners.items.map((p) => ({ name: p.name, logo: p.logo })))
-  await seedList('blogPost', h.blog.items.map((p) => ({ title: p.title, slug: p.slug, category: p.category, publishedAt: new Date(`${p.date} UTC`), image: p.image })))
+  await seedList('blogPost', h.blog.items.map((p) => ({ title: p.title, slug: p.slug, category: p.category, publishedAt: new Date(`${p.date} UTC`), image: p.image, excerpt: p.excerpt ?? null, body: p.body ?? null })))
   await seedList('socialLink', social.map((platform) => ({ platform, url: 'https://example.com' })))
   await seedList('navItem', [
     { label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Services', href: '/services' },

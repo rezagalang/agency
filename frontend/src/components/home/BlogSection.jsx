@@ -11,7 +11,7 @@ export default function BlogSection({ data }) {
             <p className="mb-3 text-sm font-medium text-accent">{data.eyebrow}</p>
             <h2 className="text-3xl lg:text-h2">{data.title}</h2>
           </div>
-          <Link to={data.link.href} className="text-sm text-accent underline-offset-4 transition-colors hover:underline">{data.link.label}</Link>
+          {data.link?.href && <Link to={data.link.href} className="text-sm text-accent underline-offset-4 transition-colors hover:underline">{data.link.label}</Link>}
         </div>
         <div data-reveal-group className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {data.items.map((p) => <BlogCard key={p.id} post={p} />)}

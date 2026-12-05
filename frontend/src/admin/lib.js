@@ -25,7 +25,7 @@ export function toDefaults(fields, row) {
   const out = {}
   for (const f of fields) {
     let v = getIn(row ?? {}, f.name)
-    if (v == null) v = f.name === 'published' && !row ? true : blank[f.type]?.() ?? ''
+    if (v == null) v = f.name === 'published' && !row ? true : (Object.hasOwn(blank, f.type) ? blank[f.type]() : '')
     if (f.type === 'date') v = String(v).slice(0, 10)
     if (f.type === 'imageList') v = Array.from({ length: f.count }, (_, i) => v[i] ?? null)
     setIn(out, f.name, v)
