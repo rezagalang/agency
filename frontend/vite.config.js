@@ -4,7 +4,13 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  server: { port: 5173 },
+  server: {
+    port: 5173,
+    // File arsip (mis. frontend.zip) bisa terkunci oleh proses lain (antivirus /
+    // archiver) di Windows → chokidar melempar EBUSY dan mematikan dev server.
+    // Kecualikan dari watcher: tidak relevan untuk HMR.
+    watch: { ignored: ['**/*.zip'] },
+  },
   build: {
     // Vendor dipecah ke chunk sendiri: cache browser lebih efektif dan tidak ada
     // satu chunk raksasa yang memicu warning 500 kB.

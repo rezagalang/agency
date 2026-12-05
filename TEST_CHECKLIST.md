@@ -100,7 +100,7 @@ npm run build  # Frontend production build
 
 ## Critical Issues Found
 
-See `BUG_REPORT.md` — 9 bugs found and fixed (2 high, 3 medium, 2 low, 2 dependency/security), including a full homepage crash on missing CTA data, an 8 px overflow at 1280 px, empty blog articles, a backend crash from an undeclared `dotenv` dependency, and a 740 kB bundle bloat from `import * as lucide-react`.
+See `BUG_REPORT.md` — 10 bugs found and fixed (2 high, 4 medium, 2 low, 2 dependency/security), including a full homepage crash on missing CTA data, an 8 px overflow at 1280 px, empty blog articles, a backend crash from an undeclared `dotenv` dependency, a 740 kB bundle bloat from `import * as lucide-react`, and a Windows EBUSY dev-server crash.
 
 ---
 

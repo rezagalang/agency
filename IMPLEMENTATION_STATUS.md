@@ -219,7 +219,7 @@
 | Production build | `npm run build` | success, no warnings |
 | Dependency audit | `npm audit` (backend + frontend) | **0 vulnerabilities** |
 
-**Bugs found & fixed:** 9 — see `BUG_REPORT.md` for full details:
+**Bugs found & fixed:** 10 - see `BUG_REPORT.md` for full details:
 1. BUG-001 wrong credentials in docs (MEDIUM) → docs now reference `backend/.env`
 2. BUG-002 homepage white-screen when a section loses nested CTA fields (HIGH) → defensive rendering + regression test
 3. BUG-003 8 px horizontal overflow at 1280 px (MEDIUM) → carousel arrows shown only ≥1400 px
@@ -229,6 +229,7 @@
 7. BUG-007 same carousel root cause as BUG-003
 8. BUG-008 740 kB bundle bloat from `import * as lucide-react` (MEDIUM, perf) → 187-icon registry + lazy full-catalog fallback; first-load 1,074 kB → 375 kB
 9. BUG-009 dependency CVEs incl. 1 critical (HIGH) → zod 4, bcrypt 6, resolvers 7, prisma lockfile fix
+10. BUG-010 dev server EBUSY crash watching `frontend.zip` (LOW, Windows) → archives excluded from the HMR watcher
 
 **Test infrastructure added:** root `npm test` / `test:backend` / `test:frontend` / `test:e2e`, `playwright.config.js`, `backend/test/api.test.js`, 7 Vitest suites, `e2e/` specs.
 

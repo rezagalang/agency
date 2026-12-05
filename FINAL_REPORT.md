@@ -48,6 +48,7 @@ Full details in `BUG_REPORT.md`.
 | BUG-007 | medium | Carousel arrows (same root cause as BUG-003) | **FIXED** (same change) |
 | BUG-008 | medium (perf) | Main bundle 1,298 kB — 71% was `import * as lucide-react` (2,600 icons) | **FIXED** — 187-icon named registry + lazy full-catalog fallback (feature intact); first-load **1,074 kB → 375 kB (113 kB gzip)**; vendors split; build warning gone |
 | BUG-009 | **high** | Dependency CVEs incl. 1 critical (`tar` via bcrypt, high `zod` ×2) | **FIXED** — zod 4.6.7, bcrypt 6.0.0, resolvers 7, lockfile fix; `npm audit` = 0; all suites re-run green after upgrades |
+| BUG-010 | low (Windows) | Dev server killed by `EBUSY` watching `frontend.zip` | **FIXED** — archives excluded from HMR watcher (file untouched); server back to HTTP 200 |
 
 Also fixed during audit: `frontend/src/admin/lib.js` `toDefaults` date-field bug (empty string vs `null`), test-flake in the media E2E (count read during spinner → now waits for the grid).
 
@@ -92,6 +93,6 @@ npm audit --prefix backend && npm audit --prefix frontend     # 0 vulnerabilitie
 
 ## 6. Sign-off
 
-- **Overall status: PASS** — 209/209 automated checks green, 0 FAIL, 0 BLOCKED, 9 bugs found-and-fixed (2 high), 4 items explicitly NOT TESTED.
+- **Overall status: PASS** — 209/209 automated checks green, 0 FAIL, 0 BLOCKED, 10 bugs found-and-fixed (2 high), 4 items explicitly NOT TESTED.
 - Tester: automated QA audit (custom API harness + node:test + Vitest + Playwright) with manual code review.
 - Date: 2026-12-05.

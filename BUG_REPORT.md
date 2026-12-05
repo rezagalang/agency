@@ -123,6 +123,18 @@ Same root cause as BUG-003; kept separate in the test log for traceability. **St
 
 ---
 
+## BUG-010 — Dev server crashes with EBUSY watching `frontend.zip` (LOW, Windows-only)
+
+**Status: FIXED**
+
+Vite's file watcher tried to watch `frontend/frontend.zip` (a user archive, frequently locked by an antivirus/archiver process on Windows) and the thrown `EBUSY` error killed the dev server process entirely.
+
+- **Reproduction (observed live):** frontend background shell exited with `Error: EBUSY: resource busy or locked, watch 'D:\Project\agency\frontend\frontend.zip'`.
+- **Fix:** `frontend/vite.config.js` — `server.watch.ignored: ['**/*.zip']`. Archives are irrelevant to HMR; the file itself was **not** touched or deleted.
+- **Retest:** dev server restarted → `http://localhost:5173` returns HTTP 200; subsequent E2E run passed against it.
+
+---
+
 ## Observations (not bugs, documented)
 
 1. **Main bundle still 375 kB (113 kB gz)** — acceptable for a marketing site; further gains would require lazy public routes (judged not worth the UX trade-off in this audit).
