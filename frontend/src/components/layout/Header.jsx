@@ -10,6 +10,7 @@ import { useHomeContent } from '../../hooks/useHomeContent.js'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [closedId, setClosedId] = useState(null) // dropdown yang ditutup paksa setelah item dipilih
   const scrolled = useHeaderScrolled()
   const { data } = useHomeContent()
   const items = data?.nav ?? []
@@ -21,15 +22,15 @@ export default function Header() {
         <Logo />
         <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {items.map((i) => (
-            <div key={i.id} className="group relative">
+            <div key={i.id} className="group relative" onMouseLeave={() => setClosedId((id) => (id === i.id ? null : id))}>
               <NavLink to={i.href} className="relative flex items-center gap-1 py-6 text-sm text-heading transition-colors duration-200 after:absolute after:bottom-[18px] after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-accent hover:after:scale-x-100 focus-visible:after:scale-x-100">
                 {i.label}
                 {i.children.length > 0 && <ChevronDown size={14} aria-hidden="true" className="transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />}
               </NavLink>
               {i.children.length > 0 && (
-                <ul className="invisible absolute left-0 top-full min-w-48 translate-y-1 border border-line bg-white py-2 opacity-0 shadow-card transition-[opacity,translate,visibility] duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <ul className={`invisible absolute left-0 top-full min-w-48 translate-y-1 border border-line bg-white py-2 opacity-0 shadow-card transition-[opacity,translate,visibility] duration-200 ${closedId === i.id ? '' : 'group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100'}`}>
                   {i.children.map((c) => (
-                    <li key={c.id}><Link to={c.href} className="block px-4 py-2 text-sm text-heading transition-colors duration-150 hover:bg-soft hover:text-accent">{c.label}</Link></li>
+                    <li key={c.id}><Link to={c.href} onClick={(e) => { e.currentTarget.blur(); setClosedId(i.id) }} className="block px-4 py-2 text-sm text-heading transition-colors duration-150 hover:bg-soft hover:text-accent">{c.label}</Link></li>
                   ))}
                 </ul>
               )}

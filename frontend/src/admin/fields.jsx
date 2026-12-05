@@ -78,6 +78,40 @@ function StringListField({ value = [], onChange }) {
   )
 }
 
+function LinkListField({ value = [], onChange }) {
+  const set = (i, patch) => onChange(value.map((x, j) => (j === i ? { ...x, ...patch } : x)))
+  return (
+    <div className="space-y-2">
+      {value.map((v, i) => (
+        <div key={i} className="flex gap-2">
+          <input className={`${inputCls} h-10`} value={v.label ?? ''} placeholder="Label" onChange={(e) => set(i, { label: e.target.value })} aria-label={`Label ${i + 1}`} />
+          <input className={`${inputCls} h-10`} value={v.href ?? ''} placeholder="/about or https://…" onChange={(e) => set(i, { href: e.target.value })} aria-label={`Link ${i + 1}`} />
+          <Btn type="button" variant="ghost" aria-label="Remove item" onClick={() => onChange(value.filter((_, j) => j !== i))}><Trash2 size={16} /></Btn>
+        </div>
+      ))}
+      <Btn type="button" variant="secondary" size="sm" onClick={() => onChange([...value, { label: '', href: '' }])}><Plus size={14} aria-hidden="true" />Add link</Btn>
+    </div>
+  )
+}
+
+function BlockListField({ value = [], onChange }) {
+  const set = (i, patch) => onChange(value.map((x, j) => (j === i ? { ...x, ...patch } : x)))
+  return (
+    <div className="space-y-4">
+      {value.map((v, i) => (
+        <div key={i} className="space-y-2 border border-line p-3">
+          <div className="flex gap-2">
+            <input className={`${inputCls} h-10`} value={v.heading ?? ''} placeholder="Section heading" onChange={(e) => set(i, { heading: e.target.value })} aria-label={`Heading ${i + 1}`} />
+            <Btn type="button" variant="ghost" aria-label="Remove section" onClick={() => onChange(value.filter((_, j) => j !== i))}><Trash2 size={16} /></Btn>
+          </div>
+          <textarea rows={5} className={`${inputCls} py-2`} value={v.body ?? ''} placeholder="Text (separate paragraphs with a blank line)" onChange={(e) => set(i, { body: e.target.value })} aria-label={`Text ${i + 1}`} />
+        </div>
+      ))}
+      <Btn type="button" variant="secondary" size="sm" onClick={() => onChange([...value, { heading: '', body: '' }])}><Plus size={14} aria-hidden="true" />Add section</Btn>
+    </div>
+  )
+}
+
 function ImageListField({ value = [], onChange, count }) {
   return (
     <div className="space-y-4">
@@ -109,11 +143,13 @@ export function FieldRenderer({ f, control, register, errors, parentOptions = []
         {f.hint && <p className="mt-1 text-xs">{f.hint}</p>}
       </div>
     )
-  } else if (['image', 'stringList', 'imageList'].includes(f.type)) {
+  } else if (['image', 'stringList', 'linkList', 'blockList', 'imageList'].includes(f.type)) {
     input = (
       <Controller name={f.name} control={control} render={({ field }) =>
         f.type === 'image' ? <ImageField id={id} value={field.value} onChange={field.onChange} />
         : f.type === 'stringList' ? <StringListField value={field.value} onChange={field.onChange} />
+        : f.type === 'blockList' ? <BlockListField value={field.value} onChange={field.onChange} />
+        : f.type === 'linkList' ? <LinkListField value={field.value} onChange={field.onChange} />
         : <ImageListField value={field.value} onChange={field.onChange} count={f.count} />} />
     )
   } else input = <input id={id} type={f.type === 'date' ? 'date' : f.type === 'url' ? 'url' : 'text'} className={`${inputCls} h-10`} {...reg} />

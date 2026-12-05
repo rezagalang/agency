@@ -3,6 +3,8 @@ import { z } from 'zod'
 import crypto from 'node:crypto'
 import { prisma } from '../lib/prisma.js'
 import { httpError } from '../utils/httpError.js'
+import { normalizeFooter } from '../utils/footer.js'
+import { defaultTerms } from '../config/terms.js'
 
 const router = Router()
 const live = { where: { published: true }, orderBy: { sortOrder: 'asc' } }
@@ -34,7 +36,13 @@ router.get('/home', async (_req, res) => {
   const withItems = (intro, extra) => (intro ? { ...intro, ...extra } : null)
 
   res.json({
-    nav: nav.map((n) => ({ id: n.id, label: n.label, href: n.href, children: n.children.map((c) => ({ id: c.id, label: c.label, href: c.href })) })),
+    nav: nav.map((n) => ({
+      id: n.id, label: n.label, href: n.href,
+      // Dropdown Services otomatis dari tabel Service (published, urut sortOrder)
+      children: n.href === '/services'
+        ? [{ id: 'all-services', label: 'All services', href: '/services' }, ...services.map((x) => ({ id: x.id, label: x.title, href: `/services/${x.slug}` }))]
+        : n.children.map((c) => ({ id: c.id, label: c.label, href: c.href })),
+    })),
     hero: s.hero ?? null,
     trust: trust.map(({ id, icon, text }) => ({ id, icon, text })),
     services: withItems(s.servicesIntro, { items: services.map(({ id, title, slug, description, image }) => ({ id, title, slug, description, image })) }),
@@ -46,11 +54,24 @@ router.get('/home', async (_req, res) => {
     cta: s.cta ?? null,
     partners: withItems(s.partnersIntro, { items: partners.map(({ id, name, logo, url }) => ({ id, name, logo, url })) }),
     blog: withItems(s.blogIntro, { items: posts.map(postCard) }),
-    footer: st.footer ? { ...st.footer, social: social.map(({ platform, url }) => ({ platform, url })) } : null,
+    footer: st.footer
+      ? {
+          ...normalizeFooter(st.footer),
+          // Kolom Services otomatis dari tabel Service (published, urut sortOrder)
+          services: services.map((x) => ({ label: x.title, href: `/services/${x.slug}` })),
+          social: social.map(({ platform, url }) => ({ platform, url })),
+        }
+      : null,
     general: st.general ?? null,
     branding: st.branding ?? null,
     seo: st.seo ?? null,
   })
+})
+
+router.get('/terms', async (_req, res) => {
+  const row = await prisma.setting.findUnique({ where: { key: 'terms' } })
+  const v = row?.value
+  res.json(Array.isArray(v?.sections) && v.sections.length ? v : defaultTerms)
 })
 
 router.get('/services', async (_req, res) => {

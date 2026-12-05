@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcrypt'
 import { homeContent as h } from './seedData.js'
+import { defaultTerms } from '../src/config/terms.js'
 
 const prisma = new PrismaClient()
 const strip = ({ items, testimonial, stats, ...rest }) => rest
@@ -30,8 +31,9 @@ async function main() {
     await prisma.section.upsert({ where: { key }, update: {}, create: { key, content, sortOrder: order++ } })
   }
 
-  const { social, ...footer } = h.footer
+  const { social, services: _autoServices, ...footer } = h.footer
   await prisma.setting.upsert({ where: { key: 'footer' }, update: {}, create: { key: 'footer', value: footer } })
+  await prisma.setting.upsert({ where: { key: 'terms' }, update: {}, create: { key: 'terms', value: defaultTerms } })
   await prisma.setting.upsert({ where: { key: 'seo' }, update: {}, create: { key: 'seo', value: { title: 'Business — Financial guidance for your business', description: h.hero.description } } })
   await prisma.setting.upsert({ where: { key: 'general' }, update: {}, create: { key: 'general', value: { siteName: 'Business', ctaLabel: 'Book a consultation', ctaHref: '/contact' } } })
 

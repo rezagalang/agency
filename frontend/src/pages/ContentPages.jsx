@@ -4,6 +4,7 @@ import { Loader2, ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { api } from '../lib/api.js'
 import Container from '../components/common/Container.jsx'
+import PageHero from '../components/common/PageHero.jsx'
 import Button from '../components/common/Button.jsx'
 import Media from '../components/common/Media.jsx'
 import BlogCard from '../components/common/BlogCard.jsx'
@@ -46,8 +47,9 @@ export function ContactPage() {
   }
 
   return (
-    <main id="main"><Container className="section-y max-w-2xl">
-      <h1 data-reveal className="text-3xl lg:text-h2">Get in touch</h1>
+    <main id="main">
+      <PageHero title="Get in touch" />
+      <Container className="section-y max-w-2xl">
       <p data-reveal data-reveal-delay="0.1" className="mt-3 text-gray-600">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
 
       <form data-reveal-group onSubmit={handleSubmit} className="mt-10 space-y-6">
@@ -104,9 +106,11 @@ export function AboutPage() {
   return (
     <State query={q}>
       {q.data && (
-        <main id="main"><Container data-reveal-group className="section-y">
+        <main id="main">
+          <PageHero title="About us" />
+          <Container data-reveal-group className="section-y">
           <p className="text-sm font-medium text-accent">{q.data.eyebrow}</p>
-          <h1 className="mt-2 text-3xl lg:text-h2">{q.data.title}</h1>
+          <h2 className="mt-2 text-3xl lg:text-h2">{q.data.title}</h2>
           <div className="mt-10 max-w-3xl">
             <p className="text-sm lg:text-base">{q.data.description}</p>
             {q.data.bullets && <ul className="mt-8 space-y-3">
@@ -125,9 +129,10 @@ export function ServicesListPage() {
   const q = useQuery({ queryKey: ['services'], queryFn: () => api.get('/public/services').then((r) => r.data?.items) })
   return (
     <State query={q}>
-      <main id="main"><Container className="section-y">
-        <h1 data-reveal className="text-3xl lg:text-h2">Our services</h1>
-        <div data-reveal-group className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <main id="main">
+        <PageHero title="Our services" />
+        <Container className="section-y">
+        <div data-reveal-group className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {q.data?.map((s) => (
             <Link key={s.id} to={`/services/${s.slug}`} className="block group">
               <article className="flex h-full flex-col rounded-lg border border-gray-200 p-6 transition-[border-color,box-shadow,translate] duration-300 hover:border-accent hover:shadow-lg motion-safe:group-hover:-translate-y-1">
@@ -152,9 +157,10 @@ export function CaseStudiesListPage() {
   const q = useQuery({ queryKey: ['case-studies'], queryFn: () => api.get('/public/case-studies').then((r) => r.data?.items) })
   return (
     <State query={q}>
-      <main id="main"><Container className="section-y">
-        <h1 data-reveal className="text-3xl lg:text-h2">Client success stories</h1>
-        <div data-reveal-group className="mt-10 grid gap-6 md:grid-cols-2">
+      <main id="main">
+        <PageHero title="Client success stories" />
+        <Container className="section-y">
+        <div data-reveal-group className="grid gap-6 md:grid-cols-2">
           {q.data?.map((c) => <TestimonialCard key={c.id} item={c} />)}
         </div>
       </Container></main>
@@ -183,9 +189,10 @@ export function BlogListPage() {
   const q = useQuery({ queryKey: ['blog'], queryFn: () => api.get('/public/blog-posts').then((r) => r.data.items) })
   return (
     <State query={q}>
-      <main id="main"><Container className="section-y">
-        <h1 data-reveal className="text-3xl lg:text-h2">Latest insights</h1>
-        <div data-reveal-group className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">{q.data?.map((p) => <BlogCard key={p.id} post={p} />)}</div>
+      <main id="main">
+        <PageHero title="Latest insights" />
+        <Container className="section-y">
+        <div data-reveal-group className="grid gap-x-12 gap-y-10 md:grid-cols-2">{q.data?.map((p) => <BlogCard key={p.id} post={p} />)}</div>
       </Container></main>
     </State>
   )
@@ -203,6 +210,31 @@ export function BlogPostPage() {
           <Media src={q.data.image} alt="" className="mt-8 aspect-[16/9] w-full" />
           <div className="mt-8 whitespace-pre-line">{q.data.body || q.data.excerpt || 'This article does not have content yet.'}</div>
         </Container></main>
+      )}
+    </State>
+  )
+}
+
+export function TermsPage() {
+  const q = useQuery({ queryKey: ['terms'], queryFn: () => api.get('/public/terms').then((r) => r.data), retry: false })
+  return (
+    <State query={q}>
+      {q.data && (
+        <main id="main">
+          <PageHero title={q.data.title || 'Terms & conditions'} />
+          <Container className="section-y">
+            <div className="max-w-2xl space-y-14">
+              {(q.data.sections ?? []).map((sec, i) => (
+                <section key={`${sec.heading}-${i}`}>
+                  <h2 className="text-2xl text-heading">{sec.heading}</h2>
+                  <div className="mt-4 space-y-4 text-sm">
+                    {String(sec.body ?? '').split(/\n\s*\n/).filter((p) => p.trim()).map((p, j) => <p key={j} className="break-words">{p.trim()}</p>)}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </Container>
+        </main>
       )}
     </State>
   )

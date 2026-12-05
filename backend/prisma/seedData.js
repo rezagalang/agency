@@ -112,7 +112,7 @@ export const homeContent = {
     phone: '+1-234-234-5678',
     email: 'info@mywebsite.com',
     address: '100 Business Plaza, Suite 200, New Rochelle, NY 10801',
-    info: ['About us', 'Case studies', 'News & articles', 'Contact', 'Terms & conditions'],
+    info: [{ label: 'About us', href: '/about' }, { label: 'Case studies', href: '/case-studies' }, { label: 'News & articles', href: '/blog' }, { label: 'Contact', href: '/contact' }, { label: 'Terms & conditions', href: '/terms' }],
     services: ['Business financial advisory', 'Financial planning & strategy', 'Tax planning & optimization', 'Investment strategy & planning', 'Risk management & compliance', 'Budgeting & cash flow management'],
     social: ['X', 'Facebook', 'YouTube', 'Instagram'],
     copyright: '© 2026 Business. All rights reserved.',

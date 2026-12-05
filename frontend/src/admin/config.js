@@ -62,7 +62,8 @@ export const settingDefs = {
   general: { title: 'General', fields: [t('siteName', 'Site name', { required: true }), t('ctaLabel', 'Header button label', { hint: 'Default: Book a consultation' }), t('ctaHref', 'Header button link', { hint: 'Default: /contact' })] },
   branding: { title: 'Logo & branding', fields: [img('logo', 'Logo image'), t('logoText', 'Logo text', { hint: 'Shown next to the logo. Leave empty to use the site name.' })] },
   seo: { title: 'SEO', fields: [t('title', 'Page title', { required: true }), area('description', 'Meta description', { rows: 3, hint: 'Aim for 120–160 characters.' })] },
-  footer: { title: 'Footer & contact', fields: [area('description', 'Company description', { rows: 3 }), t('phone', 'Phone'), t('email', 'Email'), area('address', 'Address', { rows: 2 }), { name: 'info', label: 'Info links', type: 'stringList' }, { name: 'services', label: 'Services links', type: 'stringList' }, t('copyright', 'Copyright text')] },
+  terms: { title: 'Terms & conditions', fields: [t('title', 'Page title', { required: true }), { name: 'sections', label: 'Sections', type: 'blockList', hint: 'Each section has a heading and text. Separate paragraphs with a blank line.' }] },
+  footer: { title: 'Footer & contact', fields: [area('description', 'Company description', { rows: 3 }), t('phone', 'Phone'), t('email', 'Email'), area('address', 'Address', { rows: 2 }), { name: 'info', label: 'Info links', type: 'linkList', hint: 'Leave the link empty to show plain text. The Services column is filled automatically from Services.' }, t('copyright', 'Copyright text')] },
 }
 
 export function crumbsFor(pathname) {

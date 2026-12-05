@@ -48,6 +48,14 @@ test('GET /api/health returns ok', async () => {
   assert.equal(r.data.status, 'ok')
 })
 
+test('GET /api/public/terms returns the terms page content', async () => {
+  const r = await req('GET', '/public/terms')
+  assert.equal(r.status, 200)
+  assert.ok(r.data.title, 'title')
+  assert.ok(Array.isArray(r.data.sections) && r.data.sections.length > 0, 'sections')
+  assert.ok(r.data.sections.every((x) => x.heading && typeof x.body === 'string'), 'section shape')
+})
+
 test('GET /api/public/home returns the full homepage payload', async () => {
   const r = await req('GET', '/public/home')
   assert.equal(r.status, 200)
@@ -56,6 +64,12 @@ test('GET /api/public/home returns the full homepage payload', async () => {
   assert.ok(h.hero?.title, 'hero')
   assert.ok(h.trust.length > 0, 'trust')
   assert.ok(h.services.items.length > 0, 'services')
+  assert.deepEqual(h.footer.services.map((x) => x.href), h.services.items.map((x) => `/services/${x.slug}`), 'footer services mirror services')
+  assert.ok(h.footer.info.every((i) => typeof i.label === 'string' && typeof i.href === 'string'), 'footer info items are {label, href}')
+  const svcNav = h.nav.find((n) => n.href === '/services')
+  assert.ok(svcNav, 'services nav item')
+  assert.equal(svcNav.children[0].href, '/services', 'All services first')
+  assert.deepEqual(svcNav.children.slice(1).map((c) => c.href), h.services.items.map((x) => `/services/${x.slug}`), 'dropdown mirrors services')
   assert.ok(h.about?.title, 'about')
   assert.ok(h.targetClients.items.length > 0, 'target clients')
   assert.ok(h.benefits.items.length > 0, 'benefits')

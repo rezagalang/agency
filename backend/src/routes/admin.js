@@ -6,6 +6,8 @@ import { prisma } from '../lib/prisma.js'
 import { requireAuth } from '../middleware/auth.js'
 import { upload, uploadDir } from '../middleware/upload.js'
 import { crudRouter } from '../utils/crud.js'
+import { normalizeFooter } from '../utils/footer.js'
+import { defaultTerms } from '../config/terms.js'
 import { httpError } from '../utils/httpError.js'
 import { schemas, SECTION_KEYS, SETTING_KEYS, jsonObject } from '../schemas/content.js'
 
@@ -54,7 +56,9 @@ router.put('/sections/:key', async (req, res) => {
 // Pengaturan situs (general, branding, seo, footer, contact)
 router.get('/settings/:key', async (req, res) => {
   const key = keyOf(SETTING_KEYS).parse(req.params.key)
-  res.json(await prisma.setting.findUnique({ where: { key } }) ?? { key, value: {} })
+  const row = await prisma.setting.findUnique({ where: { key } }) ?? { key, value: {} }
+  if (key === 'terms' && !Array.isArray(row.value?.sections)) return res.json({ ...row, value: defaultTerms })
+  res.json(key === 'footer' ? { ...row, value: normalizeFooter(row.value) } : row)
 })
 router.put('/settings/:key', async (req, res) => {
   const key = keyOf(SETTING_KEYS).parse(req.params.key)

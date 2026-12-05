@@ -15,34 +15,24 @@ function XLogo({ size = 16, ...rest }) {
 
 const brand = { x: XLogo, twitter: XLogo, facebook: Facebook, instagram: Instagram, youtube: Youtube, linkedin: Linkedin }
 
-// Footer settings hanya menyimpan teks tanpa URL, jadi label dipetakan ke rute
-// yang benar-benar ada. Label tanpa halaman dirender sebagai teks biasa — bukan
-// link mati ke "#".
-const ROUTES = {
-  'about us': '/about',
-  'case studies': '/case-studies',
-  'news & articles': '/blog',
-  contact: '/contact',
-  home: '/',
-  services: '/services',
-  blog: '/blog',
+// Item footer: { label, href }. href kosong -> teks biasa (bukan link mati ke "#").
+// Tetap menerima string polos untuk data lama.
+const toItem = (i) => (typeof i === 'string' ? { label: i, href: '' } : { label: i?.label ?? '', href: i?.href ?? '' })
+
+function FooterLink({ href, children }) {
+  if (!href) return <span>{children}</span>
+  const cls = 'transition-colors duration-200 hover:text-accent'
+  if (/^(https?:|mailto:|tel:)/i.test(href)) return <a href={href} target="_blank" rel="noreferrer" className={cls}>{children}</a>
+  return <Link to={href} className={cls}>{children}</Link>
 }
-const toRoute = (label) => ROUTES[String(label).trim().toLowerCase()] ?? null
 
 const col = (title, items = []) => (
   <nav aria-label={title}>
     <h3 className="text-sm font-semibold text-heading">{title}</h3>
     <ul className="mt-4 space-y-2 text-sm">
-      {items.map((i) => {
-        const href = toRoute(i)
-        return (
-          <li key={i}>
-            {href
-              ? <Link to={href} className="transition-colors duration-200 hover:text-accent">{i}</Link>
-              : <span>{i}</span>}
-          </li>
-        )
-      })}
+      {items.map(toItem).map((i, idx) => (
+        <li key={`${i.href}-${i.label}-${idx}`}><FooterLink href={i.href}>{i.label}</FooterLink></li>
+      ))}
     </ul>
   </nav>
 )

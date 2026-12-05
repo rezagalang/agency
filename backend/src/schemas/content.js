@@ -27,5 +27,5 @@ export const schemas = {
 }
 
 export const SECTION_KEYS = ['hero', 'servicesIntro', 'about', 'targetClientsIntro', 'benefitsIntro', 'testimonial', 'expertise', 'casesIntro', 'cta', 'partnersIntro', 'blogIntro']
-export const SETTING_KEYS = ['general', 'branding', 'seo', 'footer', 'contact']
+export const SETTING_KEYS = ['general', 'branding', 'seo', 'footer', 'contact', 'terms']
 export const jsonObject = z.record(z.string(), z.any())
