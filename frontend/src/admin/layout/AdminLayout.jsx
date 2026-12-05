@@ -28,7 +28,9 @@ export default function AdminLayout() {
     <nav aria-label="Admin" className="p-3">
       <NavLink to="/admin" end className={link}><LayoutDashboard size={16} />Dashboard</NavLink>
       {group('Homepage content')}
-      {Object.entries(sectionDefs).map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
+      {Object.entries(sectionDefs).filter(([, d]) => d.group !== 'about').map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
+      {group('About page content')}
+      {Object.entries(sectionDefs).filter(([, d]) => d.group === 'about').map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
       {group('Collections')}
       {Object.entries(modules).map(([k, m]) => <NavLink key={k} to={`/admin/${k}`} className={link}><Icon name={m.icon} size={16} strokeWidth={1.75} />{m.title}</NavLink>)}
       {group('Site')}

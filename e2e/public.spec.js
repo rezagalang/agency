@@ -50,7 +50,7 @@ test.describe('public website', () => {
 
     // Nav items are seeded: Home, About, Services, Case Studies, Blog, Contact.
     for (const [label, url, heading] of [
-      ['About', /\/about$/, null],
+      ['About', /\/about$/, 'About our company'],
       ['Services', /\/services$/, 'Our services'],
       ['Case Studies', /\/case-studies$/, 'Case studies'],
       ['Blog', /\/blog$/, 'Latest insights'],
@@ -62,6 +62,19 @@ test.describe('public website', () => {
       if (heading) await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
       await expectNoHorizontalOverflow(page)
     }
+    expect(errors, errors.join('\n')).toEqual([])
+  })
+
+  test('about page renders every section from the CMS', async ({ page }) => {
+    const errors = trackPageErrors(page)
+    await page.goto('/about')
+    await expect(page.getByRole('heading', { level: 1, name: 'About our company' })).toBeVisible()
+    // Sections below the fold stay hidden until scrolled into view (scroll reveal), so only assert they are rendered.
+    for (const name of ['We help businesses make smart financial decisions', 'Our business philosophy', 'Partner with us for practical, reliable results', 'Your team of dedicated experts', 'Discover our history']) {
+      await expect(page.getByRole('heading', { level: 2, name })).toBeAttached()
+    }
+    await expect(page.getByRole('heading', { level: 3, name: 'Our first steps' })).toBeAttached()
+    await expectNoHorizontalOverflow(page)
     expect(errors, errors.join('\n')).toEqual([])
   })
 

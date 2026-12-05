@@ -4,14 +4,17 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy: #10265d;
-  --color-navy-deep: #0b1e50;
-  --color-accent: #2366e8;
-  --color-accent-dark: #1b53c4;
-  --color-soft: #f6f8fb;
-  --color-line: #e4e9f2;
-  --color-body: #667085;
-  --color-heading: #172033;
+  --color-navy: #11296c;
+  --color-navy-deep: #101e4c;
+  --color-navy-curve: #133a9a;
+  --color-accent: #165dfc;
+  --color-accent-dark: #0f49d1;
+  --color-accent-light: #53a3ff; /* aksen di atas latar navy (eyebrow, centang) */
+  --color-accent-soft: #badaff;  /* garis penghubung timeline */
+  --color-soft: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-body: #47566b;
+  --color-heading: #0f172a;
 
   --container-site: 1280px;
 
@@ -23,7 +26,7 @@
   --text-h3--line-height: 1.35;
 
   --radius-ui: 2px;
-  --shadow-card: 0 1px 2px rgb(16 38 93 / 0.06), 0 8px 24px rgb(16 38 93 / 0.06);
+  --shadow-card: 0 1px 2px rgb(16 30 76 / 0.06), 0 8px 24px rgb(16 30 76 / 0.06);
 
   /* Animasi CSS ringan untuk panel menu mobile */
   --animate-fade-in: fade-in 0.25s ease-out both;

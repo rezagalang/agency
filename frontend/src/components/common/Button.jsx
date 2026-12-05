@@ -1,5 +1,5 @@
 const variants = {
-  primary: 'bg-accent text-white hover:bg-accent-dark border border-accent hover:border-accent-dark hover:shadow-[0_8px_20px_-8px_rgb(35_102_232/0.6)]',
+  primary: 'bg-accent text-white hover:bg-accent-dark border border-accent hover:border-accent-dark hover:shadow-[0_8px_20px_-8px_rgb(22_93_252/0.6)]',
   outline: 'bg-transparent text-white border border-white/70 hover:bg-white hover:text-navy hover:shadow-[0_8px_20px_-10px_rgb(0_0_0/0.45)]',
   outlineDark: 'bg-transparent text-heading border border-line hover:border-navy hover:shadow-card',
 }

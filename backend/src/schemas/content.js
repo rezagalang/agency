@@ -28,6 +28,8 @@ export const schemas = {
     image: img, publishedAt: z.coerce.date().optional(),
     seoTitle: z.string().max(120).nullable().optional(), seoDesc: z.string().max(300).nullable().optional(), ...base,
   }),
+  teamMember: z.object({ name: text(120), role: text(160), photo: img, ...base }),
+  milestone: z.object({ year: text(20), title: text(200), body: text(4000), image: img, ...base }),
   socialLink: z.object({ platform: text(40), url: z.string().url(), ...base }),
   navItem: z.object({
     label: text(80), href: text(300), parentId: z.string().nullable().optional(),
@@ -35,6 +37,8 @@ export const schemas = {
   }),
 }
 
-export const SECTION_KEYS = ['hero', 'servicesIntro', 'about', 'targetClientsIntro', 'benefitsIntro', 'testimonial', 'expertise', 'casesIntro', 'cta', 'partnersIntro', 'blogIntro']
+export const SECTION_KEYS = ['hero', 'servicesIntro', 'about', 'targetClientsIntro', 'benefitsIntro', 'testimonial', 'expertise', 'casesIntro', 'cta', 'partnersIntro', 'blogIntro',
+  // About page
+  'aboutIntro', 'aboutStats', 'aboutPhilosophy', 'aboutWhy', 'aboutTeam', 'aboutHistory', 'aboutCta']
 export const SETTING_KEYS = ['general', 'branding', 'seo', 'footer', 'contact', 'terms']
 export const jsonObject = z.record(z.string(), z.any())

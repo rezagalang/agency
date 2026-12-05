@@ -41,7 +41,7 @@ export default function Footer() {
   const { data } = useHomeContent()
   const f = data?.footer
   return (
-    <footer className="border-t border-line bg-white pt-16">
+    <footer className="bg-soft pt-16">
       <Container>
         {f && (
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_1fr_1.2fr]">
@@ -63,7 +63,7 @@ export default function Footer() {
               </ul>
               <form role="search" className="relative mt-6" onSubmit={(e) => e.preventDefault()}>
                 <label htmlFor="footer-search" className="sr-only">Search</label>
-                <input id="footer-search" type="search" placeholder="Search..." className="h-11 w-full border border-line px-4 pr-11 text-sm" />
+                <input id="footer-search" type="search" placeholder="Search..." className="h-11 w-full border border-line bg-white px-4 pr-11 text-sm" />
                 <button className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center" aria-label="Search"><Search size={16} /></button>
               </form>
             </div>

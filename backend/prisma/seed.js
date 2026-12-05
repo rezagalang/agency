@@ -3,6 +3,7 @@ import bcrypt from 'bcrypt'
 import { homeContent as h } from './seedData.js'
 import { defaultTerms } from '../src/config/terms.js'
 import { caseCategories, caseProjects } from './caseData.js'
+import { aboutDefaults, aboutTeamMembers, aboutMilestones } from '../src/config/aboutDefaults.js'
 
 const prisma = new PrismaClient()
 const strip = ({ items, testimonial, stats, ...rest }) => rest
@@ -26,6 +27,7 @@ async function main() {
     hero: h.hero, servicesIntro: strip(h.services), about: h.about, targetClientsIntro: strip(h.targetClients),
     benefitsIntro: strip(h.benefits), testimonial: h.benefits.testimonial, expertise: strip(h.expertise),
     casesIntro: strip(h.caseStudies), cta: h.cta, partnersIntro: strip(h.partners), blogIntro: strip(h.blog),
+    ...aboutDefaults, // halaman About
   }
   let order = 0
   for (const [key, content] of Object.entries(sections)) {
@@ -46,6 +48,8 @@ async function main() {
   await seedList('caseStudy', h.caseStudies.items.map((c) => ({ headline: c.headline, description: c.description, clientName: c.name, clientRole: c.role, photo: c.photo })))
   await seedList('partner', h.partners.items.map((p) => ({ name: p.name, logo: p.logo })))
   await seedList('blogPost', h.blog.items.map((p) => ({ title: p.title, slug: p.slug, category: p.category, publishedAt: new Date(`${p.date} UTC`), image: p.image, excerpt: p.excerpt ?? null, body: p.body ?? null })))
+  await seedList('teamMember', aboutTeamMembers)
+  await seedList('milestone', aboutMilestones)
   await seedList('socialLink', social.map((platform) => ({ platform, url: 'https://example.com' })))
   await seedList('navItem', [
     { label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Services', href: '/services' },

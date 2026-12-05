@@ -34,6 +34,8 @@ const modules = {
   'case-categories': { model: 'caseCategory', schema: schemas.caseCategory, searchField: 'name' },
   'partners': { model: 'partner', schema: schemas.partner, searchField: 'name' },
   'blog-posts': { model: 'blogPost', schema: schemas.blogPost, searchField: 'title', orderBy: { publishedAt: 'desc' } },
+  'team-members': { model: 'teamMember', schema: schemas.teamMember, searchField: 'name' },
+  'milestones': { model: 'milestone', schema: schemas.milestone, searchField: 'title' },
   'social-links': { model: 'socialLink', schema: schemas.socialLink, searchField: 'platform' },
   'nav-items': { model: 'navItem', schema: schemas.navItem, searchField: 'label' },
 }

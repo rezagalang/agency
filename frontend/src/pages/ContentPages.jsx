@@ -1,26 +1,15 @@
 import { Link, useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { Loader2, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { api } from '../lib/api.js'
 import Container from '../components/common/Container.jsx'
 import PageHero from '../components/common/PageHero.jsx'
 import Button from '../components/common/Button.jsx'
 import Media from '../components/common/Media.jsx'
+import QueryState from '../components/common/QueryState.jsx'
 import BlogCard from '../components/common/BlogCard.jsx'
 import ServiceCard from '../components/common/ServiceCard.jsx'
-
-function State({ query, children }) {
-  if (query.isLoading) return <main id="main" className="flex min-h-[50vh] items-center justify-center"><Loader2 className="animate-spin text-accent" aria-label="Loading" /></main>
-  if (query.isError) return (
-    <main id="main"><Container className="section-y text-center">
-      <h1 className="text-h2">Not found</h1>
-      <p className="mt-3">This page doesn't exist or isn't published.</p>
-      <Button as={Link} to="/" className="mt-8">Back to home</Button>
-    </Container></main>
-  )
-  return children
-}
 
 export function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
@@ -100,34 +89,10 @@ export function ContactPage() {
   )
 }
 
-export function AboutPage() {
-  const q = useQuery({ queryKey: ['about'], queryFn: () => api.get('/public/home').then((r) => r.data?.about), retry: false })
-  return (
-    <State query={q}>
-      {q.data && (
-        <main id="main">
-          <PageHero title="About us" />
-          <Container data-reveal-group className="section-y">
-          <p className="text-sm font-medium text-accent">{q.data.eyebrow}</p>
-          <h2 className="mt-2 text-3xl lg:text-h2">{q.data.title}</h2>
-          <div className="mt-10 max-w-3xl">
-            <p className="text-sm lg:text-base">{q.data.description}</p>
-            {q.data.bullets && <ul className="mt-8 space-y-3">
-              {q.data.bullets.map((x) => (
-                <li key={x} className="flex items-center gap-3 text-sm">• {x}</li>
-              ))}
-            </ul>}
-          </div>
-        </Container></main>
-      )}
-    </State>
-  )
-}
-
 export function ServicesListPage() {
   const q = useQuery({ queryKey: ['services'], queryFn: () => api.get('/public/services').then((r) => r.data?.items) })
   return (
-    <State query={q}>
+    <QueryState query={q}>
       <main id="main">
         <PageHero title="Our services" />
         <Container className="section-y">
@@ -148,7 +113,7 @@ export function ServicesListPage() {
           ))}
         </div>
       </Container></main>
-    </State>
+    </QueryState>
   )
 }
 
@@ -158,7 +123,7 @@ export function CaseStudiesListPage() {
   const categories = (q.data?.categories ?? []).filter((c) => c.count > 0)
   const items = (q.data?.items ?? []).filter((c) => !active || c.categories.some((x) => x.slug === active))
   return (
-    <State query={q}>
+    <QueryState query={q}>
       <main id="main">
         <PageHero title="Case studies" />
         {categories.length > 0 && (
@@ -204,7 +169,7 @@ export function CaseStudiesListPage() {
           )}
         </Container>
       </main>
-    </State>
+    </QueryState>
   )
 }
 
@@ -237,7 +202,7 @@ export function CaseDetailPage() {
   const hasProfile = c && (c.clientAbout || c.industry || c.location || c.website)
   const siteHref = c?.website ? (/^https?:\/\//i.test(c.website) ? c.website : `https://${c.website}`) : null
   return (
-    <State query={q}>
+    <QueryState query={q}>
       {c && (
         <main id="main">
           <PageHero title={c.title} />
@@ -266,7 +231,7 @@ export function CaseDetailPage() {
           </Container>
         </main>
       )}
-    </State>
+    </QueryState>
   )
 }
 
@@ -274,7 +239,7 @@ export function ServiceDetailPage() {
   const { slug } = useParams()
   const q = useQuery({ queryKey: ['service', slug], queryFn: () => api.get(`/public/services/${slug}`).then((r) => r.data), retry: false })
   return (
-    <State query={q}>
+    <QueryState query={q}>
       {q.data && (
         <main id="main"><Container data-reveal-group className="section-y max-w-4xl">
           <h1 className="text-3xl lg:text-h2">{q.data.title}</h1>
@@ -283,20 +248,20 @@ export function ServiceDetailPage() {
           <Button as={Link} to="/contact" className="mt-8">Talk to our expert</Button>
         </Container></main>
       )}
-    </State>
+    </QueryState>
   )
 }
 
 export function BlogListPage() {
   const q = useQuery({ queryKey: ['blog'], queryFn: () => api.get('/public/blog-posts').then((r) => r.data.items) })
   return (
-    <State query={q}>
+    <QueryState query={q}>
       <main id="main">
         <PageHero title="Latest insights" />
         <Container className="section-y">
         <div data-reveal-group className="grid gap-x-12 gap-y-10 md:grid-cols-2">{q.data?.map((p) => <BlogCard key={p.id} post={p} />)}</div>
       </Container></main>
-    </State>
+    </QueryState>
   )
 }
 
@@ -304,7 +269,7 @@ export function BlogPostPage() {
   const { slug } = useParams()
   const q = useQuery({ queryKey: ['post', slug], queryFn: () => api.get(`/public/blog-posts/${slug}`).then((r) => r.data), retry: false })
   return (
-    <State query={q}>
+    <QueryState query={q}>
       {q.data && (
         <main id="main"><Container as="article" data-reveal-group className="section-y max-w-3xl">
           <p className="text-sm text-accent">{q.data.category} · {q.data.date}</p>
@@ -313,14 +278,14 @@ export function BlogPostPage() {
           <div className="mt-8 whitespace-pre-line">{q.data.body || q.data.excerpt || 'This article does not have content yet.'}</div>
         </Container></main>
       )}
-    </State>
+    </QueryState>
   )
 }
 
 export function TermsPage() {
   const q = useQuery({ queryKey: ['terms'], queryFn: () => api.get('/public/terms').then((r) => r.data), retry: false })
   return (
-    <State query={q}>
+    <QueryState query={q}>
       {q.data && (
         <main id="main">
           <PageHero title={q.data.title || 'Terms & conditions'} />
@@ -338,6 +303,6 @@ export function TermsPage() {
           </Container>
         </main>
       )}
-    </State>
+    </QueryState>
   )
 }

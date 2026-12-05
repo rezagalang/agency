@@ -94,6 +94,22 @@ function LinkListField({ value = [], onChange }) {
   )
 }
 
+function StatListField({ value = [], onChange }) {
+  const set = (i, patch) => onChange(value.map((x, j) => (j === i ? { ...x, ...patch } : x)))
+  return (
+    <div className="space-y-2">
+      {value.map((v, i) => (
+        <div key={i} className="flex gap-2">
+          <input className={`${inputCls} h-10 !w-32 shrink-0`} value={v.value ?? ''} placeholder="15+" onChange={(e) => set(i, { value: e.target.value })} aria-label={`Value ${i + 1}`} />
+          <input className={`${inputCls} h-10`} value={v.label ?? ''} placeholder="Years of experience" onChange={(e) => set(i, { label: e.target.value })} aria-label={`Label ${i + 1}`} />
+          <Btn type="button" variant="ghost" aria-label="Remove item" onClick={() => onChange(value.filter((_, j) => j !== i))}><Trash2 size={16} /></Btn>
+        </div>
+      ))}
+      <Btn type="button" variant="secondary" size="sm" onClick={() => onChange([...value, { value: '', label: '' }])}><Plus size={14} aria-hidden="true" />Add statistic</Btn>
+    </div>
+  )
+}
+
 function BlockListField({ value = [], onChange, headingPlaceholder = 'Section heading', addLabel = 'Add section' }) {
   const set = (i, patch) => onChange(value.map((x, j) => (j === i ? { ...x, ...patch } : x)))
   return (
@@ -157,7 +173,7 @@ export function FieldRenderer({ f, control, register, errors, parentOptions = []
         {f.hint && <p className="mt-1 text-xs">{f.hint}</p>}
       </div>
     )
-  } else if (['image', 'stringList', 'linkList', 'blockList', 'multiSelect', 'imageList'].includes(f.type)) {
+  } else if (['image', 'stringList', 'linkList', 'statList', 'blockList', 'multiSelect', 'imageList'].includes(f.type)) {
     input = (
       <Controller name={f.name} control={control} render={({ field }) =>
         f.type === 'image' ? <ImageField id={id} value={field.value} onChange={field.onChange} />
@@ -165,6 +181,7 @@ export function FieldRenderer({ f, control, register, errors, parentOptions = []
         : f.type === 'blockList' ? <BlockListField value={field.value} onChange={field.onChange} headingPlaceholder={f.headingPlaceholder} addLabel={f.addLabel} />
         : f.type === 'multiSelect' ? <MultiSelectField value={field.value} onChange={field.onChange} options={optionSets[f.optionsKey]} />
         : f.type === 'linkList' ? <LinkListField value={field.value} onChange={field.onChange} />
+        : f.type === 'statList' ? <StatListField value={field.value} onChange={field.onChange} />
         : <ImageListField value={field.value} onChange={field.onChange} count={f.count} />} />
     )
   } else input = <input id={id} type={f.type === 'date' ? 'date' : f.type === 'url' ? 'url' : 'text'} className={`${inputCls} h-10`} {...reg} />

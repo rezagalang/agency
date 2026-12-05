@@ -11,7 +11,7 @@
 
 ## Public Pages (Test All Routes) — automated in `e2e/public.spec.js`
 - [x] `/` - Homepage loads, images display (E2E: *homepage renders every section*)
-- [x] `/about` - About page renders (E2E: *header navigation reaches every public page*)
+- [x] `/about` - About page renders (E2E: *header navigation reaches every public page*, *about page renders every section from the CMS*)
 - [x] `/services` - Services list shows 4 items (E2E: *services list shows seeded services*)
 - [x] `/services/business-financial-advisory` - Detail page loads (same test)
 - [x] `/case-studies` - 5 case studies display (navigation test)

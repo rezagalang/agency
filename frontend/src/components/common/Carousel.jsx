@@ -53,3 +53,5 @@ export default function Carousel({ label, children }) {
 }
 
 export const slide = 'snap-start shrink-0 basis-full md:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)]'
+// 2 kartu di mobile, 3 di tablet, 5 di desktop (gap-6 = 24px).
+export const slideSmall = 'snap-start shrink-0 basis-[calc(50%-12px)] md:basis-[calc(33.333%-16px)] lg:basis-[calc(20%-19.2px)]'

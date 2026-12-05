@@ -46,13 +46,13 @@ Run separately: `npm --prefix frontend run dev` / `npm --prefix backend run dev`
 | frontend | `VITE_API_URL` | API base URL (default http://localhost:4000/api) |
 
 ## API
-- Publik: `GET /api/public/home`, `/api/public/services/:slug`, `/api/public/blog-posts[/:slug]`
+- Publik: `GET /api/public/about` (halaman About), `GET /api/public/home`, `/api/public/services/:slug`, `/api/public/blog-posts[/:slug]`
 - Auth: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` (cookie httpOnly)
-- Admin (wajib login): `/api/admin/{services,trust-indicators,target-clients,benefits,stats,case-studies,partners,blog-posts,social-links,nav-items}` (GET, POST, PATCH/:id, DELETE/:id, POST /reorder), `/api/admin/sections/:key`, `/api/admin/settings/:key`, `/api/admin/media`, `/api/admin/stats`
+- Admin (wajib login): `/api/admin/{services,trust-indicators,target-clients,benefits,stats,case-studies,partners,team-members,milestones,blog-posts,social-links,nav-items}` (GET, POST, PATCH/:id, DELETE/:id, POST /reorder), `/api/admin/sections/:key`, `/api/admin/settings/:key`, `/api/admin/media`, `/api/admin/stats`
 - Catatan: `backend/prisma/seedData.js` adalah salinan satu kali dari data placeholder frontend, hanya untuk seed.
 
 ## Status
 - Dibangun: layout shell, design tokens, common components, API skeleton, Prisma schema.
 - Fitur utama: homepage, API, auth, seed data, admin UI di /admin.
-- Halaman publik yang sudah ada: /, /services/:slug, /blog, /blog/:slug. Belum ada: /about, /services, /case-studies, /contact.
+- Halaman publik yang sudah ada: /, /about, /services, /services/:slug, /case-studies, /blog, /blog/:slug, /contact, /terms.
 - Visual dan responsif: verifikasi screenshot menunggu.

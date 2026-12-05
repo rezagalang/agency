@@ -43,6 +43,13 @@ export const modules = {
   'case-categories': { title: 'Case categories', singular: 'category', icon: 'Tag', reorder: true,
     columns: [{ key: 'name', label: 'Name' }, { key: 'slug', label: 'Slug' }],
     fields: [t('name', 'Name', { required: true }), slug, pub] },
+  'team-members': { title: 'Team members', singular: 'team member', icon: 'Users', reorder: true,
+    columns: [{ key: 'photo', type: 'image' }, { key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }],
+    fields: [t('name', 'Name', { required: true }), t('role', 'Role', { required: true }), img('photo', 'Photo'), pub] },
+  milestones: { title: 'History milestones', singular: 'milestone', icon: 'History', reorder: true,
+    columns: [{ key: 'image', type: 'image' }, { key: 'year', label: 'Year' }, { key: 'title', label: 'Title' }],
+    fields: [t('year', 'Year', { required: true, hint: 'e.g. 2012' }), t('title', 'Title', { required: true }),
+      area('body', 'Text', { required: true, rows: 6, hint: 'Separate paragraphs with a blank line.' }), img('image', 'Image'), pub] },
   partners: { title: 'Partner logos', singular: 'partner', icon: 'Handshake', reorder: true,
     columns: [{ key: 'logo', type: 'image' }, { key: 'name', label: 'Name' }],
     fields: [t('name', 'Name', { required: true }), img('logo', 'Logo'), { name: 'url', label: 'Website', type: 'url' }, pub] },
@@ -74,6 +81,18 @@ export const sectionDefs = {
   blogIntro: { title: 'Blog heading', fields: [t('eyebrow', 'Eyebrow'), t('title', 'Heading', { required: true }), ...cta('link', 'Link')] },
 }
 
+// Halaman About (konten JSON per key). group: 'about' -> muncul di menu "About page" pada sidebar.
+// Daftar anggota tim & milestone dikelola di Collections (Team members, History milestones).
+Object.assign(sectionDefs, {
+  aboutIntro: { group: 'about', title: 'Intro (Who we are)', fields: [t('pageTitle', 'Page title', { required: true, hint: 'Shown in the blue banner at the top of the page.' }), t('eyebrow', 'Eyebrow'), t('title', 'Heading', { required: true }), area('description', 'Description', { rows: 8, hint: 'Separate paragraphs with a blank line.' }), ...cta('link', 'Link'), { name: 'images', label: 'Collage images', type: 'imageList', count: 3 }] },
+  aboutStats: { group: 'about', title: 'Statistics', fields: [{ name: 'items', label: 'Statistics', type: 'statList', hint: 'A number or percentage plus a short label, e.g. 15+ / Years of experience.' }] },
+  aboutPhilosophy: { group: 'about', title: 'Business philosophy', fields: [t('eyebrow', 'Eyebrow'), t('title', 'Heading', { required: true }), area('description', 'Description', { rows: 5 }), { name: 'items', label: 'Principles', type: 'blockList', headingPlaceholder: 'Principle title', addLabel: 'Add principle', hint: 'Numbered automatically (1, 2, 3…).' }] },
+  aboutWhy: { group: 'about', title: 'Why work with us', fields: [t('eyebrow', 'Eyebrow'), t('title', 'Heading', { required: true }), { name: 'bullets', label: 'Bullet points', type: 'stringList' }, ...cta('button', 'Button'), { name: 'images', label: 'Collage images', type: 'imageList', count: 3 }] },
+  aboutTeam: { group: 'about', title: 'Team heading', fields: [t('eyebrow', 'Eyebrow'), t('title', 'Heading', { required: true }), area('description', 'Description', { rows: 4, hint: 'The people themselves are managed under Collections → Team members.' })] },
+  aboutHistory: { group: 'about', title: 'History heading', fields: [t('eyebrow', 'Eyebrow'), t('title', 'Heading', { required: true })] },
+  aboutCta: { group: 'about', title: 'CTA banner (About)', fields: [t('eyebrow', 'Eyebrow'), t('title', 'Heading', { required: true }), ...cta('primaryCta', 'Primary button'), ...cta('secondaryCta', 'Secondary button'), img('image', 'Background image')] },
+})
+
 // Pengaturan situs
 export const settingDefs = {
   general: { title: 'General', fields: [t('siteName', 'Site name', { required: true }), t('ctaLabel', 'Header button label', { hint: 'Default: Book a consultation' }), t('ctaHref', 'Header button link', { hint: 'Default: /contact' })] },
@@ -86,7 +105,7 @@ export const settingDefs = {
 export function crumbsFor(pathname) {
   const [, , a, b] = pathname.split('/')
   if (!a) return ['Dashboard']
-  if (a === 'sections') return ['Homepage content', sectionDefs[b]?.title ?? 'Not found']
+  if (a === 'sections') return [sectionDefs[b]?.group === 'about' ? 'About page content' : 'Homepage content', sectionDefs[b]?.title ?? 'Not found']
   if (a === 'settings') return ['Settings', settingDefs[b]?.title ?? 'Not found']
   if (a === 'media') return ['Media library']
   return ['Collections', modules[a]?.title ?? 'Not found']

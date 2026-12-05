@@ -5,6 +5,7 @@ import { prisma } from '../lib/prisma.js'
 import { httpError } from '../utils/httpError.js'
 import { normalizeFooter } from '../utils/footer.js'
 import { defaultTerms } from '../config/terms.js'
+import { ABOUT_KEYS, aboutDefaults } from '../config/aboutDefaults.js'
 
 const router = Router()
 const live = { where: { published: true }, orderBy: { sortOrder: 'asc' } }
@@ -65,6 +66,33 @@ router.get('/home', async (_req, res) => {
     general: st.general ?? null,
     branding: st.branding ?? null,
     seo: st.seo ?? null,
+  })
+})
+
+// Halaman About: tiap blok = Section (aboutIntro, aboutStats, ...) + daftar tim & milestone.
+// Section yang belum pernah disimpan memakai default; section yang di-unpublish di admin -> null (disembunyikan).
+router.get('/about', async (_req, res) => {
+  const [rows, team, milestones] = await Promise.all([
+    prisma.section.findMany({ where: { key: { in: ABOUT_KEYS } } }),
+    prisma.teamMember.findMany(live),
+    prisma.milestone.findMany(live),
+  ])
+  const byKey = Object.fromEntries(rows.map((r) => [r.key, r]))
+  const pick = (key) => {
+    const row = byKey[key]
+    if (!row) return aboutDefaults[key]
+    return row.published ? { ...aboutDefaults[key], ...row.content } : null
+  }
+  const withItems = (section, items) => (section ? { ...section, items } : null)
+
+  res.json({
+    intro: pick('aboutIntro'),
+    stats: pick('aboutStats'),
+    philosophy: pick('aboutPhilosophy'),
+    why: pick('aboutWhy'),
+    team: withItems(pick('aboutTeam'), team.map(({ id, name, role, photo }) => ({ id, name, role, photo }))),
+    history: withItems(pick('aboutHistory'), milestones.map(({ id, year, title, body, image }) => ({ id, year, title, body, image }))),
+    cta: pick('aboutCta'),
   })
 })
 

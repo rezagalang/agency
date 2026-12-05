@@ -177,6 +177,26 @@ model BlogPost {
   updatedAt   DateTime @updatedAt
 }
 
+// About page: team carousel and history timeline
+model TeamMember {
+  id        String  @id @default(cuid())
+  name      String
+  role      String
+  photo     String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model Milestone {
+  id        String  @id @default(cuid())
+  year      String
+  title     String
+  body      String
+  image     String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
 model SocialLink {
   id        String  @id @default(cuid())
   platform  String

@@ -54,7 +54,7 @@ function ModuleList({ path, mod }) {
   })
   const optionSets = opts.data ?? {}
 
-  const refresh = () => { qc.invalidateQueries({ queryKey: ['admin'] }); qc.invalidateQueries({ queryKey: ['home'] }) }
+  const refresh = () => { qc.invalidateQueries({ queryKey: ['admin'] }); qc.invalidateQueries({ queryKey: ['home'] }); qc.invalidateQueries({ queryKey: ['about'] }) }
   const onError = (e) => toast.error(errMsg(e))
 
   const save = useMutation({

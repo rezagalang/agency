@@ -88,6 +88,19 @@ test('GET /api/public/home returns the full homepage payload', async () => {
   }
 })
 
+test('GET /api/public/about returns every About page block', async () => {
+  const r = await req('GET', '/public/about')
+  assert.equal(r.status, 200)
+  assert.ok(r.data.intro?.title, 'intro.title')
+  assert.ok(Array.isArray(r.data.stats?.items), 'stats.items')
+  assert.ok(Array.isArray(r.data.philosophy?.items), 'philosophy.items')
+  assert.ok(Array.isArray(r.data.why?.bullets), 'why.bullets')
+  assert.ok(Array.isArray(r.data.team?.items), 'team.items')
+  assert.ok(Array.isArray(r.data.history?.items), 'history.items')
+  assert.ok(r.data.cta?.title, 'cta.title')
+  assert.ok(r.data.history.items.every((m) => m.year && m.title), 'milestone shape')
+})
+
 test('public service endpoints incl. 404 for unknown slug', async () => {
   const list = await req('GET', '/public/services')
   assert.equal(list.status, 200)
@@ -241,7 +254,7 @@ for (const [method, path, body] of [
 test('GET /api/admin/dashboard counts every module', async () => {
   const r = await req('GET', '/admin/dashboard', { token: adminToken })
   assert.equal(r.status, 200)
-  for (const key of ['services', 'trust-indicators', 'benefits', 'case-studies', 'partners', 'blog-posts', 'nav-items']) {
+  for (const key of ['services', 'trust-indicators', 'benefits', 'case-studies', 'partners', 'blog-posts', 'nav-items', 'team-members', 'milestones']) {
     assert.equal(typeof r.data[key], 'number', `${key} count`)
   }
 })
@@ -346,6 +359,8 @@ const smokeModules = [
   ['social-links', { platform: 'QA', url: 'https://example.com' }],
   ['nav-items', { label: 'QA Nav', href: '/qa-nav' }],
   ['case-categories', { name: 'QA category', slug: 'qa-category-test' }],
+  ['team-members', { name: 'QA person', role: 'Tester', photo: null }],
+  ['milestones', { year: '2099', title: 'QA milestone', body: 'First paragraph.\n\nSecond paragraph.' }],
   ['cases', { title: 'QA case study', slug: 'qa-case-study-test', description: 'desc', categoryIds: [], challenges: [{ heading: 'h', body: 'b' }] }],
 ]
 

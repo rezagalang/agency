@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import { useCountUp } from '../../hooks/useCountUp.js'
 
-export default function StatCard({ value, label }) {
+export default function StatCard({ value, label, tone = 'default' }) {
   const ref = useRef(null)
   useCountUp(ref, value)
   return (
     <div className="border-l border-line pl-5">
-      <p className="text-4xl font-medium text-heading lg:text-5xl">
+      <p className={`text-4xl font-medium lg:text-5xl ${tone === 'accent' ? 'text-accent' : 'text-heading'}`}>
         {/* Teks tak terlihat menjaga lebar final & dibaca screen reader; angka yang berjalan di atasnya. */}
         <span className="relative inline-block">
           <span className="invisible" aria-hidden="true">{value}</span>
