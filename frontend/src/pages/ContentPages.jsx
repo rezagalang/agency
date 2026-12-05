@@ -9,7 +9,6 @@ import Button from '../components/common/Button.jsx'
 import Media from '../components/common/Media.jsx'
 import BlogCard from '../components/common/BlogCard.jsx'
 import ServiceCard from '../components/common/ServiceCard.jsx'
-import TestimonialCard from '../components/common/TestimonialCard.jsx'
 
 function State({ query, children }) {
   if (query.isLoading) return <main id="main" className="flex min-h-[50vh] items-center justify-center"><Loader2 className="animate-spin text-accent" aria-label="Loading" /></main>
@@ -154,16 +153,119 @@ export function ServicesListPage() {
 }
 
 export function CaseStudiesListPage() {
-  const q = useQuery({ queryKey: ['case-studies'], queryFn: () => api.get('/public/case-studies').then((r) => r.data?.items) })
+  const q = useQuery({ queryKey: ['cases'], queryFn: () => api.get('/public/cases').then((r) => r.data) })
+  const [active, setActive] = useState(null) // slug kategori aktif; klik lagi = kembali ke semua
+  const categories = (q.data?.categories ?? []).filter((c) => c.count > 0)
+  const items = (q.data?.items ?? []).filter((c) => !active || c.categories.some((x) => x.slug === active))
   return (
     <State query={q}>
       <main id="main">
-        <PageHero title="Client success stories" />
+        <PageHero title="Case studies" />
+        {categories.length > 0 && (
+          <div className="bg-soft">
+            <Container>
+              <ul aria-label="Filter by category" className="flex flex-wrap gap-x-10 gap-y-1 py-4 text-sm">
+                {categories.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      aria-pressed={active === c.slug}
+                      onClick={() => setActive((a) => (a === c.slug ? null : c.slug))}
+                      className={`py-1 transition-colors duration-200 hover:text-accent ${active === c.slug ? 'text-accent' : 'text-heading'}`}
+                    >
+                      {c.name} <span className="text-body/70">({c.count})</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Container>
+          </div>
+        )}
         <Container className="section-y">
-        <div data-reveal-group className="grid gap-6 md:grid-cols-2">
-          {q.data?.map((c) => <TestimonialCard key={c.id} item={c} />)}
+          {items.length === 0 ? (
+            <p>No case studies yet.</p>
+          ) : (
+            <div data-reveal-group className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+              {items.map((c) => (
+                <Link key={c.id} to={`/case-studies/${c.slug}`} className="group block">
+                  <article className="flex h-full flex-col">
+                    <div className="overflow-hidden rounded">
+                      <Media src={c.image} alt="" className="aspect-video w-full rounded bg-gray-100 transition-transform duration-700 ease-out group-hover:scale-105" />
+                    </div>
+                    <h2 className="mt-6 text-2xl leading-snug text-heading transition-colors duration-200 group-hover:text-accent">{c.title}</h2>
+                    <p className="mt-3 flex-grow text-sm">{c.description}</p>
+                    {c.categories.length > 0 && (
+                      <p className="mt-4"><span className="inline-block bg-accent/10 px-2 py-0.5 text-xs text-accent">{c.categories.map((x) => x.name).join(', ')}</span></p>
+                    )}
+                  </article>
+                </Link>
+              ))}
+            </div>
+          )}
+        </Container>
+      </main>
+    </State>
+  )
+}
+
+const paragraphs = (text) => String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+
+function CaseBlocks({ title, intro, items }) {
+  if (!intro && !items.length) return null
+  return (
+    <section>
+      <h2 className="text-h2">{title}</h2>
+      <div className="mt-4 space-y-4">{paragraphs(intro).map((p, i) => <p key={i}>{p}</p>)}</div>
+      {items.length > 0 && (
+        <div className="mt-8 space-y-8">
+          {items.map((it, i) => (
+            <div key={`${it.heading}-${i}`}>
+              <h3 className="text-h3">{it.heading}</h3>
+              <div className="mt-2 space-y-3 text-sm lg:text-base">{paragraphs(it.body).map((p, j) => <p key={j}>{p}</p>)}</div>
+            </div>
+          ))}
         </div>
-      </Container></main>
+      )}
+    </section>
+  )
+}
+
+export function CaseDetailPage() {
+  const { slug } = useParams()
+  const q = useQuery({ queryKey: ['case', slug], queryFn: () => api.get(`/public/cases/${slug}`).then((r) => r.data), retry: false })
+  const c = q.data
+  const hasProfile = c && (c.clientAbout || c.industry || c.location || c.website)
+  const siteHref = c?.website ? (/^https?:\/\//i.test(c.website) ? c.website : `https://${c.website}`) : null
+  return (
+    <State query={q}>
+      {c && (
+        <main id="main">
+          <PageHero title={c.title} />
+          <Container className="section-y">
+            <div className="max-w-3xl space-y-16">
+              {c.image && <Media src={c.image} alt={c.title} className="aspect-[16/9] w-full rounded" />}
+              <CaseBlocks title="Challenges" intro={c.challengesIntro} items={c.challenges} />
+              <CaseBlocks title="Our approach" intro={c.approachIntro} items={c.approach} />
+              {c.results && (
+                <section>
+                  <h2 className="text-h2">The results</h2>
+                  <div className="mt-4 space-y-4">{paragraphs(c.results).map((p, i) => <p key={i}>{p}</p>)}</div>
+                </section>
+              )}
+              {hasProfile && (
+                <section className="border-t border-line pt-10 text-sm">
+                  {c.clientAbout && <p>{c.clientAbout}</p>}
+                  <dl className="mt-4 space-y-1">
+                    {c.industry && <div className="flex gap-2"><dt className="font-medium text-heading">Industry:</dt><dd>{c.industry}</dd></div>}
+                    {c.location && <div className="flex gap-2"><dt className="font-medium text-heading">Location:</dt><dd>{c.location}</dd></div>}
+                    {siteHref && <div><a href={siteHref} target="_blank" rel="noreferrer" className="text-accent hover:underline">{c.website}</a></div>}
+                  </dl>
+                </section>
+              )}
+            </div>
+          </Container>
+        </main>
+      )}
     </State>
   )
 }

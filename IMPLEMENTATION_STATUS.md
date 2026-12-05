@@ -213,7 +213,7 @@
 | suite | command | result |
 |---|---|---|
 | API harness (124 checks) | `node api-audit.mjs` (live server) | **124/124 PASS** |
-| Backend integration tests | `npm run test:backend` | **39/39 PASS** |
+| Backend integration tests | `npm run test:backend` | **43/43 PASS** |
 | Frontend unit tests | `npm run test:frontend` | **31/31 PASS** |
 | Playwright E2E | `npm run test:e2e` | **15/15 PASS** |
 | Production build | `npm run build` | success, no warnings |

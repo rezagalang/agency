@@ -22,6 +22,16 @@ const modules = {
   'benefits': { model: 'benefit', schema: schemas.benefit, searchField: 'title' },
   'stats': { model: 'stat', schema: schemas.stat, searchField: 'label' },
   'case-studies': { model: 'caseStudy', schema: schemas.caseStudy, searchField: 'headline' },
+  'cases': {
+    model: 'caseProject', schema: schemas.caseProject, searchField: 'title',
+    include: { categories: { select: { id: true } } },
+    out: ({ categories, ...row }) => ({ ...row, categoryIds: categories.map((c) => c.id) }),
+    inData: ({ categoryIds, ...rest }, mode) => (categoryIds === undefined ? rest : {
+      ...rest,
+      categories: mode === 'create' ? { connect: categoryIds.map((id) => ({ id })) } : { set: categoryIds.map((id) => ({ id })) },
+    }),
+  },
+  'case-categories': { model: 'caseCategory', schema: schemas.caseCategory, searchField: 'name' },
   'partners': { model: 'partner', schema: schemas.partner, searchField: 'name' },
   'blog-posts': { model: 'blogPost', schema: schemas.blogPost, searchField: 'title', orderBy: { publishedAt: 'desc' } },
   'social-links': { model: 'socialLink', schema: schemas.socialLink, searchField: 'platform' },

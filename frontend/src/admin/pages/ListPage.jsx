@@ -43,6 +43,17 @@ function ModuleList({ path, mod }) {
   })
   const parentOptions = (parents.data ?? []).filter((p) => !p.parentId && p.id !== editing?.row?.id).map((p) => ({ value: p.id, label: p.label }))
 
+  // Opsi untuk field relasi (mis. kategori case study), dimuat saat form dibuka.
+  const opts = useQuery({
+    enabled: !!mod.options && !!editing,
+    queryKey: ['admin', path, 'options'],
+    queryFn: async () => Object.fromEntries(await Promise.all(Object.entries(mod.options).map(async ([k, o]) => {
+      const items = (await api.get(`/admin/${o.path}`, { params: { pageSize: 100 } })).data.items
+      return [k, items.map((x) => ({ value: x.id, label: x[o.label] }))]
+    }))),
+  })
+  const optionSets = opts.data ?? {}
+
   const refresh = () => { qc.invalidateQueries({ queryKey: ['admin'] }); qc.invalidateQueries({ queryKey: ['home'] }) }
   const onError = (e) => toast.error(errMsg(e))
 
@@ -142,7 +153,7 @@ function ModuleList({ path, mod }) {
 
       {editing && (
         <Modal title={editing.row ? `Edit ${mod.singular}` : `Add ${mod.singular}`} onClose={() => setEditing(null)} wide>
-          <ConfigForm fields={mod.fields} schema={buildSchema(mod.fields)} defaultValues={toDefaults(mod.fields, editing.row)} parentOptions={parentOptions}
+          <ConfigForm fields={mod.fields} schema={buildSchema(mod.fields)} defaultValues={toDefaults(mod.fields, editing.row)} parentOptions={parentOptions} optionSets={optionSets}
             busy={save.isPending} submitLabel={editing.row ? 'Save changes' : `Create ${mod.singular}`} onCancel={() => setEditing(null)}
             onSubmit={(v) => save.mutate({ id: editing.row?.id, data: toPayload(mod.fields, v) })} />
         </Modal>

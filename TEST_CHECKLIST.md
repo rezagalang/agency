@@ -54,7 +54,7 @@
 - [x] Tablet 768 px: layout scales, no overflow
 - [x] Mobile 390 / 360 px: no overflow, touch layout intact
 
-## API Endpoints — automated in `backend/test/api.test.js` (39) + harness (124)
+## API Endpoints - automated in `backend/test/api.test.js` (43) + harness (124)
 ```bash
 # Public endpoints
 curl http://localhost:4000/api/public/home
@@ -107,4 +107,4 @@ See `BUG_REPORT.md` — 10 bugs found and fixed (2 high, 4 medium, 2 low, 2 depe
 ## Sign-Off
 - Tester: automated QA audit (API harness + node:test + Vitest + Playwright)
 - Date: 2026-12-05
-- Status: **PASS** — 124 API + 39 backend + 31 frontend + 15 E2E = **209/209 automated checks green**
+- Status: **PASS** - 124 API + 43 backend + 31 frontend + 15 E2E = **213/213 automated checks green**

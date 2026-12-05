@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client'
 import bcrypt from 'bcrypt'
 import { homeContent as h } from './seedData.js'
 import { defaultTerms } from '../src/config/terms.js'
+import { caseCategories, caseProjects } from './caseData.js'
 
 const prisma = new PrismaClient()
 const strip = ({ items, testimonial, stats, ...rest }) => rest
@@ -50,6 +51,13 @@ async function main() {
     { label: 'Home', href: '/' }, { label: 'About', href: '/about' }, { label: 'Services', href: '/services' },
     { label: 'Case Studies', href: '/case-studies' }, { label: 'Blog', href: '/blog' }, { label: 'Contact', href: '/contact' },
   ])
+  // Halaman Case studies: hanya diisi saat kategori dan case study masih kosong (tidak menimpa data admin)
+  if ((await prisma.caseCategory.count()) === 0 && (await prisma.caseProject.count()) === 0) {
+    for (const [i, c] of caseCategories.entries()) await prisma.caseCategory.create({ data: { ...c, sortOrder: i } })
+    for (const [i, { categories, ...c }] of caseProjects.entries()) {
+      await prisma.caseProject.create({ data: { ...c, sortOrder: i, categories: { connect: categories.map((slug) => ({ slug })) } } })
+    }
+  }
   console.log('Seed selesai. Login admin:', email)
 }
 

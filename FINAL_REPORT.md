@@ -10,7 +10,7 @@
 
 | category | count |
 |---|---|
-| **PASS** | **209 automated checks + 6 non-test verifications** (see breakdown below) |
+| **PASS** | **213 automated checks + 6 non-test verifications** (see breakdown below) |
 | **FAIL** | **0** |
 | **BLOCKED** | **0** |
 | **NOT TESTED** | **4 items** (see §4) |
@@ -20,7 +20,7 @@
 | suite / check | result | evidence |
 |---|---|---|
 | API harness against live server (124 checks: public endpoints, auth guards, CRUD lifecycles, validation, 404/409, rate limit, upload security, CORS, injection, error hygiene) | **124/124** | `api-audit.mjs`, run after all fixes |
-| Backend integration tests (`node --test`) | **39/39** | `npm run test:backend` |
+| Backend integration tests (`node --test`) | **43/43** | `npm run test:backend` (grew from 39 with the new case-study feature tests) |
 | Frontend unit tests (Vitest + RTL, 7 files) | **31/31** | `npm run test:frontend` |
 | Playwright E2E (public pages, admin CMS, auth, media, responsive, console) | **15/15** | `npx playwright test` |
 | Production build | **success, no warnings** | `npm run build` |
@@ -29,7 +29,7 @@
 | Browser console clean on all tested pages | **yes** | `trackPageErrors` in every E2E test (expected 401 auth probes + favicon 404 filtered) |
 | Git working tree | **all changes preserved** | 14 modified files + untracked test dirs; nothing removed |
 
-**Total automated checks: 209/209 PASS.**
+**Total automated checks: 213/213 PASS.**
 
 ---
 
@@ -81,7 +81,7 @@ Manual-only leftovers from the checklist are exactly these; everything else was 
 npm run dev --prefix backend      # http://localhost:4000
 npm run dev --prefix frontend     # http://localhost:5173
 
-npm run test:backend              # 39/39
+npm run test:backend              # 43/43
 npm run test:frontend             # 31/31
 npm run test:e2e                  # 15/15  (restart backend first to reset the login rate limit)
 node C:\Users\PC\AppData\Local\Temp\opencode\api-audit.mjs   # 124/124 (needs ADMIN_EMAIL/ADMIN_PASSWORD env)
@@ -93,6 +93,6 @@ npm audit --prefix backend && npm audit --prefix frontend     # 0 vulnerabilitie
 
 ## 6. Sign-off
 
-- **Overall status: PASS** — 209/209 automated checks green, 0 FAIL, 0 BLOCKED, 10 bugs found-and-fixed (2 high), 4 items explicitly NOT TESTED.
+- **Overall status: PASS** - 213/213 automated checks green, 0 FAIL, 0 BLOCKED, 10 bugs found-and-fixed (2 high), 4 items explicitly NOT TESTED.
 - Tester: automated QA audit (custom API harness + node:test + Vitest + Playwright) with manual code review.
 - Date: 2026-12-05.

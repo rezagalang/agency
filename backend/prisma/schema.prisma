@@ -120,6 +120,37 @@ model CaseStudy {
   updatedAt   DateTime @updatedAt
 }
 
+model CaseCategory {
+  id        String        @id @default(cuid())
+  name      String
+  slug      String        @unique
+  published Boolean       @default(true)
+  sortOrder Int           @default(0)
+  cases     CaseProject[]
+}
+
+model CaseProject {
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  description     String
+  image           String?
+  industry        String?
+  location        String?
+  website         String?
+  clientAbout     String?
+  challengesIntro String?
+  challenges      Json?
+  approachIntro   String?
+  approach        Json?
+  results         String?
+  categories      CaseCategory[]
+  published       Boolean        @default(true)
+  sortOrder       Int            @default(0)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
 model Partner {
   id        String  @id @default(cuid())
   name      String

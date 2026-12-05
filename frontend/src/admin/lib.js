@@ -19,7 +19,7 @@ export const setIn = (o, p, v) => {
   return o
 }
 
-const blank = { stringList: () => [], linkList: () => [], blockList: () => [], imageList: () => [], image: () => null, checkbox: () => false }
+const blank = { stringList: () => [], linkList: () => [], blockList: () => [], multiSelect: () => [], imageList: () => [], image: () => null, checkbox: () => false }
 
 export function toDefaults(fields, row) {
   const out = {}
@@ -59,6 +59,7 @@ export function buildSchema(fields) {
         href: z.string().trim().refine((v) => v === '' || /^(\/|https?:\/\/|mailto:|tel:)/i.test(v), 'Use /path or a full URL'),
       })); break
       case 'blockList': s = z.array(z.object({ heading: z.string().trim().min(1, 'Heading is required'), body: z.string() })); break
+      case 'multiSelect': s = z.array(z.string()); break
       case 'imageList': s = z.array(z.string().nullable()); break
       case 'url': s = f.required ? z.string().trim().url(urlMsg) : z.union([z.literal(''), z.string().trim().url(urlMsg)]); break
       default:

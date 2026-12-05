@@ -10,9 +10,11 @@ const listQuery = z.object({
 })
 
 // Satu pabrik CRUD untuk semua modul daftar: list+search+filter+pagination, create, update, delete, reorder.
-export function crudRouter({ model, schema, searchField, orderBy = { sortOrder: 'asc' } }) {
+// Hook opsional untuk modul dengan relasi: include (relasi yang dimuat), out (bentuk respons), inData (bentuk data tulis).
+export function crudRouter({ model, schema, searchField, orderBy = { sortOrder: 'asc' }, include, out = (row) => row, inData = (data) => data }) {
   const r = Router()
   const db = () => prisma[model]
+  const inc = include ? { include } : {}
 
   r.get('/', async (req, res) => {
     const { page, pageSize, q, published } = listQuery.parse(req.query)
@@ -20,10 +22,10 @@ export function crudRouter({ model, schema, searchField, orderBy = { sortOrder: 
     if (q && searchField) where[searchField] = { contains: q, mode: 'insensitive' }
     if (published) where.published = published === 'true'
     const [items, total] = await Promise.all([
-      db().findMany({ where, orderBy, skip: (page - 1) * pageSize, take: pageSize }),
+      db().findMany({ where, orderBy, skip: (page - 1) * pageSize, take: pageSize, ...inc }),
       db().count({ where }),
     ])
-    res.json({ items, total, page, pageSize })
+    res.json({ items: items.map(out), total, page, pageSize })
   })
 
   r.post('/reorder', async (req, res) => {
@@ -32,7 +34,7 @@ export function crudRouter({ model, schema, searchField, orderBy = { sortOrder: 
     res.json({ ok: true })
   })
 
-  r.get('/:id', async (req, res) => res.json(await db().findUniqueOrThrow({ where: { id: req.params.id } })))
+  r.get('/:id', async (req, res) => res.json(out(await db().findUniqueOrThrow({ where: { id: req.params.id }, ...inc }))))
 
   r.post('/', async (req, res) => {
     const data = schema.parse(req.body)
@@ -40,12 +42,12 @@ export function crudRouter({ model, schema, searchField, orderBy = { sortOrder: 
       const last = await db().findFirst({ orderBy: { sortOrder: 'desc' }, select: { sortOrder: true } })
       data.sortOrder = (last?.sortOrder ?? -1) + 1
     }
-    res.status(201).json(await db().create({ data }))
+    res.status(201).json(out(await db().create({ data: inData(data, 'create'), ...inc })))
   })
 
   r.patch('/:id', async (req, res) => {
     const data = schema.partial().parse(req.body)
-    res.json(await db().update({ where: { id: req.params.id }, data }))
+    res.json(out(await db().update({ where: { id: req.params.id }, data: inData(data, 'update'), ...inc })))
   })
 
   r.delete('/:id', async (req, res) => {

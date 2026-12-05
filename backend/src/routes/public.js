@@ -90,6 +90,31 @@ router.get('/case-studies', async (_req, res) => {
   res.json({ items: rows.map((c) => ({ id: c.id, headline: c.headline, description: c.description, name: c.clientName, role: c.clientRole, photo: c.photo })) })
 })
 
+const caseCats = { where: { published: true }, orderBy: { sortOrder: 'asc' }, select: { id: true, name: true, slug: true } }
+
+router.get('/cases', async (_req, res) => {
+  const [cats, rows] = await Promise.all([
+    prisma.caseCategory.findMany({ ...live, include: { cases: { where: { published: true }, select: { id: true } } } }),
+    prisma.caseProject.findMany({ ...live, include: { categories: caseCats } }),
+  ])
+  res.json({
+    categories: cats.map((c) => ({ id: c.id, name: c.name, slug: c.slug, count: c.cases.length })),
+    items: rows.map((r) => ({ id: r.id, title: r.title, slug: r.slug, description: r.description, image: r.image, categories: r.categories })),
+  })
+})
+
+router.get('/cases/:slug', async (req, res) => {
+  const r = await prisma.caseProject.findFirst({ where: { slug: req.params.slug, published: true }, include: { categories: caseCats } })
+  if (!r) throw httpError(404, 'Case study not found', 'NOT_FOUND')
+  res.json({
+    id: r.id, title: r.title, slug: r.slug, description: r.description, image: r.image,
+    industry: r.industry, location: r.location, website: r.website, clientAbout: r.clientAbout,
+    challengesIntro: r.challengesIntro, challenges: Array.isArray(r.challenges) ? r.challenges : [],
+    approachIntro: r.approachIntro, approach: Array.isArray(r.approach) ? r.approach : [],
+    results: r.results, categories: r.categories,
+  })
+})
+
 router.get('/blog-posts', async (_req, res) => {
   const rows = await prisma.blogPost.findMany({ where: { published: true }, orderBy: { publishedAt: 'desc' } })
   res.json({ items: rows.map(postCard) })

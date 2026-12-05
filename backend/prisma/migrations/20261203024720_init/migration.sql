@@ -1,192 +1,57 @@
--- CreateEnum
-CREATE TYPE "Role" AS ENUM ('ADMIN', 'EDITOR');
-
 -- CreateTable
-CREATE TABLE "User" (
+CREATE TABLE "CaseCategory" (
     "id" TEXT NOT NULL,
-    "email" TEXT NOT NULL,
-    "passwordHash" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "role" "Role" NOT NULL DEFAULT 'ADMIN',
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "User_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Media" (
-    "id" TEXT NOT NULL,
-    "filename" TEXT NOT NULL,
-    "path" TEXT NOT NULL,
-    "mimeType" TEXT NOT NULL,
-    "size" INTEGER NOT NULL,
-    "alt" TEXT,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT "Media_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Setting" (
-    "key" TEXT NOT NULL,
-    "value" JSONB NOT NULL,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Setting_pkey" PRIMARY KEY ("key")
-);
-
--- CreateTable
-CREATE TABLE "Section" (
-    "key" TEXT NOT NULL,
-    "content" JSONB NOT NULL,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Section_pkey" PRIMARY KEY ("key")
-);
-
--- CreateTable
-CREATE TABLE "NavItem" (
-    "id" TEXT NOT NULL,
-    "label" TEXT NOT NULL,
-    "href" TEXT NOT NULL,
-    "parentId" TEXT,
-    "location" TEXT NOT NULL DEFAULT 'header',
+    "slug" TEXT NOT NULL,
     "published" BOOLEAN NOT NULL DEFAULT true,
     "sortOrder" INTEGER NOT NULL DEFAULT 0,
 
-    CONSTRAINT "NavItem_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "CaseCategory_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "TrustIndicator" (
-    "id" TEXT NOT NULL,
-    "icon" TEXT NOT NULL,
-    "text" TEXT NOT NULL,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-
-    CONSTRAINT "TrustIndicator_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Service" (
+CREATE TABLE "CaseProject" (
     "id" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "slug" TEXT NOT NULL,
     "description" TEXT NOT NULL,
     "image" TEXT,
+    "industry" TEXT,
+    "location" TEXT,
+    "website" TEXT,
+    "clientAbout" TEXT,
+    "challengesIntro" TEXT,
+    "challenges" JSONB,
+    "approachIntro" TEXT,
+    "approach" JSONB,
+    "results" TEXT,
     "published" BOOLEAN NOT NULL DEFAULT true,
     "sortOrder" INTEGER NOT NULL DEFAULT 0,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    CONSTRAINT "Service_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "CaseProject_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
-CREATE TABLE "TargetClient" (
-    "id" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "description" TEXT NOT NULL,
-    "icon" TEXT NOT NULL,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
+CREATE TABLE "_CaseCategoryToCaseProject" (
+    "A" TEXT NOT NULL,
+    "B" TEXT NOT NULL,
 
-    CONSTRAINT "TargetClient_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Benefit" (
-    "id" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "description" TEXT NOT NULL,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-
-    CONSTRAINT "Benefit_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Stat" (
-    "id" TEXT NOT NULL,
-    "value" TEXT NOT NULL,
-    "label" TEXT NOT NULL,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-
-    CONSTRAINT "Stat_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "CaseStudy" (
-    "id" TEXT NOT NULL,
-    "headline" TEXT NOT NULL,
-    "description" TEXT NOT NULL,
-    "clientName" TEXT NOT NULL,
-    "clientRole" TEXT NOT NULL,
-    "photo" TEXT,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "CaseStudy_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Partner" (
-    "id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "logo" TEXT,
-    "url" TEXT,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-
-    CONSTRAINT "Partner_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "BlogPost" (
-    "id" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "category" TEXT NOT NULL,
-    "excerpt" TEXT,
-    "body" TEXT,
-    "image" TEXT,
-    "publishedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-    "seoTitle" TEXT,
-    "seoDesc" TEXT,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "BlogPost_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "SocialLink" (
-    "id" TEXT NOT NULL,
-    "platform" TEXT NOT NULL,
-    "url" TEXT NOT NULL,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "sortOrder" INTEGER NOT NULL DEFAULT 0,
-
-    CONSTRAINT "SocialLink_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "_CaseCategoryToCaseProject_AB_pkey" PRIMARY KEY ("A","B")
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+CREATE UNIQUE INDEX "CaseCategory_slug_key" ON "CaseCategory"("slug");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Service_slug_key" ON "Service"("slug");
+CREATE UNIQUE INDEX "CaseProject_slug_key" ON "CaseProject"("slug");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "BlogPost_slug_key" ON "BlogPost"("slug");
+CREATE INDEX "_CaseCategoryToCaseProject_B_index" ON "_CaseCategoryToCaseProject"("B");
 
 -- AddForeignKey
-ALTER TABLE "NavItem" ADD CONSTRAINT "NavItem_parentId_fkey" FOREIGN KEY ("parentId") REFERENCES "NavItem"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "_CaseCategoryToCaseProject" ADD CONSTRAINT "_CaseCategoryToCaseProject_A_fkey" FOREIGN KEY ("A") REFERENCES "CaseCategory"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "_CaseCategoryToCaseProject" ADD CONSTRAINT "_CaseCategoryToCaseProject_B_fkey" FOREIGN KEY ("B") REFERENCES "CaseProject"("id") ON DELETE CASCADE ON UPDATE CASCADE;

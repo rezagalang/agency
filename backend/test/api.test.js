@@ -122,6 +122,21 @@ test('public case-studies and blog endpoints incl. 404', async () => {
   assert.equal(missing.status, 404)
 })
 
+test('public cases: list with categories, detail, 404', async () => {
+  const list = await req('GET', '/public/cases')
+  assert.equal(list.status, 200)
+  assert.ok(Array.isArray(list.data.categories) && Array.isArray(list.data.items))
+  assert.ok(list.data.categories.every((c) => c.name && c.slug && typeof c.count === 'number'), 'category shape')
+  assert.ok(list.data.items.every((c) => c.title && c.slug && Array.isArray(c.categories)), 'item shape')
+  if (list.data.items.length) {
+    const one = await req('GET', `/public/cases/${list.data.items[0].slug}`)
+    assert.equal(one.status, 200)
+    assert.ok(Array.isArray(one.data.challenges) && Array.isArray(one.data.approach))
+  }
+  const missing = await req('GET', '/public/cases/nope-xyz')
+  assert.equal(missing.status, 404)
+})
+
 test('POST /api/public/contact validates input', async () => {
   const okRes = await req('POST', '/public/contact', {
     body: { name: 'QA Tester', email: 'qa@example.com', message: 'Hello from tests' },
@@ -330,6 +345,8 @@ const smokeModules = [
   ['blog-posts', { title: 'QA post', slug: 'qa-post-test', category: 'News' }],
   ['social-links', { platform: 'QA', url: 'https://example.com' }],
   ['nav-items', { label: 'QA Nav', href: '/qa-nav' }],
+  ['case-categories', { name: 'QA category', slug: 'qa-category-test' }],
+  ['cases', { title: 'QA case study', slug: 'qa-case-study-test', description: 'desc', categoryIds: [], challenges: [{ heading: 'h', body: 'b' }] }],
 ]
 
 for (const [mod, payload] of smokeModules) {

@@ -94,20 +94,34 @@ function LinkListField({ value = [], onChange }) {
   )
 }
 
-function BlockListField({ value = [], onChange }) {
+function BlockListField({ value = [], onChange, headingPlaceholder = 'Section heading', addLabel = 'Add section' }) {
   const set = (i, patch) => onChange(value.map((x, j) => (j === i ? { ...x, ...patch } : x)))
   return (
     <div className="space-y-4">
       {value.map((v, i) => (
         <div key={i} className="space-y-2 border border-line p-3">
           <div className="flex gap-2">
-            <input className={`${inputCls} h-10`} value={v.heading ?? ''} placeholder="Section heading" onChange={(e) => set(i, { heading: e.target.value })} aria-label={`Heading ${i + 1}`} />
-            <Btn type="button" variant="ghost" aria-label="Remove section" onClick={() => onChange(value.filter((_, j) => j !== i))}><Trash2 size={16} /></Btn>
+            <input className={`${inputCls} h-10`} value={v.heading ?? ''} placeholder={headingPlaceholder} onChange={(e) => set(i, { heading: e.target.value })} aria-label={`Heading ${i + 1}`} />
+            <Btn type="button" variant="ghost" aria-label="Remove item" onClick={() => onChange(value.filter((_, j) => j !== i))}><Trash2 size={16} /></Btn>
           </div>
           <textarea rows={5} className={`${inputCls} py-2`} value={v.body ?? ''} placeholder="Text (separate paragraphs with a blank line)" onChange={(e) => set(i, { body: e.target.value })} aria-label={`Text ${i + 1}`} />
         </div>
       ))}
-      <Btn type="button" variant="secondary" size="sm" onClick={() => onChange([...value, { heading: '', body: '' }])}><Plus size={14} aria-hidden="true" />Add section</Btn>
+      <Btn type="button" variant="secondary" size="sm" onClick={() => onChange([...value, { heading: '', body: '' }])}><Plus size={14} aria-hidden="true" />{addLabel}</Btn>
+    </div>
+  )
+}
+
+function MultiSelectField({ value = [], onChange, options = [] }) {
+  if (!options.length) return <p className="text-sm">No options yet. Create them first.</p>
+  const toggle = (v) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v])
+  return (
+    <div className="flex flex-wrap gap-x-5 gap-y-2">
+      {options.map((o) => (
+        <label key={o.value} className="flex items-center gap-2 text-sm text-heading">
+          <input type="checkbox" className="h-4 w-4 accent-[#10265d]" checked={value.includes(o.value)} onChange={() => toggle(o.value)} />{o.label}
+        </label>
+      ))}
     </div>
   )
 }
@@ -122,7 +136,7 @@ function ImageListField({ value = [], onChange, count }) {
   )
 }
 
-export function FieldRenderer({ f, control, register, errors, parentOptions = [] }) {
+export function FieldRenderer({ f, control, register, errors, parentOptions = [], optionSets = {} }) {
   const id = `f-${f.name}`
   const error = getIn(errors, f.name)?.message
   const reg = register(f.name, { required: f.required ? 'This field is required' : false })
@@ -143,12 +157,13 @@ export function FieldRenderer({ f, control, register, errors, parentOptions = []
         {f.hint && <p className="mt-1 text-xs">{f.hint}</p>}
       </div>
     )
-  } else if (['image', 'stringList', 'linkList', 'blockList', 'imageList'].includes(f.type)) {
+  } else if (['image', 'stringList', 'linkList', 'blockList', 'multiSelect', 'imageList'].includes(f.type)) {
     input = (
       <Controller name={f.name} control={control} render={({ field }) =>
         f.type === 'image' ? <ImageField id={id} value={field.value} onChange={field.onChange} />
         : f.type === 'stringList' ? <StringListField value={field.value} onChange={field.onChange} />
-        : f.type === 'blockList' ? <BlockListField value={field.value} onChange={field.onChange} />
+        : f.type === 'blockList' ? <BlockListField value={field.value} onChange={field.onChange} headingPlaceholder={f.headingPlaceholder} addLabel={f.addLabel} />
+        : f.type === 'multiSelect' ? <MultiSelectField value={field.value} onChange={field.onChange} options={optionSets[f.optionsKey]} />
         : f.type === 'linkList' ? <LinkListField value={field.value} onChange={field.onChange} />
         : <ImageListField value={field.value} onChange={field.onChange} count={f.count} />} />
     )

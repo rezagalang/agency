@@ -119,7 +119,7 @@ Same root cause as BUG-003; kept separate in the test log for traceability. **St
 | `deepmerge-ts`, `effect` via `prisma` toolchain | high | stack exhaustion / ReDoS | `npm audit fix` (lockfile update) |
 | frontend `zod` | high | same as above | zod 4.6.7 + `@hookform/resolvers` **3 → 7** (v3 resolver can't handle zod 4) |
 
-- **Retest after upgrades:** backend 39/39 (including bcrypt hash compatibility with the existing `$2b$12$` seed hash), frontend 31/31, API harness 124/124, E2E 15/15, `npm audit` → **0 vulnerabilities in both backend and frontend**.
+- **Retest after upgrades:** backend 43/43 (including bcrypt hash compatibility with the existing `$2b$12$` seed hash), frontend 31/31, API harness 124/124, E2E 15/15, `npm audit` → **0 vulnerabilities in both backend and frontend**.
 
 ---
 
@@ -150,7 +150,7 @@ Vite's file watcher tried to watch `frontend/frontend.zip` (a user archive, freq
 | suite | result | when |
 |---|---|---|
 | API harness (live server, 124 checks) | **124/124 PASS** | after all fixes |
-| Backend `node --test` (39 tests) | **39/39 PASS** | after all fixes |
+| Backend `node --test` (43 tests) | **43/43 PASS** | after all fixes |
 | Frontend Vitest (31 tests) | **31/31 PASS** | after all fixes |
 | Playwright E2E (15 tests) | **15/15 PASS** | after all fixes |
 | `npm run build` | success, no warnings | after BUG-008 |

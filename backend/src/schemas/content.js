@@ -4,6 +4,8 @@ const img = z.string().max(500).nullable().optional()
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and hyphens')
 const base = { published: z.boolean().optional(), sortOrder: z.number().int().optional() }
 const text = (max = 2000) => z.string().trim().min(1).max(max)
+const optText = (max = 4000) => z.string().max(max).nullable().optional()
+const blocks = z.array(z.object({ heading: z.string().trim().min(1).max(200), body: z.string().max(4000) })).optional()
 
 export const schemas = {
   service: z.object({ title: text(200), slug, description: text(), image: img, ...base }),
@@ -12,6 +14,13 @@ export const schemas = {
   benefit: z.object({ title: text(200), description: text(), ...base }),
   stat: z.object({ value: text(40), label: text(120), ...base }),
   caseStudy: z.object({ headline: text(200), description: text(), clientName: text(120), clientRole: text(160), photo: img, ...base }),
+  caseCategory: z.object({ name: text(80), slug, ...base }),
+  caseProject: z.object({
+    title: text(200), slug, description: text(), image: img,
+    industry: optText(120), location: optText(160), website: z.string().url().nullable().optional(), clientAbout: optText(),
+    challengesIntro: optText(), challenges: blocks, approachIntro: optText(), approach: blocks, results: optText(),
+    categoryIds: z.array(z.string()).optional(), ...base,
+  }),
   partner: z.object({ name: text(120), logo: img, url: z.string().url().nullable().optional(), ...base }),
   blogPost: z.object({
     title: text(200), slug, category: text(60),

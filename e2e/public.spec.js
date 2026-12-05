@@ -52,7 +52,7 @@ test.describe('public website', () => {
     for (const [label, url, heading] of [
       ['About', /\/about$/, null],
       ['Services', /\/services$/, 'Our services'],
-      ['Case Studies', /\/case-studies$/, 'Client success stories'],
+      ['Case Studies', /\/case-studies$/, 'Case studies'],
       ['Blog', /\/blog$/, 'Latest insights'],
       ['Contact', /\/contact$/, 'Get in touch'],
     ]) {

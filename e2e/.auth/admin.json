@@ -2,10 +2,10 @@
   "cookies": [
     {
       "name": "token",
-      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTY0MzY3NjgsImV4cCI6MTc5NzA0MTU2OCwic3ViIjoiY214OG05YnBmMDAwMHZqczhkaDJhb3N6NiJ9.ZQ23mhFqKFPIOi7t6qS7WEdX-Vo34rwtJyNOlIvM13A",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiQURNSU4iLCJpYXQiOjE3OTY0NDE5ODQsImV4cCI6MTc5NzA0Njc4NCwic3ViIjoiY214OXV3ZnByMDAwMHZqMGM5cmRzN2Z2dSJ9.Y0lAl2yqTKPz6K8iPno7s4bN__6pnW7QKibwlDfVFmM",
       "domain": "localhost",
       "path": "/",
-      "expires": 1797041568.330256,
+      "expires": 1797046784.667966,
       "httpOnly": true,
       "secure": false,
       "sameSite": "Lax"
