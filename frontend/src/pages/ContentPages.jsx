@@ -5,6 +5,8 @@ import { useState } from 'react'
 import { api } from '../lib/api.js'
 import Container from '../components/common/Container.jsx'
 import PageHero from '../components/common/PageHero.jsx'
+import CurveBackdrop from '../components/common/CurveBackdrop.jsx'
+import NotFoundPage from './NotFoundPage.jsx'
 import Button from '../components/common/Button.jsx'
 import Media from '../components/common/Media.jsx'
 import QueryState from '../components/common/QueryState.jsx'
@@ -117,29 +119,39 @@ export function ServicesListPage() {
   )
 }
 
-export function CaseStudiesListPage() {
+function CaseStudiesView({ activeSlug = null }) {
   const q = useQuery({ queryKey: ['cases'], queryFn: () => api.get('/public/cases').then((r) => r.data) })
-  const [active, setActive] = useState(null) // slug kategori aktif; klik lagi = kembali ke semua
   const categories = (q.data?.categories ?? []).filter((c) => c.count > 0)
-  const items = (q.data?.items ?? []).filter((c) => !active || c.categories.some((x) => x.slug === active))
+  const activeCat = activeSlug ? (q.data?.categories ?? []).find((c) => c.slug === activeSlug) : null
+  const items = (q.data?.items ?? []).filter((c) => !activeSlug || c.categories.some((x) => x.slug === activeSlug))
+  if (q.data && activeSlug && !activeCat) return <NotFoundPage />
   return (
     <QueryState query={q}>
       <main id="main">
-        <PageHero title="Case studies" />
+        <section className="relative isolate overflow-hidden bg-navy-deep">
+          <CurveBackdrop />
+          <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-12 lg:py-16">
+            <h1 data-reveal className="text-4xl font-medium text-white lg:text-5xl">Case studies</h1>
+            {activeSlug && (
+              <Link to="/case-studies" className="border-b border-white/70 pb-0.5 text-white transition-colors duration-200 hover:border-white hover:text-white/80">
+                View all case studies
+              </Link>
+            )}
+          </Container>
+        </section>
         {categories.length > 0 && (
           <div className="bg-soft">
             <Container>
               <ul aria-label="Filter by category" className="flex flex-wrap gap-x-10 gap-y-1 py-4 text-sm">
                 {categories.map((c) => (
                   <li key={c.id}>
-                    <button
-                      type="button"
-                      aria-pressed={active === c.slug}
-                      onClick={() => setActive((a) => (a === c.slug ? null : c.slug))}
-                      className={`py-1 transition-colors duration-200 hover:text-accent ${active === c.slug ? 'text-accent' : 'text-heading'}`}
+                    <Link
+                      to={activeSlug === c.slug ? '/case-studies' : `/case-studies/category/${c.slug}`}
+                      aria-current={activeSlug === c.slug ? 'page' : undefined}
+                      className={`inline-block py-1 transition-colors duration-200 hover:text-accent ${activeSlug === c.slug ? 'text-accent' : 'text-heading'}`}
                     >
                       {c.name} <span className="text-body/70">({c.count})</span>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -171,6 +183,15 @@ export function CaseStudiesListPage() {
       </main>
     </QueryState>
   )
+}
+
+export function CaseStudiesListPage() {
+  return <CaseStudiesView />
+}
+
+export function CaseCategoryPage() {
+  const { slug } = useParams()
+  return <CaseStudiesView key={slug} activeSlug={slug} />
 }
 
 const paragraphs = (text) => String(text ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)

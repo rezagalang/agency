@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Facebook, Instagram, Linkedin, Search, Youtube } from 'lucide-react'
 import Container from '../common/Container.jsx'
 import Logo from './Logo.jsx'
@@ -37,6 +38,24 @@ const col = (title, items = []) => (
   </nav>
 )
 
+// Kotak pencarian footer: submit membuka halaman hasil /search?q=...
+function FooterSearch() {
+  const [term, setTerm] = useState('')
+  const navigate = useNavigate()
+  const submit = (e) => {
+    e.preventDefault()
+    const q = term.trim()
+    if (q) navigate(`/search?q=${encodeURIComponent(q)}`)
+  }
+  return (
+    <form role="search" className="relative mt-6" onSubmit={submit}>
+      <label htmlFor="footer-search" className="sr-only">Search</label>
+      <input id="footer-search" type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search..." className="h-11 w-full border border-line bg-white px-4 pr-11 text-sm" />
+      <button type="submit" className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center" aria-label="Search"><Search size={16} /></button>
+    </form>
+  )
+}
+
 export default function Footer() {
   const { data } = useHomeContent()
   const f = data?.footer
@@ -61,11 +80,7 @@ export default function Footer() {
                   return <li key={s.platform}><a href={s.url} target="_blank" rel="noreferrer" aria-label={s.platform} className="inline-block transition-[color,translate] duration-200 hover:text-accent motion-safe:hover:-translate-y-0.5">{Ico ? <Ico size={16} aria-hidden="true" /> : s.platform}</a></li>
                 })}
               </ul>
-              <form role="search" className="relative mt-6" onSubmit={(e) => e.preventDefault()}>
-                <label htmlFor="footer-search" className="sr-only">Search</label>
-                <input id="footer-search" type="search" placeholder="Search..." className="h-11 w-full border border-line bg-white px-4 pr-11 text-sm" />
-                <button className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center" aria-label="Search"><Search size={16} /></button>
-              </form>
+              <FooterSearch />
             </div>
           </div>
         )}

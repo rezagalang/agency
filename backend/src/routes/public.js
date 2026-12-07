@@ -154,6 +154,39 @@ router.get('/blog-posts/:slug', async (req, res) => {
   res.json({ ...row, date: fmtDate(row.publishedAt) })
 })
 
+// Pencarian publik lintas konten: services, case studies, dan blog. Dipaginasi di sisi server.
+const SEARCH_PER_PAGE = 12
+const plain = (t) => String(t ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+const snippet = (t, n = 200) => { const x = plain(t); return x.length > n ? `${x.slice(0, n).trimEnd()}…` : x }
+const has = (field, q) => ({ [field]: { contains: q, mode: 'insensitive' } })
+
+router.get('/search', async (req, res) => {
+  const { q, page } = z.object({
+    q: z.string().trim().max(100).catch(''),
+    page: z.coerce.number().int().min(1).max(1000).catch(1),
+  }).parse(req.query)
+  if (!q) return res.json({ query: '', total: 0, page: 1, pages: 0, perPage: SEARCH_PER_PAGE, items: [] })
+
+  const [services, cases, posts] = await Promise.all([
+    prisma.service.findMany({ where: { published: true, OR: [has('title', q), has('description', q)] }, orderBy: { sortOrder: 'asc' } }),
+    prisma.caseProject.findMany({ where: { published: true, OR: [has('title', q), has('description', q), has('clientAbout', q), has('results', q)] }, orderBy: { sortOrder: 'asc' } }),
+    prisma.blogPost.findMany({ where: { published: true, OR: [has('title', q), has('excerpt', q), has('body', q)] }, orderBy: { publishedAt: 'desc' } }),
+  ])
+
+  const all = [
+    ...services.map((r) => ({ type: 'service', title: r.title, excerpt: snippet(r.description), image: r.image, url: `/services/${r.slug}` })),
+    ...cases.map((r) => ({ type: 'case', title: r.title, excerpt: snippet(r.description), image: r.image, url: `/case-studies/${r.slug}` })),
+    ...posts.map((r) => ({ type: 'blog', title: r.title, excerpt: snippet(r.excerpt || r.body), image: r.image, url: `/blog/${r.slug}` })),
+  ]
+  // Judul yang memuat kata kunci diurutkan lebih dulu; urutan lain tetap stabil.
+  const needle = q.toLowerCase()
+  const ranked = all.map((it, i) => ({ it, i, hit: it.title.toLowerCase().includes(needle) ? 0 : 1 })).sort((a, b) => a.hit - b.hit || a.i - b.i).map((x) => x.it)
+
+  const pages = Math.ceil(ranked.length / SEARCH_PER_PAGE)
+  const cur = Math.min(page, Math.max(pages, 1))
+  res.json({ query: q, total: ranked.length, page: cur, pages, perPage: SEARCH_PER_PAGE, items: ranked.slice((cur - 1) * SEARCH_PER_PAGE, cur * SEARCH_PER_PAGE) })
+})
+
 router.post('/contact', async (req, res) => {
   const { name, email, message } = z.object({ name: z.string().trim().min(1).max(200), email: z.string().email().max(200), message: z.string().trim().min(1).max(5000) }).parse(req.body)
   res.status(201).json({ ok: true, id: crypto.randomUUID() })
