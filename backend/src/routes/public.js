@@ -1,11 +1,12 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import crypto from 'node:crypto'
 import { prisma } from '../lib/prisma.js'
 import { httpError } from '../utils/httpError.js'
 import { normalizeFooter } from '../utils/footer.js'
+import { rateLimit } from '../middleware/rateLimit.js'
 import { defaultTerms } from '../config/terms.js'
 import { ABOUT_KEYS, aboutDefaults } from '../config/aboutDefaults.js'
+import { contactDefaults } from '../config/contactDefaults.js'
 
 const router = Router()
 const live = { where: { published: true }, orderBy: { sortOrder: 'asc' } }
@@ -187,9 +188,25 @@ router.get('/search', async (req, res) => {
   res.json({ query: q, total: ranked.length, page: cur, pages, perPage: SEARCH_PER_PAGE, items: ranked.slice((cur - 1) * SEARCH_PER_PAGE, cur * SEARCH_PER_PAGE) })
 })
 
-router.post('/contact', async (req, res) => {
-  const { name, email, message } = z.object({ name: z.string().trim().min(1).max(200), email: z.string().email().max(200), message: z.string().trim().min(1).max(5000) }).parse(req.body)
-  res.status(201).json({ ok: true, id: crypto.randomUUID() })
+// Teks halaman Contact (judul, heading, kartu form, jam kerja). Telepon/email/alamat/sosial ada di /home → footer.
+router.get('/contact-page', async (_req, res) => {
+  const row = await prisma.section.findUnique({ where: { key: 'contactPage' } })
+  res.json({ ...contactDefaults, ...(row?.content ?? {}) })
+})
+
+// Formulir Contact: disimpan ke database (dibaca di admin → Messages). Dibatasi per IP agar tidak jadi sasaran spam.
+const contactBody = z.object({
+  name: z.string().trim().min(1).max(200),
+  email: z.string().trim().email().max(200),
+  phone: z.string().trim().max(50).optional(),
+  company: z.string().trim().max(200).optional(),
+  message: z.string().trim().min(1).max(5000),
+  consent: z.literal(true), // persetujuan privacy policy & terms wajib
+})
+router.post('/contact', rateLimit({ windowMs: 10 * 60_000, max: 8 }), async (req, res) => {
+  const { consent: _consent, phone, company, ...rest } = contactBody.parse(req.body)
+  const row = await prisma.contactMessage.create({ data: { ...rest, phone: phone || null, company: company || null } })
+  res.status(201).json({ ok: true, id: row.id })
 })
 
 export default router

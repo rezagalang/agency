@@ -32,7 +32,7 @@ export default function MediaPage() {
         <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) up.mutate(f) }} />
         <Btn busy={up.isPending} onClick={() => ref.current?.click()}><Upload size={16} aria-hidden="true" />Upload image</Btn>
       </div>
-      <p className="mt-1 text-sm">JPG, PNG, WebP or GIF, up to 5 MB. To replace an image on the site, upload a new one and select it in the form, then delete the old one here.</p>
+      <p className="mt-1 text-sm">JPG, PNG, WebP or GIF, up to 2 MB. Images are converted to WebP automatically. To replace an image on the site, upload a new one and select it in the form, then delete the old one here.</p>
 
       <div className="mt-6">
         {list.isLoading ? <Spinner /> : list.isError ? <ErrorState error={list.error} onRetry={list.refetch} /> : list.data.items.length === 0 ? (

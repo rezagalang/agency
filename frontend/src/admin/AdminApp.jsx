@@ -7,6 +7,7 @@ import DashboardPage from './pages/DashboardPage.jsx'
 import ListPage from './pages/ListPage.jsx'
 import ContentEditorPage from './pages/ContentEditorPage.jsx'
 import MediaPage from './pages/MediaPage.jsx'
+import MessagesPage from './pages/MessagesPage.jsx'
 
 export default function AdminApp() {
   return (
@@ -19,6 +20,7 @@ export default function AdminApp() {
             <Route path="sections/:key" element={<ContentEditorPage kind="sections" />} />
             <Route path="settings/:key" element={<ContentEditorPage kind="settings" />} />
             <Route path="media" element={<MediaPage />} />
+            <Route path="messages" element={<MessagesPage />} />
             <Route path=":module" element={<ListPage />} />
           </Route>
         </Route>

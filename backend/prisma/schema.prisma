@@ -32,6 +32,20 @@ model Media {
   createdAt DateTime @default(now())
 }
 
+// Pesan dari formulir Contact di website; dibaca dan dikelola dari admin (menu Messages).
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([read, createdAt])
+}
+
 // Key/value groups: general, branding, seo.home, footer, contact, social
 model Setting {
   key       String   @id

@@ -7,12 +7,12 @@ import { Btn, Field, Modal, Spinner, inputCls } from './ui.jsx'
 import { useToast } from './ToastProvider.jsx'
 import { errMsg, getIn } from './lib.js'
 
-const MAX = 5 * 1024 * 1024
+const MAX = 2 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 
 export async function uploadImage(file) {
   if (!TYPES.includes(file.type)) throw new Error('Only JPG, PNG, WebP or GIF images are allowed')
-  if (file.size > MAX) throw new Error('Image must be 5 MB or smaller')
+  if (file.size > MAX) throw new Error('Image must be 2 MB or smaller')
   const fd = new FormData()
   fd.append('file', file)
   return (await api.post('/admin/media', fd)).data

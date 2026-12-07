@@ -94,6 +94,16 @@ Object.assign(sectionDefs, {
 })
 
 // Pengaturan situs
+// Halaman Contact: teks halaman. Telepon/email/alamat ada di Site → Footer & contact, ikon sosial di Collections → Social links.
+sectionDefs.contactPage = { group: 'contact', title: 'Contact page', fields: [
+  t('pageTitle', 'Page title', { required: true, hint: 'Shown in the blue banner at the top of the page.' }),
+  t('eyebrow', 'Eyebrow'),
+  t('title', 'Heading', { required: true }),
+  t('formTitle', 'Form card title'),
+  area('formDescription', 'Form card description', { rows: 3 }),
+  area('hours', 'Business hours', { rows: 2, hint: 'Leave empty to hide. Phone, email and address come from Footer & contact.' }),
+] }
+
 export const settingDefs = {
   general: { title: 'General', fields: [t('siteName', 'Site name', { required: true }), t('ctaLabel', 'Header button label', { hint: 'Default: Book a consultation' }), t('ctaHref', 'Header button link', { hint: 'Default: /contact' })] },
   branding: { title: 'Logo & branding', fields: [img('logo', 'Logo image'), t('logoText', 'Logo text', { hint: 'Shown next to the logo. Leave empty to use the site name.' })] },
@@ -105,8 +115,9 @@ export const settingDefs = {
 export function crumbsFor(pathname) {
   const [, , a, b] = pathname.split('/')
   if (!a) return ['Dashboard']
-  if (a === 'sections') return [sectionDefs[b]?.group === 'about' ? 'About page content' : 'Homepage content', sectionDefs[b]?.title ?? 'Not found']
+  if (a === 'sections') return [{ about: 'About page content', contact: 'Contact page content' }[sectionDefs[b]?.group] ?? 'Homepage content', sectionDefs[b]?.title ?? 'Not found']
   if (a === 'settings') return ['Settings', settingDefs[b]?.title ?? 'Not found']
   if (a === 'media') return ['Media library']
+  if (a === 'messages') return ['Messages']
   return ['Collections', modules[a]?.title ?? 'Not found']
 }

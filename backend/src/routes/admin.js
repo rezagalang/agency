@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { prisma } from '../lib/prisma.js'
 import { requireAuth } from '../middleware/auth.js'
-import { upload, uploadDir } from '../middleware/upload.js'
+import { upload, optimizeImage, uploadDir } from '../middleware/upload.js'
 import { crudRouter } from '../utils/crud.js'
 import { normalizeFooter } from '../utils/footer.js'
 import { defaultTerms } from '../config/terms.js'
@@ -87,7 +87,7 @@ router.get('/media', async (req, res) => {
   ])
   res.json({ items, total, page, pageSize })
 })
-router.post('/media', upload.single('file'), async (req, res) => {
+router.post('/media', upload.single('file'), optimizeImage, async (req, res) => {
   if (!req.file) throw httpError(400, 'Choose an image to upload', 'NO_FILE')
   const alt = typeof req.body.alt === 'string' ? req.body.alt.slice(0, 200) : null
   const media = await prisma.media.create({
@@ -99,6 +99,30 @@ router.delete('/media/:id', async (req, res) => {
   const media = await prisma.media.findUniqueOrThrow({ where: { id: req.params.id } })
   await prisma.media.delete({ where: { id: media.id } })
   await fs.unlink(path.join(uploadDir, path.basename(media.path))).catch(() => {})
+  res.status(204).end()
+})
+
+// Pesan masuk dari formulir Contact: daftar (terbaru dulu), tandai dibaca/belum, hapus.
+router.get('/messages', async (req, res) => {
+  const { page, pageSize, unread } = z.object({
+    page: z.coerce.number().int().min(1).default(1),
+    pageSize: z.coerce.number().int().min(1).max(100).default(20),
+    unread: z.enum(['true', 'false']).optional(),
+  }).parse(req.query)
+  const where = unread === 'true' ? { read: false } : {}
+  const [items, total, unreadCount] = await Promise.all([
+    prisma.contactMessage.findMany({ where, orderBy: { createdAt: 'desc' }, skip: (page - 1) * pageSize, take: pageSize }),
+    prisma.contactMessage.count({ where }),
+    prisma.contactMessage.count({ where: { read: false } }),
+  ])
+  res.json({ items, total, unread: unreadCount, page, pageSize })
+})
+router.patch('/messages/:id', async (req, res) => {
+  const { read } = z.object({ read: z.boolean() }).parse(req.body)
+  res.json(await prisma.contactMessage.update({ where: { id: req.params.id }, data: { read } }))
+})
+router.delete('/messages/:id', async (req, res) => {
+  await prisma.contactMessage.delete({ where: { id: req.params.id } })
   res.status(204).end()
 })
 

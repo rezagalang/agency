@@ -152,7 +152,7 @@ test('public cases: list with categories, detail, 404', async () => {
 
 test('POST /api/public/contact validates input', async () => {
   const okRes = await req('POST', '/public/contact', {
-    body: { name: 'QA Tester', email: 'qa@example.com', message: 'Hello from tests' },
+    body: { name: 'QA Tester', email: 'qa@example.com', message: 'Hello from tests', consent: true },
   })
   assert.equal(okRes.status, 201)
   assert.equal(okRes.data.ok, true)
@@ -163,6 +163,13 @@ test('POST /api/public/contact validates input', async () => {
 
   const missing = await req('POST', '/public/contact', { body: { name: 'Only name' } })
   assert.equal(missing.status, 400)
+
+  const noConsent = await req('POST', '/public/contact', { body: { name: 'QA', email: 'qa@example.com', message: 'Hi' } })
+  assert.equal(noConsent.status, 400, 'privacy consent is required')
+
+  const page = await req('GET', '/public/contact-page')
+  assert.equal(page.status, 200)
+  assert.ok(page.data.eyebrow && page.data.title && page.data.formTitle, 'contact page texts have defaults')
 })
 
 // ---------------------------------------------------------------------- auth
@@ -238,6 +245,7 @@ for (const [method, path, body] of [
   ['GET', '/admin/services'],
   ['GET', '/admin/dashboard'],
   ['GET', '/admin/media'],
+  ['GET', '/admin/messages'],
   ['GET', '/admin/sections/hero'],
   ['GET', '/admin/settings/general'],
   ['POST', '/admin/services', { title: 'x', slug: 'x', description: 'x' }],
@@ -438,6 +446,9 @@ test('media: upload valid png, serve it, list it, delete it (record + file)', as
   const created = await upload(adminToken, 'test-image.png', PNG, 'image/png')
   assert.equal(created.status, 201, JSON.stringify(created.data))
   assert.ok(created.data.path.startsWith('/uploads/'))
+  assert.ok(created.data.path.endsWith('.webp'), 'converted to webp')
+  assert.equal(created.data.mimeType, 'image/webp')
+  assert.equal(created.data.filename, 'test-image.webp')
   const id = created.data.id
   const url = new URL(created.data.path, base.replace(/\/api$/, '')).toString()
 
@@ -465,14 +476,47 @@ test('media: rejects non-image files, oversized files and missing files', async 
   const fakeExt = await upload(adminToken, 'fake.png', Buffer.from('not a png'), 'text/plain')
   assert.equal(fakeExt.status, 400)
 
-  const big = await upload(adminToken, 'big.png', Buffer.alloc(6 * 1024 * 1024, 1), 'image/png')
+  const big = await upload(adminToken, 'big.png', Buffer.alloc(2 * 1024 * 1024 + 1, 1), 'image/png')
   assert.equal(big.status, 400)
   assert.equal(big.data.error.code, 'UPLOAD_ERROR')
+  assert.match(big.data.error.message, /2 MB/)
+
+  const corrupt = await upload(adminToken, 'corrupt.png', Buffer.from('not really a png'), 'image/png')
+  assert.equal(corrupt.status, 400)
+  assert.equal(corrupt.data.error.code, 'INVALID_FILE')
 
   const fd = new FormData()
   const none = await req('POST', '/admin/media', { token: adminToken, raw: fd })
   assert.equal(none.status, 400)
   assert.equal(none.data.error.code, 'NO_FILE')
+})
+
+test('contact: message is stored and can be read, marked and deleted from admin', async () => {
+  const text = `stored-message-${Date.now()}`
+  const sent = await req('POST', '/public/contact', { body: { name: 'QA Sender', email: 'qa@example.com', phone: '+1 555 0100', company: 'QA Co', message: text, consent: true } })
+  assert.equal(sent.status, 201)
+
+  const list = await req('GET', '/admin/messages', { token: adminToken })
+  assert.equal(list.status, 200)
+  assert.equal(typeof list.data.unread, 'number')
+  const row = list.data.items.find((m) => m.message === text)
+  assert.ok(row, 'message saved')
+  assert.equal(row.read, false)
+  assert.equal(row.email, 'qa@example.com')
+  assert.equal(row.phone, '+1 555 0100')
+  assert.equal(row.company, 'QA Co')
+
+  const marked = await req('PATCH', `/admin/messages/${row.id}`, { token: adminToken, body: { read: true } })
+  assert.equal(marked.status, 200)
+  assert.equal(marked.data.read, true)
+
+  const badPatch = await req('PATCH', `/admin/messages/${row.id}`, { token: adminToken, body: { read: 'yes' } })
+  assert.equal(badPatch.status, 400)
+
+  const deleted = await req('DELETE', `/admin/messages/${row.id}`, { token: adminToken })
+  assert.equal(deleted.status, 204)
+  const after = await req('GET', '/admin/messages', { token: adminToken })
+  assert.ok(!after.data.items.some((m) => m.id === row.id))
 })
 
 test('media: delete with traversal-style id cannot escape the table', async () => {

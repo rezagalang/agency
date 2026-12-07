@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronRight, ExternalLink, LayoutDashboard, LogOut, Menu, Image as ImageIcon, X } from 'lucide-react'
+import { ChevronRight, ExternalLink, LayoutDashboard, LogOut, Mail, Menu, Image as ImageIcon, X } from 'lucide-react'
 import { api } from '../../lib/api.js'
 import Icon from '../../components/common/Icon.jsx'
 import { crumbsFor, modules, sectionDefs, settingDefs } from '../config.js'
@@ -16,6 +16,11 @@ export default function AdminLayout() {
   const nav = useNavigate()
   const qc = useQueryClient()
   const { data: user } = useQuery({ queryKey: ['me'], queryFn: fetchMe, staleTime: 5 * 60_000 })
+  const { data: unread = 0 } = useQuery({
+    queryKey: ['admin', 'messages', 'unread-count'],
+    queryFn: () => api.get('/admin/messages', { params: { pageSize: 1 } }).then((r) => r.data.unread),
+    refetchInterval: 60_000,
+  })
   useEffect(() => setOpen(false), [pathname])
 
   const logout = async () => {
@@ -27,10 +32,13 @@ export default function AdminLayout() {
   const sidebar = (
     <nav aria-label="Admin" className="p-3">
       <NavLink to="/admin" end className={link}><LayoutDashboard size={16} />Dashboard</NavLink>
+      <NavLink to="/admin/messages" className={link}><Mail size={16} />Messages{unread > 0 && <span className="ml-auto rounded-full bg-accent px-2 text-xs text-white">{unread}</span>}</NavLink>
       {group('Homepage content')}
-      {Object.entries(sectionDefs).filter(([, d]) => d.group !== 'about').map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
+      {Object.entries(sectionDefs).filter(([, d]) => !d.group).map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
       {group('About page content')}
       {Object.entries(sectionDefs).filter(([, d]) => d.group === 'about').map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
+      {group('Contact page content')}
+      {Object.entries(sectionDefs).filter(([, d]) => d.group === 'contact').map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
       {group('Collections')}
       {Object.entries(modules).map(([k, m]) => <NavLink key={k} to={`/admin/${k}`} className={link}><Icon name={m.icon} size={16} strokeWidth={1.75} />{m.title}</NavLink>)}
       {group('Site')}

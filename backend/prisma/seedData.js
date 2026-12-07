@@ -109,8 +109,8 @@ export const homeContent = {
   },
   footer: {
     description: '',
-    phone: '+1-234-234-5678',
-    email: 'info@mywebsite.com',
+    phone: '+62 21 555 1234',
+    email: 'info@business.com',
     address: '100 Business Plaza, Suite 200, New Rochelle, NY 10801',
     info: [{ label: 'About us', href: '/about' }, { label: 'Case studies', href: '/case-studies' }, { label: 'News & articles', href: '/blog' }, { label: 'Contact', href: '/contact' }, { label: 'Terms & conditions', href: '/terms' }],
     services: ['Business financial advisory', 'Financial planning & strategy', 'Tax planning & optimization', 'Investment strategy & planning', 'Risk management & compliance', 'Budgeting & cash flow management'],
