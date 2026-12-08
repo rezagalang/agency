@@ -55,3 +55,25 @@ Desktop.ini
 *.seed
 *.zip
 *.local
+
+# --- Rahasia & kredensial ---
+cookies.txt
+*.pem
+*.key
+*.crt
+
+# --- Backup database / data lokal ---
+backups/
+*.dump
+*.sqlite
+
+# --- File sementara ---
+tmp/
+*.tmp
+
+# --- Catatan internal QA / handoff (opsional, lihat jawaban sebelumnya) ---
+/FINAL_REPORT.md
+/BUG_REPORT.md
+/IMPLEMENTATION_STATUS.md
+/HANDOFF.md
+/TEST_CHECKLIST.md

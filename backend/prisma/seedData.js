@@ -110,7 +110,7 @@ export const homeContent = {
   footer: {
     description: '',
     phone: '+62 21 555 1234',
-    email: 'info@business.com',
+    email: 'info@agenxi.com',
     address: 'Jl. Jenderal Sudirman No. 100, Lantai 20, Jakarta Selatan 12190',
     info: [{ label: 'Tentang kami', href: '/about' }, { label: 'Studi kasus', href: '/case-studies' }, { label: 'Berita & artikel', href: '/blog' }, { label: 'Kontak', href: '/contact' }, { label: 'Syarat & ketentuan', href: '/terms' }],
     services: ['Konsultasi keuangan bisnis', 'Perencanaan & strategi keuangan', 'Perencanaan & optimalisasi pajak', 'Strategi & perencanaan investasi', 'Manajemen risiko & kepatuhan', 'Penganggaran & pengelolaan arus kas'],

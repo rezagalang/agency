@@ -6,7 +6,6 @@ import Button from '../common/Button.jsx'
 import Media from '../common/Media.jsx'
 import { assetUrl } from '../../lib/api.js'
 import { gsap, prefersReducedMotion } from '../../lib/motion.js'
-import { useFloat } from '../../hooks/useFloat.js'
 
 const INTERVAL = 6000 // jeda antar slide (ms)
 const SWIPE_MIN = 40 // jarak geser minimal (px) agar dianggap swipe
@@ -20,14 +19,12 @@ function getSlides(data) {
 
 export default function HeroSection({ data }) {
   const root = useRef(null)
-  const orb = useRef(null)
   const touchX = useRef(null)
   const slides = getSlides(data)
   const count = slides.length
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced] = useState(() => prefersReducedMotion())
-  useFloat(orb, { x: -12, y: 16, duration: 8 })
 
   const go = useCallback((i) => setIndex(((i % count) + count) % count), [count])
 
@@ -152,7 +149,6 @@ export default function HeroSection({ data }) {
           </button>
         </div>
       )}
-      <div ref={orb} className="pointer-events-none absolute -right-40 -top-40 z-[5] hidden h-[700px] w-[700px] rounded-full bg-navy/40 lg:block" aria-hidden="true" />
     </section>
   )
 }

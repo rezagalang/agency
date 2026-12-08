@@ -30,9 +30,9 @@ const homeFixture = {
   partners: { ...strip(h.partners), items: h.partners.items },
   blog: { ...strip(h.blog), items: h.blog.items },
   footer: { ...h.footer, social: h.footer.social.map((p) => ({ platform: p, url: 'https://example.com' })) },
-  general: { siteName: 'Business', ctaLabel: 'Jadwalkan konsultasi', ctaHref: '/contact' },
+  general: { siteName: 'Agenxi', ctaLabel: 'Jadwalkan konsultasi', ctaHref: '/contact' },
   branding: {},
-  seo: { title: 'Business — Panduan keuangan', description: 'Test description' },
+  seo: { title: 'Agenxi — Panduan keuangan', description: 'Test description' },
 }
 
 const renderHome = () => {
