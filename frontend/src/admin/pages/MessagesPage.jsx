@@ -7,7 +7,7 @@ import { errMsg } from '../lib.js'
 import { useToast } from '../ToastProvider.jsx'
 
 const SIZE = 20
-const fmt = (d) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(d))
+const fmt = (d) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(d))
 
 // Pesan dari formulir Contact di website.
 export default function MessagesPage() {
@@ -32,7 +32,7 @@ export default function MessagesPage() {
   })
   const del = useMutation({
     mutationFn: (m) => api.delete(`/admin/messages/${m.id}`),
-    onSuccess: () => { toast.success('Deleted'); setDeleting(null); setOpen(null); refresh() },
+    onSuccess: () => { toast.success('Dihapus'); setDeleting(null); setOpen(null); refresh() },
     onError: (e) => toast.error(errMsg(e)),
   })
 
@@ -47,16 +47,16 @@ export default function MessagesPage() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl">Messages</h1>
+        <h1 className="text-2xl">Pesan</h1>
         <div className="flex gap-2">
-          <Btn variant={onlyUnread ? 'secondary' : 'primary'} size="sm" onClick={() => { setOnlyUnread(false); setPage(1) }}>All</Btn>
-          <Btn variant={onlyUnread ? 'primary' : 'secondary'} size="sm" onClick={() => { setOnlyUnread(true); setPage(1) }}>Unread ({unread})</Btn>
+          <Btn variant={onlyUnread ? 'secondary' : 'primary'} size="sm" onClick={() => { setOnlyUnread(false); setPage(1) }}>Semua</Btn>
+          <Btn variant={onlyUnread ? 'primary' : 'secondary'} size="sm" onClick={() => { setOnlyUnread(true); setPage(1) }}>Belum dibaca ({unread})</Btn>
         </div>
       </div>
-      <p className="mt-1 text-sm">Messages sent from the Contact form on the website, newest first.</p>
+      <p className="mt-1 text-sm">Pesan yang dikirim dari formulir Kontak di situs web, terbaru di atas.</p>
 
       {list.isLoading ? <Spinner /> : list.isError ? <ErrorState error={list.error} onRetry={list.refetch} /> : list.data.items.length === 0 ? (
-        <EmptyState title={onlyUnread ? 'No unread messages' : 'No messages yet'} text="New messages from the Contact form will appear here." />
+        <EmptyState title={onlyUnread ? 'Tidak ada pesan yang belum dibaca' : 'Belum ada pesan'} text="Pesan baru dari formulir Kontak akan muncul di sini." />
       ) : (
         <ul className="mt-6 divide-y divide-line border border-line bg-white">
           {list.data.items.map((m) => (
@@ -70,7 +70,7 @@ export default function MessagesPage() {
                   </span>
                   <span className="mt-0.5 block truncate text-sm">{m.message}</span>
                 </span>
-                <span className="sr-only">{m.read ? 'Read' : 'Unread'}</span>
+                <span className="sr-only">{m.read ? 'Sudah dibaca' : 'Belum dibaca'}</span>
               </button>
             </li>
           ))}
@@ -79,39 +79,39 @@ export default function MessagesPage() {
 
       {total > SIZE && (
         <div className="mt-6 flex items-center justify-center gap-4 text-sm">
-          <Btn variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</Btn>
-          <span>Page {page} of {pages}</span>
-          <Btn variant="secondary" size="sm" disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</Btn>
+          <Btn variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>Sebelumnya</Btn>
+          <span>Halaman {page} dari {pages}</span>
+          <Btn variant="secondary" size="sm" disabled={page >= pages} onClick={() => setPage(page + 1)}>Berikutnya</Btn>
         </div>
       )}
 
       {open && (
-        <Modal title={`Message from ${open.name}`} onClose={() => setOpen(null)}>
+        <Modal title={`Pesan dari ${open.name}`} onClose={() => setOpen(null)}>
           <p className="text-sm"><a href={`mailto:${open.email}`} className="text-accent hover:underline">{open.email}</a> · {fmt(open.createdAt)}</p>
           {(open.phone || open.company) && (
             <p className="mt-2 text-sm">
-              {open.phone && <>Phone: <a href={`tel:${open.phone}`} className="text-accent hover:underline">{open.phone}</a></>}
+              {open.phone && <>Telepon: <a href={`tel:${open.phone}`} className="text-accent hover:underline">{open.phone}</a></>}
               {open.phone && open.company && ' · '}
-              {open.company && <>Company: {open.company}</>}
+              {open.company && <>Perusahaan: {open.company}</>}
             </p>
           )}
           <p className="mt-5 whitespace-pre-wrap break-words text-sm text-heading">{open.message}</p>
           <div className="mt-8 flex flex-wrap justify-between gap-3">
             <div className="flex gap-2">
-              <a href={`mailto:${open.email}?subject=${encodeURIComponent('Re: your message')}`} className="inline-flex h-8 items-center justify-center gap-2 rounded-ui border border-navy bg-navy px-3 text-xs font-medium text-white transition-colors hover:bg-navy-deep"><Mail size={14} aria-hidden="true" />Reply by email</a>
-              <Btn variant="secondary" size="sm" busy={mark.isPending} onClick={() => mark.mutate({ id: open.id, read: !open.read })}>{open.read ? 'Mark as unread' : 'Mark as read'}</Btn>
+              <a href={`mailto:${open.email}?subject=${encodeURIComponent('Re: pesan Anda')}`} className="inline-flex h-8 items-center justify-center gap-2 rounded-ui border border-navy bg-navy px-3 text-xs font-medium text-white transition-colors hover:bg-navy-deep"><Mail size={14} aria-hidden="true" />Balas lewat email</a>
+              <Btn variant="secondary" size="sm" busy={mark.isPending} onClick={() => mark.mutate({ id: open.id, read: !open.read })}>{open.read ? 'Tandai belum dibaca' : 'Tandai sudah dibaca'}</Btn>
             </div>
-            <Btn variant="secondary" size="sm" onClick={() => setDeleting(open)}><Trash2 size={14} aria-hidden="true" />Delete</Btn>
+            <Btn variant="secondary" size="sm" onClick={() => setDeleting(open)}><Trash2 size={14} aria-hidden="true" />Hapus</Btn>
           </div>
         </Modal>
       )}
 
       {deleting && (
-        <Modal title="Delete message?" onClose={() => setDeleting(null)}>
-          <p className="text-sm">The message from {deleting.name} will be permanently deleted.</p>
+        <Modal title="Hapus pesan?" onClose={() => setDeleting(null)}>
+          <p className="text-sm">Pesan dari {deleting.name} akan dihapus secara permanen.</p>
           <div className="mt-6 flex justify-end gap-2">
-            <Btn variant="secondary" onClick={() => setDeleting(null)}>Cancel</Btn>
-            <Btn variant="danger" busy={del.isPending} onClick={() => del.mutate(deleting)}>Delete</Btn>
+            <Btn variant="secondary" onClick={() => setDeleting(null)}>Batal</Btn>
+            <Btn variant="danger" busy={del.isPending} onClick={() => del.mutate(deleting)}>Hapus</Btn>
           </div>
         </Modal>
       )}

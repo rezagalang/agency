@@ -37,11 +37,11 @@ export default function SearchPage() {
   const pages = data?.pages ?? 0
 
   const results = !q ? (
-    <p className="text-center">Enter a keyword to search our services, case studies and articles.</p>
+    <p className="text-center">Masukkan kata kunci untuk mencari layanan, studi kasus, dan artikel kami.</p>
   ) : (
     <QueryState query={query}>
       {data && data.items.length === 0 ? (
-        <p className="text-center">No results found for “{q}”. Try a different keyword.</p>
+        <p className="text-center">Tidak ada hasil untuk “{q}”. Coba kata kunci lain.</p>
       ) : (
         <>
           <ul className="divide-y divide-line border-b border-line">
@@ -54,7 +54,7 @@ export default function SearchPage() {
                     </h2>
                     <p className="mt-3 text-sm">
                       {it.excerpt}{' '}
-                      <Link to={it.url} className="text-accent hover:underline">Learn more…</Link>
+                      <Link to={it.url} className="text-accent hover:underline">Selengkapnya…</Link>
                     </p>
                   </div>
                   {it.image && <Media src={it.image} alt="" className="hidden h-[86px] w-[86px] shrink-0 rounded sm:block" />}
@@ -63,7 +63,7 @@ export default function SearchPage() {
             ))}
           </ul>
           {pages > 1 && (
-            <nav aria-label="Search results pages" className="mt-10 flex items-center justify-center gap-5 text-sm">
+            <nav aria-label="Halaman hasil pencarian" className="mt-10 flex items-center justify-center gap-5 text-sm">
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                 <button
                   key={n}
@@ -77,7 +77,7 @@ export default function SearchPage() {
               ))}
               {data.page < pages && (
                 <button type="button" onClick={() => goto(data.page + 1)} className="inline-flex items-center gap-1 text-heading transition-colors duration-200 hover:text-accent">
-                  Next Page <ArrowRight size={14} aria-hidden="true" />
+                  Halaman berikutnya <ArrowRight size={14} aria-hidden="true" />
                 </button>
               )}
             </nav>
@@ -93,19 +93,19 @@ export default function SearchPage() {
         <CurveBackdrop />
         <Container className="py-12 text-center lg:py-16">
           <h1 data-reveal className="text-2xl font-medium text-white lg:text-3xl">
-            {q ? <>Search results for: “{q}”</> : 'Search'}
+            {q ? <>Hasil pencarian untuk: “{q}”</> : 'Cari'}
           </h1>
           <form role="search" onSubmit={submit} className="relative mx-auto mt-8 max-w-3xl">
-            <label htmlFor="search-page-input" className="sr-only">Search</label>
+            <label htmlFor="search-page-input" className="sr-only">Cari</label>
             <input
               id="search-page-input"
               type="search"
               value={term}
               onChange={(e) => setTerm(e.target.value)}
-              placeholder="Search..."
+              placeholder="Cari..."
               className="h-12 w-full rounded bg-white px-4 pr-14 text-sm text-heading"
             />
-            <button type="submit" aria-label="Search" className="absolute right-1 top-1 flex h-10 w-10 items-center justify-center rounded bg-accent text-white transition-colors duration-200 hover:bg-accent-dark">
+            <button type="submit" aria-label="Cari" className="absolute right-1 top-1 flex h-10 w-10 items-center justify-center rounded bg-accent text-white transition-colors duration-200 hover:bg-accent-dark">
               <Search size={16} />
             </button>
           </form>

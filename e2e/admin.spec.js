@@ -10,20 +10,20 @@ test.describe('admin authentication', () => {
   test('login page validates input and rejects wrong credentials', async ({ page }) => {
     const errors = trackPageErrors(page)
     await page.goto('/admin/login')
-    await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Masuk' })).toBeVisible()
 
     // Empty / invalid email never reaches the API — client-side validation shows.
-    await page.getByRole('button', { name: 'Sign in' }).click()
-    await expect(page.getByText('Enter a valid email address')).toBeVisible()
+    await page.getByRole('button', { name: 'Masuk' }).click()
+    await expect(page.getByText('Masukkan alamat email yang valid')).toBeVisible()
     await page.fill('#email', 'not-an-email')
-    await page.getByRole('button', { name: 'Sign in' }).click()
-    await expect(page.getByText('Enter a valid email address')).toBeVisible()
+    await page.getByRole('button', { name: 'Masuk' }).click()
+    await expect(page.getByText('Masukkan alamat email yang valid')).toBeVisible()
 
     // Wrong password -> server rejects with the auth error banner.
     await page.fill('#email', email)
     await page.fill('#password', 'definitely-the-wrong-password')
-    await page.getByRole('button', { name: 'Sign in' }).click()
-    await expect(page.getByRole('alert')).toHaveText(/Email or password is incorrect/)
+    await page.getByRole('button', { name: 'Masuk' }).click()
+    await expect(page.getByRole('alert')).toHaveText(/Email atau kata sandi salah/)
     await expect(page).toHaveURL(/\/admin\/login/)
     expect(errors, errors.join('\n')).toEqual([])
   })
@@ -33,10 +33,10 @@ test.describe('admin authentication', () => {
     await page.goto('/admin/login')
     await page.fill('#email', email)
     await page.fill('#password', password)
-    await page.getByRole('button', { name: 'Sign in' }).click()
+    await page.getByRole('button', { name: 'Masuk' }).click()
 
     await expect(page).toHaveURL(/\/admin$/)
-    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Dasbor' })).toBeVisible()
 
     // Every module shows a numeric count coming from GET /api/admin/dashboard.
     const counts = page.locator('main ul li p.text-2xl')
@@ -69,12 +69,12 @@ test.describe('admin CMS', () => {
 
     // CREATE via the UI form.
     await page.goto('/admin/services')
-    await page.getByRole('button', { name: 'Add service' }).click()
-    await page.getByLabel('Title').fill(title)
+    await page.getByRole('button', { name: 'Tambah layanan' }).click()
+    await page.getByLabel('Judul').fill(title)
     await page.getByLabel('Slug').fill(slug)
-    await page.getByLabel('Description').fill('Created by the E2E suite')
-    await page.getByRole('button', { name: 'Create service' }).click()
-    await expectToast(page, 'Created service')
+    await page.getByLabel('Deskripsi').fill('Created by the E2E suite')
+    await page.getByRole('button', { name: 'Buat layanan' }).click()
+    await expectToast(page, 'Berhasil membuat layanan')
     await expect(page.getByRole('cell', { name: title })).toBeVisible()
 
     // The new service is served by the public API and shown on /services.
@@ -85,19 +85,19 @@ test.describe('admin CMS', () => {
 
     // UPDATE via the UI.
     await page.goto('/admin/services')
-    await page.getByRole('row', { name: new RegExp(title) }).getByRole('button', { name: 'Edit' }).click()
-    await page.getByLabel('Title').fill(`${title} Updated`)
-    await page.getByRole('button', { name: 'Save changes' }).click()
-    await expectToast(page, 'Saved')
+    await page.getByRole('row', { name: new RegExp(title) }).getByRole('button', { name: 'Ubah' }).click()
+    await page.getByLabel('Judul').fill(`${title} Updated`)
+    await page.getByRole('button', { name: 'Simpan perubahan' }).click()
+    await expectToast(page, 'Tersimpan')
     await expect(page.getByRole('cell', { name: `${title} Updated` })).toBeVisible()
     await page.goto('/services')
     await expect(page.getByRole('heading', { name: `${title} Updated` })).toBeVisible()
 
     // DELETE via the UI and verify it disappears from the public site.
     await page.goto('/admin/services')
-    await page.getByRole('row', { name: new RegExp(title) }).getByRole('button', { name: 'Delete' }).click()
-    await page.getByRole('button', { name: 'Delete', exact: true }).last().click()
-    await expectToast(page, 'Deleted')
+    await page.getByRole('row', { name: new RegExp(title) }).getByRole('button', { name: 'Hapus' }).click()
+    await page.getByRole('button', { name: 'Hapus', exact: true }).last().click()
+    await expectToast(page, 'Dihapus')
     await expect(page.getByRole('cell', { name: title })).toHaveCount(0)
     const gone = await request.get(`http://localhost:4000/api/public/services/${slug}`)
     expect(gone.status()).toBe(404)
@@ -108,36 +108,36 @@ test.describe('admin CMS', () => {
     const errors = trackPageErrors(page)
     await page.goto('/admin/services')
 
-    await page.getByPlaceholder('Search…').fill('E2E-should-not-match-anything')
-    await expect(page.getByText('No results')).toBeVisible()
+    await page.getByPlaceholder('Cari…').fill('E2E-should-not-match-anything')
+    await expect(page.getByText('Tidak ada hasil')).toBeVisible()
 
-    await page.getByPlaceholder('Search…').fill('')
+    await page.getByPlaceholder('Cari…').fill('')
     await expect(page.getByRole('cell')).not.toHaveCount(0)
 
-    await page.getByLabel('Filter by status').selectOption('true')
-    await expect(page.getByRole('cell', { name: 'Published', exact: true }).first()).toBeVisible()
+    await page.getByLabel('Filter berdasarkan status').selectOption('true')
+    await expect(page.getByRole('cell', { name: 'Dipublikasikan', exact: true }).first()).toBeVisible()
     expect(errors, errors.join('\n')).toEqual([])
   })
 
   test('section editor saves and the change shows on the homepage', async ({ page, request }) => {
     const errors = trackPageErrors(page)
     await page.goto('/admin/sections/servicesIntro')
-    const heading = page.getByLabel('Heading')
+    const heading = page.getByLabel('Judul', { exact: true })
     await expect(heading).toBeVisible()
     const original = await heading.inputValue()
 
     const marker = `E2E Marker ${Date.now()}`
     await heading.fill(marker)
-    await page.getByRole('button', { name: 'Save changes' }).click()
-    await expectToast(page, 'Saved')
+    await page.getByRole('button', { name: 'Simpan perubahan' }).click()
+    await expectToast(page, 'Tersimpan')
 
     const home = await request.get('http://localhost:4000/api/public/home')
     expect((await home.json()).services.title).toBe(marker)
 
     // Restore the original value so the site stays as it was.
     await heading.fill(original)
-    await page.getByRole('button', { name: 'Save changes' }).click()
-    await expectToast(page, 'Saved')
+    await page.getByRole('button', { name: 'Simpan perubahan' }).click()
+    await expectToast(page, 'Tersimpan')
     const restored = await request.get('http://localhost:4000/api/public/home')
     expect((await restored.json()).services.title).toBe(original)
     expect(errors, errors.join('\n')).toEqual([])
@@ -146,10 +146,10 @@ test.describe('admin CMS', () => {
   test('media upload shows preview and delete removes the file', async ({ page, request }) => {
     const errors = trackPageErrors(page)
     await page.goto('/admin/media')
-    await expect(page.getByRole('heading', { name: 'Media library' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Pustaka media' })).toBeVisible()
     // Wait until the grid (or empty state) has rendered — counting during the
     // AdminGuard/Spinner phase would read 0 and invalidate the comparison.
-    await expect(page.locator('ul li').first().or(page.getByText('No images yet')).first()).toBeVisible()
+    await expect(page.locator('ul li').first().or(page.getByText('Belum ada gambar')).first()).toBeVisible()
 
     const before = await page.locator('ul li').count()
 
@@ -163,7 +163,7 @@ test.describe('admin CMS', () => {
       mimeType: 'image/png',
       buffer: png,
     })
-    await expectToast(page, 'Uploaded')
+    await expectToast(page, 'Berhasil diunggah')
     await expect(page.getByText('e2e-test-image.png')).toBeVisible()
 
     // The uploaded file is served by the backend (request fixture shares the session cookies).
@@ -176,9 +176,9 @@ test.describe('admin CMS', () => {
 
     // Delete through the UI (newest item is first in the grid); both the record
     // and the physical file must go away.
-    await page.getByRole('button', { name: 'Delete image' }).first().click()
-    await page.getByRole('button', { name: 'Delete', exact: true }).last().click()
-    await expectToast(page, 'Deleted')
+    await page.getByRole('button', { name: 'Hapus gambar' }).first().click()
+    await page.getByRole('button', { name: 'Hapus', exact: true }).last().click()
+    await expectToast(page, 'Dihapus')
     await expect(page.getByText('e2e-test-image.png')).toHaveCount(0)
     const fileGone = await request.get(`http://localhost:4000${created.path}`)
     expect(fileGone.status()).toBe(404)
@@ -189,7 +189,7 @@ test.describe('admin CMS', () => {
   test('logout ends the session and protects admin pages again', async ({ page }) => {
     const errors = trackPageErrors(page)
     await page.goto('/admin')
-    await page.getByRole('button', { name: 'Log out' }).click()
+    await page.getByRole('button', { name: 'Keluar' }).click()
     await expect(page).toHaveURL(/\/admin\/login$/)
     await page.goto('/admin/services')
     await expect(page).toHaveURL(/\/admin\/login$/)

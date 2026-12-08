@@ -9,7 +9,7 @@ export default function ServicesSection({ data }) {
       <Container>
         <SectionHeading eyebrow={data.eyebrow} title={data.title} />
         <div className="mt-12 xl:px-0">
-          <Carousel label="Services">
+          <Carousel label="Layanan">
             {data.items.map((s) => <ServiceCard key={s.id} service={s} />)}
           </Carousel>
         </div>

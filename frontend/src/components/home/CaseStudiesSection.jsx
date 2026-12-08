@@ -9,7 +9,7 @@ export default function CaseStudiesSection({ data }) {
       <Container>
         <SectionHeading eyebrow={data.eyebrow} title={data.title} className="max-w-2xl" />
         <div className="mt-12">
-          <Carousel label="Client success stories">
+          <Carousel label="Kisah sukses klien">
             {data.items.map((c) => <TestimonialCard key={c.id} item={c} />)}
           </Carousel>
         </div>

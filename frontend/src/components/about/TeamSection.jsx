@@ -13,7 +13,7 @@ export default function TeamSection({ data }) {
         <SectionHeading eyebrow={data.eyebrow} title={data.title} />
         {data.description && <p data-reveal className="mx-auto mt-5 max-w-2xl text-center text-sm">{data.description}</p>}
         <div className="mt-12">
-          <Carousel label="Our team">
+          <Carousel label="Tim kami">
             {items.map((m) => (
               <article key={m.id} className={slideSmall}>
                 <Media src={m.photo} alt={m.name} className="aspect-square w-full" />

@@ -18,7 +18,7 @@ export default function AboutPage() {
     <QueryState query={q}>
       {d && (
         <main id="main">
-          <PageHero title={d.intro?.pageTitle || 'About our company'} />
+          <PageHero title={d.intro?.pageTitle || 'Tentang perusahaan kami'} />
           {d.intro && <WhoWeAre data={d.intro} />}
           {d.stats && <StatsBand data={d.stats} />}
           {d.philosophy && <Philosophy data={d.philosophy} />}

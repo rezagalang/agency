@@ -31,19 +31,19 @@ export default function AdminLayout() {
 
   const sidebar = (
     <nav aria-label="Admin" className="p-3">
-      <NavLink to="/admin" end className={link}><LayoutDashboard size={16} />Dashboard</NavLink>
-      <NavLink to="/admin/messages" className={link}><Mail size={16} />Messages{unread > 0 && <span className="ml-auto rounded-full bg-accent px-2 text-xs text-white">{unread}</span>}</NavLink>
-      {group('Homepage content')}
+      <NavLink to="/admin" end className={link}><LayoutDashboard size={16} />Dasbor</NavLink>
+      <NavLink to="/admin/messages" className={link}><Mail size={16} />Pesan{unread > 0 && <span className="ml-auto rounded-full bg-accent px-2 text-xs text-white">{unread}</span>}</NavLink>
+      {group('Konten beranda')}
       {Object.entries(sectionDefs).filter(([, d]) => !d.group).map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
-      {group('About page content')}
+      {group('Konten halaman About')}
       {Object.entries(sectionDefs).filter(([, d]) => d.group === 'about').map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
-      {group('Contact page content')}
+      {group('Konten halaman kontak')}
       {Object.entries(sectionDefs).filter(([, d]) => d.group === 'contact').map(([k, d]) => <NavLink key={k} to={`/admin/sections/${k}`} className={link}>{d.title}</NavLink>)}
-      {group('Collections')}
+      {group('Koleksi')}
       {Object.entries(modules).map(([k, m]) => <NavLink key={k} to={`/admin/${k}`} className={link}><Icon name={m.icon} size={16} strokeWidth={1.75} />{m.title}</NavLink>)}
-      {group('Site')}
+      {group('Situs')}
       {Object.entries(settingDefs).map(([k, d]) => <NavLink key={k} to={`/admin/settings/${k}`} className={link}>{d.title}</NavLink>)}
-      <NavLink to="/admin/media" className={link}><ImageIcon size={16} />Media library</NavLink>
+      <NavLink to="/admin/media" className={link}><ImageIcon size={16} />Pustaka media</NavLink>
     </nav>
   )
 
@@ -58,7 +58,7 @@ export default function AdminLayout() {
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-navy-deep/50" onClick={() => setOpen(false)} />
           <aside className="absolute inset-y-0 left-0 w-72 overflow-y-auto bg-soft">
-            <button className="m-3 p-1" aria-label="Close menu" onClick={() => setOpen(false)}><X size={20} /></button>
+            <button className="m-3 p-1" aria-label="Tutup menu" onClick={() => setOpen(false)}><X size={20} /></button>
             {sidebar}
           </aside>
         </div>
@@ -66,8 +66,8 @@ export default function AdminLayout() {
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-white px-4 lg:px-8">
           <div className="flex items-center gap-3">
-            <button className="p-1 lg:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu size={22} /></button>
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-sm">
+            <button className="p-1 lg:hidden" aria-label="Buka menu" onClick={() => setOpen(true)}><Menu size={22} /></button>
+            <nav aria-label="Navigasi remah roti" className="flex items-center gap-1 text-sm">
               <Link to="/admin" className="hover:text-accent">Admin</Link>
               {crumbs.map((c, i) => (
                 <span key={c} className="flex items-center gap-1"><ChevronRight size={14} aria-hidden="true" /><span className={i === crumbs.length - 1 ? 'font-medium text-heading' : ''}>{c}</span></span>
@@ -75,9 +75,9 @@ export default function AdminLayout() {
             </nav>
           </div>
           <div className="flex items-center gap-4 text-sm">
-            <a href="/" target="_blank" rel="noreferrer" className="hidden items-center gap-1 hover:text-accent sm:flex">View site <ExternalLink size={14} /></a>
+            <a href="/" target="_blank" rel="noreferrer" className="hidden items-center gap-1 hover:text-accent sm:flex">Lihat situs <ExternalLink size={14} /></a>
             <span className="hidden text-heading sm:inline">{user?.name}</span>
-            <button onClick={logout} className="flex items-center gap-1 hover:text-accent"><LogOut size={16} />Log out</button>
+            <button onClick={logout} className="flex items-center gap-1 hover:text-accent"><LogOut size={16} />Keluar</button>
           </div>
         </header>
         <main className="p-4 lg:p-8"><Outlet /></main>

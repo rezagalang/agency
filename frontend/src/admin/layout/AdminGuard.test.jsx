@@ -33,7 +33,7 @@ describe('AdminGuard', () => {
   it('shows a spinner while the session is being checked', async () => {
     fetchMe.mockReturnValue(new Promise(() => {})) // never resolves
     renderGuard()
-    expect(screen.getByLabelText('Loading')).toBeInTheDocument()
+    expect(screen.getByLabelText('Memuat')).toBeInTheDocument()
     expect(screen.queryByText('protected content')).not.toBeInTheDocument()
   })
 

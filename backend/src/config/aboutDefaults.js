@@ -1,101 +1,101 @@
-// Default content for the About page. Used as the seed data and as a fallback when a section
-// has not been saved in the admin yet. Images are left empty (placeholders) — upload them via
-// Admin → Media library, then pick them in the About page forms / Team members / History.
+// Konten default halaman About. Dipakai sebagai data seed dan sebagai fallback bila sebuah section
+// belum disimpan di admin. Gambar dikosongkan (placeholder) — unggah lewat
+// Admin → Pustaka media, lalu pilih di form halaman About / Anggota tim / Riwayat.
 export const ABOUT_KEYS = ['aboutIntro', 'aboutStats', 'aboutPhilosophy', 'aboutWhy', 'aboutTeam', 'aboutHistory', 'aboutCta']
 
 export const aboutDefaults = {
   aboutIntro: {
-    pageTitle: 'About our company',
-    eyebrow: 'Who we are',
-    title: 'We help businesses make smart financial decisions',
+    pageTitle: 'Tentang perusahaan kami',
+    eyebrow: 'Siapa kami',
+    title: 'Kami membantu bisnis mengambil keputusan keuangan yang cerdas',
     description:
-      "Our company helps businesses handle growth, change, and challenges. We combine experience with practical insight to understand each client's needs and deliver solutions that make a real difference.\n\n" +
-      'We focus on clear advice, open communication, and long-term partnerships. Every plan is tailored to your goals and designed to be simple and actionable. We aim for lasting results, helping businesses improve performance, work more efficiently, and move forward with confidence.',
-    link: { label: 'Discover our services', href: '/services' },
+      'Perusahaan kami membantu bisnis menghadapi pertumbuhan, perubahan, dan tantangan. Kami memadukan pengalaman dengan wawasan praktis untuk memahami kebutuhan setiap klien dan menghadirkan solusi yang benar-benar berdampak.\n\n' +
+      'Kami berfokus pada saran yang jelas, komunikasi terbuka, dan kemitraan jangka panjang. Setiap rencana disesuaikan dengan tujuan Anda dan dirancang agar sederhana serta mudah dijalankan. Kami mengejar hasil yang bertahan lama, membantu bisnis meningkatkan kinerja, bekerja lebih efisien, dan melangkah maju dengan percaya diri.',
+    link: { label: 'Kenali layanan kami', href: '/services' },
     images: [null, null, null],
   },
   aboutStats: {
     items: [
-      { value: '15+', label: 'Years of experience' },
-      { value: '450+', label: 'Successful cases' },
-      { value: '750K', label: 'Clients worldwide' },
-      { value: '98.5%', label: 'Customers satisfaction' },
+      { value: '15+', label: 'Tahun pengalaman' },
+      { value: '450+', label: 'Kasus berhasil' },
+      { value: '750K', label: 'Klien di seluruh dunia' },
+      { value: '98,5%', label: 'Kepuasan pelanggan' },
     ],
   },
   aboutPhilosophy: {
-    eyebrow: 'Core values & principles',
-    title: 'Our business philosophy',
+    eyebrow: 'Nilai & prinsip utama',
+    title: 'Filosofi bisnis kami',
     description:
-      'Our work is guided by clear principles that shape how we think, act, and partner with our clients. These values define our approach, inspire our decisions, and ensure we consistently deliver meaningful, lasting results.',
+      'Pekerjaan kami dipandu oleh prinsip-prinsip yang jelas yang membentuk cara kami berpikir, bertindak, dan bermitra dengan klien. Nilai-nilai ini menentukan pendekatan kami, menginspirasi keputusan kami, dan memastikan kami secara konsisten memberikan hasil yang bermakna dan bertahan lama.',
     items: [
-      { heading: 'Financial transparency', body: 'Every report is presented openly, enabling clients to make informed decisions.' },
-      { heading: 'Excellence in client care', body: 'We put clients first, building trust and partnerships through understanding, responsiveness, and thoughtful guidance.' },
-      { heading: 'Precision & reliability', body: 'Every solution we provide is carefully crafted to ensure accuracy, practical impact, and lasting value.' },
+      { heading: 'Transparansi keuangan', body: 'Setiap laporan disajikan secara terbuka sehingga klien dapat mengambil keputusan yang tepat.' },
+      { heading: 'Layanan klien yang unggul', body: 'Kami mengutamakan klien, membangun kepercayaan dan kemitraan lewat pemahaman, ketanggapan, dan panduan yang penuh pertimbangan.' },
+      { heading: 'Ketepatan & keandalan', body: 'Setiap solusi yang kami berikan dirancang dengan cermat untuk memastikan akurasi, dampak praktis, dan nilai yang bertahan lama.' },
     ],
   },
   aboutWhy: {
-    eyebrow: 'Why work with us',
-    title: 'Partner with us for practical, reliable results',
+    eyebrow: 'Mengapa bekerja dengan kami',
+    title: 'Bermitralah dengan kami untuk hasil yang praktis dan andal',
     bullets: [
-      'Decisions based on careful analysis',
-      'We focus on your goals',
-      'Clear reporting and open communication',
-      'Solutions tailored to your needs',
-      'Experienced professionals across industries',
+      'Keputusan berdasarkan analisis yang cermat',
+      'Kami berfokus pada tujuan Anda',
+      'Pelaporan yang jelas dan komunikasi terbuka',
+      'Solusi yang disesuaikan dengan kebutuhan Anda',
+      'Profesional berpengalaman di berbagai industri',
     ],
-    button: { label: 'Book a consultation', href: '/contact' },
+    button: { label: 'Jadwalkan konsultasi', href: '/contact' },
     images: [null, null, null],
   },
   aboutTeam: {
-    eyebrow: 'Get to know us',
-    title: 'Your team of dedicated experts',
+    eyebrow: 'Kenali kami',
+    title: 'Tim ahli yang berdedikasi untuk Anda',
     description:
-      'Our team brings expertise and practical experience to help businesses achieve their goals. We provide guidance, insight, and tailored solutions that make a real impact.',
+      'Tim kami membawa keahlian dan pengalaman praktis untuk membantu bisnis mencapai tujuannya. Kami memberikan panduan, wawasan, dan solusi yang disesuaikan dan benar-benar berdampak.',
   },
   aboutHistory: {
-    eyebrow: 'Milestones',
-    title: 'Discover our history',
+    eyebrow: 'Tonggak sejarah',
+    title: 'Telusuri sejarah kami',
   },
   aboutCta: {
-    eyebrow: 'Practical advice. Meaningful results.',
-    title: 'Strategic financial solutions for long-term success',
-    primaryCta: { label: 'Request a consultation', href: '/contact' },
-    secondaryCta: { label: 'Explore our services', href: '/services' },
+    eyebrow: 'Saran praktis. Hasil bermakna.',
+    title: 'Solusi keuangan strategis untuk kesuksesan jangka panjang',
+    primaryCta: { label: 'Minta konsultasi', href: '/contact' },
+    secondaryCta: { label: 'Jelajahi layanan kami', href: '/services' },
     image: null,
   },
 }
 
 export const aboutTeamMembers = [
-  { name: 'Miriam Lee', role: 'Senior Business Consultant', photo: null },
-  { name: 'Alexander Cole', role: 'Managing Director', photo: null },
-  { name: 'Sophia Turner', role: 'Financial Strategy Lead', photo: null },
-  { name: 'Olivia Bennett', role: 'Data and Analytics Consultant', photo: null },
-  { name: 'Tiffany Green', role: 'Senior Business Consultant', photo: null },
+  { name: 'Miriam Lee', role: 'Konsultan Bisnis Senior', photo: null },
+  { name: 'Alexander Cole', role: 'Direktur Utama', photo: null },
+  { name: 'Sophia Turner', role: 'Kepala Strategi Keuangan', photo: null },
+  { name: 'Olivia Bennett', role: 'Konsultan Data dan Analitik', photo: null },
+  { name: 'Tiffany Green', role: 'Konsultan Bisnis Senior', photo: null },
 ]
 
 export const aboutMilestones = [
   {
-    year: '2012', title: 'Our first steps', image: null,
+    year: '2012', title: 'Langkah pertama kami', image: null,
     body:
-      'We launched our firm with a focus on helping startups and small businesses navigate financial challenges. From day one, our goal has been to provide clear guidance and practical solutions.\n\n' +
-      'We built our approach on trust, transparency, and personalized service, laying the foundation for long-term client partnerships.',
+      'Kami meluncurkan firma ini dengan fokus membantu startup dan usaha kecil menghadapi tantangan keuangan. Sejak hari pertama, tujuan kami adalah memberikan panduan yang jelas dan solusi yang praktis.\n\n' +
+      'Kami membangun pendekatan kami di atas kepercayaan, transparansi, dan layanan yang personal, meletakkan fondasi bagi kemitraan klien jangka panjang.',
   },
   {
-    year: '2017', title: 'Recognized for excellence', image: null,
+    year: '2017', title: 'Diakui atas keunggulan', image: null,
     body:
-      'Our work was recognized with a top industry award for innovative financial advisory solutions, highlighting our commitment to results-driven consulting.\n\n' +
-      'By combining analytics, strategic planning, and hands-on support, we continued to help businesses optimize performance and manage risks effectively.',
+      'Karya kami diganjar penghargaan industri bergengsi atas solusi konsultasi keuangan yang inovatif, mencerminkan komitmen kami pada konsultasi yang berorientasi hasil.\n\n' +
+      'Dengan memadukan analitik, perencanaan strategis, dan pendampingan langsung, kami terus membantu bisnis mengoptimalkan kinerja dan mengelola risiko secara efektif.',
   },
   {
-    year: '2022', title: 'New offices & expanded services', image: null,
+    year: '2022', title: 'Kantor baru & layanan yang diperluas', image: null,
     body:
-      'As our client base grew, we opened new offices to better serve businesses across multiple regions.\n\n' +
-      'We also expanded our services to include advanced financial planning, risk management, and performance tracking, delivering more comprehensive support to our clients.',
+      'Seiring bertambahnya klien, kami membuka kantor baru untuk melayani bisnis di berbagai wilayah dengan lebih baik.\n\n' +
+      'Kami juga memperluas layanan hingga mencakup perencanaan keuangan lanjutan, manajemen risiko, dan pemantauan kinerja, sehingga memberikan dukungan yang lebih menyeluruh bagi klien.',
   },
   {
-    year: '2026', title: 'Expansion & growth', image: null,
+    year: '2026', title: 'Ekspansi & pertumbuhan', image: null,
     body:
-      'We continue to grow, partnering with more businesses and strengthening our team of experts.\n\n' +
-      'Our focus remains on providing tailored financial strategies, actionable insights, and sustainable results, helping clients thrive in an ever-changing market.',
+      'Kami terus bertumbuh, bermitra dengan lebih banyak bisnis dan memperkuat tim ahli kami.\n\n' +
+      'Fokus kami tetap pada strategi keuangan yang disesuaikan, wawasan yang dapat ditindaklanjuti, dan hasil yang berkelanjutan, membantu klien berkembang di pasar yang terus berubah.',
   },
 ]

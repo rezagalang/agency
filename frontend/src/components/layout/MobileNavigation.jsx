@@ -18,7 +18,7 @@ function MobileItem({ item, onClose }) {
         <button
           type="button"
           className="p-3"
-          aria-label={`${expanded ? 'Collapse' : 'Expand'} ${item.label}`}
+          aria-label={`${expanded ? 'Tutup' : 'Buka'} ${item.label}`}
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={() => setExpanded((v) => !v)}
@@ -41,8 +41,8 @@ export default function MobileNavigation({ open, onClose, items, cta }) {
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
       <div className="absolute inset-0 bg-navy-deep/60 motion-safe:animate-fade-in" onClick={onClose} />
       <div className="absolute right-0 top-0 flex h-full w-[min(320px,90vw)] flex-col overflow-y-auto bg-white p-6 motion-safe:animate-slide-in-right">
-        <button className="mb-6 self-end p-2" aria-label="Close menu" onClick={onClose}><X size={24} /></button>
-        <nav className="flex flex-col" aria-label="Mobile">
+        <button className="mb-6 self-end p-2" aria-label="Tutup menu" onClick={onClose}><X size={24} /></button>
+        <nav className="flex flex-col" aria-label="Seluler">
           {items.map((i) => <MobileItem key={i.id} item={i} onClose={onClose} />)}
         </nav>
         <Button as={Link} to={cta.href} onClick={onClose} className="mt-8">{cta.label}</Button>

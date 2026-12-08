@@ -31,7 +31,7 @@ export function Field({ label, hint, error, htmlFor, children }) {
   )
 }
 
-export const Spinner = () => <div className="flex justify-center py-16"><Loader2 className="animate-spin text-accent" aria-label="Loading" /></div>
+export const Spinner = () => <div className="flex justify-center py-16"><Loader2 className="animate-spin text-accent" aria-label="Memuat" /></div>
 
 export function EmptyState({ title, text, action }) {
   return (
@@ -48,9 +48,9 @@ export function ErrorState({ error, onRetry }) {
   return (
     <div className="flex flex-col items-center py-16 text-center">
       <AlertCircle size={32} strokeWidth={1.25} className="text-red-600" aria-hidden="true" />
-      <p className="mt-3 font-medium text-heading">We couldn’t load this</p>
+      <p className="mt-3 font-medium text-heading">Data ini tidak dapat dimuat</p>
       <p className="mt-1 text-sm">{errMsg(error)}</p>
-      {onRetry && <Btn variant="secondary" className="mt-5" onClick={onRetry}>Try again</Btn>}
+      {onRetry && <Btn variant="secondary" className="mt-5" onClick={onRetry}>Coba lagi</Btn>}
     </div>
   )
 }
@@ -67,7 +67,7 @@ export function Modal({ title, onClose, children, wide }) {
       <div className={`relative w-full bg-white shadow-card ${wide ? 'max-w-3xl' : 'max-w-xl'}`}>
         <div className="flex items-center justify-between border-b border-line px-6 py-4">
           <h2 className="text-lg">{title}</h2>
-          <button onClick={onClose} aria-label="Close" className="p-1 text-body hover:text-heading"><X size={20} /></button>
+          <button onClick={onClose} aria-label="Tutup" className="p-1 text-body hover:text-heading"><X size={20} /></button>
         </div>
         <div className="p-6">{children}</div>
       </div>

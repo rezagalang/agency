@@ -11,7 +11,7 @@ import { useToast } from '../ToastProvider.jsx'
 export default function ContentEditorPage({ kind }) {
   const { key } = useParams()
   const def = (kind === 'sections' ? sectionDefs : settingDefs)[key]
-  if (!def) return <ErrorState error={new Error('This section does not exist.')} />
+  if (!def) return <ErrorState error={new Error('Bagian ini tidak ada.')} />
   return <Editor key={`${kind}/${key}`} kind={kind} k={key} def={def} />
 }
 
@@ -24,7 +24,7 @@ function Editor({ kind, k, def }) {
 
   const save = useMutation({
     mutationFn: (body) => api.put(`/admin/${kind}/${k}`, body),
-    onSuccess: () => { toast.success('Saved'); qc.invalidateQueries({ queryKey: ['admin', kind, k] }); qc.invalidateQueries({ queryKey: ['home'] }); qc.invalidateQueries({ queryKey: ['about'] }) },
+    onSuccess: () => { toast.success('Tersimpan'); qc.invalidateQueries({ queryKey: ['admin', kind, k] }); qc.invalidateQueries({ queryKey: ['home'] }); qc.invalidateQueries({ queryKey: ['about'] }) },
     onError: (e) => toast.error(errMsg(e)),
   })
 

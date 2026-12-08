@@ -94,7 +94,7 @@ describe('AboutPage', () => {
   it('skips blocks that are unpublished (null) but keeps the page banner', async () => {
     api.get.mockResolvedValue({ data: fixture({ intro: null, why: null, cta: null }) })
     renderAbout()
-    expect(await screen.findByRole('heading', { level: 1, name: 'About our company' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Tentang perusahaan kami' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: d.aboutIntro.title })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: d.aboutWhy.title })).not.toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: d.aboutCta.title })).not.toBeInTheDocument()
@@ -105,13 +105,13 @@ describe('AboutPage', () => {
   it('shows the loading state while the request is pending', () => {
     api.get.mockReturnValue(new Promise(() => {}))
     renderAbout()
-    expect(screen.getByLabelText('Loading')).toBeInTheDocument()
+    expect(screen.getByLabelText('Memuat')).toBeInTheDocument()
   })
 
   it('shows the not-found state when the API fails', async () => {
     api.get.mockRejectedValue(new Error('network down'))
     renderAbout()
-    expect(await screen.findByText('Not found')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Back to home' })).toBeInTheDocument()
+    expect(await screen.findByText('Tidak ditemukan')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Kembali ke beranda' })).toBeInTheDocument()
   })
 })

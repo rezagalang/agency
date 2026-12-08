@@ -16,12 +16,12 @@ import BlogCard from '../components/common/BlogCard.jsx'
 import ServiceCard from '../components/common/ServiceCard.jsx'
 
 const contactFallback = {
-  pageTitle: 'Contact',
-  eyebrow: 'Get in touch',
-  title: 'Let\u2019s choose the best solution for your business!',
-  formTitle: 'Need consultation?',
-  formDescription: 'Send your query or request a callback and our specialist will get back to you shortly.',
-  hours: 'Monday to Friday: 9 am \u2013 5 pm',
+  pageTitle: 'Kontak',
+  eyebrow: 'Hubungi kami',
+  title: 'Mari pilih solusi terbaik untuk bisnis Anda!',
+  formTitle: 'Butuh konsultasi?',
+  formDescription: 'Kirim pertanyaan Anda atau minta dihubungi kembali, dan spesialis kami akan segera menanggapi.',
+  hours: 'Senin–Jumat: 09.00 – 17.00 WIB',
 }
 const emptyForm = { name: '', email: '', phone: '', company: '', message: '' }
 
@@ -35,10 +35,10 @@ export function ContactPage() {
   const f = home?.footer
   // Telepon, email, alamat, dan ikon sosial diambil dari admin → Footer & contact / Social links.
   const info = [
-    f?.phone && { key: 'phone', label: 'Call us', big: true, node: <a href={`tel:${f.phone}`} className="hover:text-accent">{f.phone}</a> },
+    f?.phone && { key: 'phone', label: 'Telepon kami', big: true, node: <a href={`tel:${f.phone}`} className="hover:text-accent">{f.phone}</a> },
     f?.email && { key: 'email', label: 'Email', node: <a href={`mailto:${f.email}`} className="hover:text-accent">{f.email}</a> },
-    f?.address && { key: 'address', label: 'Location', node: <span className="whitespace-pre-line">{f.address}</span> },
-    c.hours && { key: 'hours', label: 'Business hours', node: <span className="whitespace-pre-line">{c.hours}</span> },
+    f?.address && { key: 'address', label: 'Lokasi', node: <span className="whitespace-pre-line">{f.address}</span> },
+    c.hours && { key: 'hours', label: 'Jam operasional', node: <span className="whitespace-pre-line">{c.hours}</span> },
   ].filter(Boolean)
   const social = (f?.social ?? []).filter((s) => s?.platform)
 
@@ -103,36 +103,36 @@ export function ContactPage() {
             {c.formDescription && <p className="mt-4 text-sm">{c.formDescription}</p>}
             <div className="mt-8 space-y-5">
               <div>
-                <label htmlFor="name" className={label}>Full name</label>
+                <label htmlFor="name" className={label}>Nama lengkap</label>
                 <input id="name" type="text" name="name" value={formData.name} onChange={handleChange} required maxLength={200} className={input} />
               </div>
               <div>
-                <label htmlFor="email" className={label}>Email address</label>
+                <label htmlFor="email" className={label}>Alamat email</label>
                 <input id="email" type="email" name="email" value={formData.email} onChange={handleChange} required maxLength={200} className={input} />
               </div>
               <div>
-                <label htmlFor="phone" className={label}>Phone number</label>
+                <label htmlFor="phone" className={label}>Nomor telepon</label>
                 <input id="phone" type="tel" name="phone" value={formData.phone} onChange={handleChange} maxLength={50} className={input} />
               </div>
               <div>
-                <label htmlFor="company" className={label}>Company / business name</label>
+                <label htmlFor="company" className={label}>Perusahaan / nama bisnis</label>
                 <input id="company" type="text" name="company" value={formData.company} onChange={handleChange} maxLength={200} className={input} />
               </div>
               <div>
-                <label htmlFor="message" className={label}>Your message</label>
+                <label htmlFor="message" className={label}>Pesan Anda</label>
                 <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={5} maxLength={5000} className={`${input} h-auto py-2`} />
               </div>
               <div className="flex items-start gap-2 text-xs">
                 <input id="consent" type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-accent)]" />
-                <label htmlFor="consent">I agree to the <Link to="/terms" className="text-accent hover:underline">privacy policy and terms of service</Link>.</label>
+                <label htmlFor="consent">Saya menyetujui <Link to="/terms" className="text-accent hover:underline">kebijakan privasi dan syarat layanan</Link>.</label>
               </div>
             </div>
 
-            {status === 'success' && <p className="mt-5 rounded bg-green-50 p-3 text-sm text-green-700">Message sent successfully!</p>}
-            {status === 'error' && <p className="mt-5 rounded bg-red-50 p-3 text-sm text-red-700">Failed to send message. Please try again.</p>}
+            {status === 'success' && <p className="mt-5 rounded bg-green-50 p-3 text-sm text-green-700">Pesan berhasil terkirim!</p>}
+            {status === 'error' && <p className="mt-5 rounded bg-red-50 p-3 text-sm text-red-700">Gagal mengirim pesan. Silakan coba lagi.</p>}
 
             <Button type="submit" disabled={status === 'loading'} className="mt-6 w-full">
-              {status === 'loading' ? 'Sending...' : 'Send message'}
+              {status === 'loading' ? 'Mengirim...' : 'Kirim pesan'}
             </Button>
           </form>
         </div>
@@ -146,7 +146,7 @@ export function ServicesListPage() {
   return (
     <QueryState query={q}>
       <main id="main">
-        <PageHero title="Our services" />
+        <PageHero title="Layanan kami" />
         <Container className="section-y">
         <div data-reveal-group className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {q.data?.map((s) => (
@@ -159,7 +159,7 @@ export function ServicesListPage() {
                 )}
                 <h2 className="text-lg font-medium transition-colors duration-200 group-hover:text-accent">{s.title}</h2>
                 <p className="mt-2 flex-grow text-sm text-gray-600">{s.description}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Learn more <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" /></span>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent">Selengkapnya <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" /></span>
               </article>
             </Link>
           ))}
@@ -181,10 +181,10 @@ function CaseStudiesView({ activeSlug = null }) {
         <section className="relative isolate overflow-hidden bg-navy-deep">
           <CurveBackdrop />
           <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-12 lg:py-16">
-            <h1 data-reveal className="text-4xl font-medium text-white lg:text-5xl">Case studies</h1>
+            <h1 data-reveal className="text-4xl font-medium text-white lg:text-5xl">Studi kasus</h1>
             {activeSlug && (
               <Link to="/case-studies" className="border-b border-white/70 pb-0.5 text-white transition-colors duration-200 hover:border-white hover:text-white/80">
-                View all case studies
+                Lihat semua studi kasus
               </Link>
             )}
           </Container>
@@ -192,7 +192,7 @@ function CaseStudiesView({ activeSlug = null }) {
         {categories.length > 0 && (
           <div className="bg-soft">
             <Container>
-              <ul aria-label="Filter by category" className="flex flex-wrap gap-x-10 gap-y-1 py-4 text-sm">
+              <ul aria-label="Filter berdasarkan kategori" className="flex flex-wrap gap-x-10 gap-y-1 py-4 text-sm">
                 {categories.map((c) => (
                   <li key={c.id}>
                     <Link
@@ -210,7 +210,7 @@ function CaseStudiesView({ activeSlug = null }) {
         )}
         <Container className="section-y">
           {items.length === 0 ? (
-            <p>No case studies yet.</p>
+            <p>Belum ada studi kasus.</p>
           ) : (
             <div data-reveal-group className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
               {items.map((c) => (
@@ -280,11 +280,11 @@ export function CaseDetailPage() {
           <Container className="section-y">
             <div className="max-w-3xl space-y-16">
               {c.image && <Media src={c.image} alt={c.title} className="aspect-[16/9] w-full rounded" />}
-              <CaseBlocks title="Challenges" intro={c.challengesIntro} items={c.challenges} />
-              <CaseBlocks title="Our approach" intro={c.approachIntro} items={c.approach} />
+              <CaseBlocks title="Tantangan" intro={c.challengesIntro} items={c.challenges} />
+              <CaseBlocks title="Pendekatan kami" intro={c.approachIntro} items={c.approach} />
               {c.results && (
                 <section>
-                  <h2 className="text-h2">The results</h2>
+                  <h2 className="text-h2">Hasilnya</h2>
                   <div className="mt-4 space-y-4">{paragraphs(c.results).map((p, i) => <p key={i}>{p}</p>)}</div>
                 </section>
               )}
@@ -292,8 +292,8 @@ export function CaseDetailPage() {
                 <section className="border-t border-line pt-10 text-sm">
                   {c.clientAbout && <p>{c.clientAbout}</p>}
                   <dl className="mt-4 space-y-1">
-                    {c.industry && <div className="flex gap-2"><dt className="font-medium text-heading">Industry:</dt><dd>{c.industry}</dd></div>}
-                    {c.location && <div className="flex gap-2"><dt className="font-medium text-heading">Location:</dt><dd>{c.location}</dd></div>}
+                    {c.industry && <div className="flex gap-2"><dt className="font-medium text-heading">Industri:</dt><dd>{c.industry}</dd></div>}
+                    {c.location && <div className="flex gap-2"><dt className="font-medium text-heading">Lokasi:</dt><dd>{c.location}</dd></div>}
                     {siteHref && <div><a href={siteHref} target="_blank" rel="noreferrer" className="text-accent hover:underline">{c.website}</a></div>}
                   </dl>
                 </section>
@@ -316,7 +316,7 @@ export function ServiceDetailPage() {
           <h1 className="text-3xl lg:text-h2">{q.data.title}</h1>
           <Media src={q.data.image} alt={q.data.title} className="mt-8 aspect-[16/9] w-full" />
           <p className="mt-8 whitespace-pre-line">{q.data.description}</p>
-          <Button as={Link} to="/contact" className="mt-8">Talk to our expert</Button>
+          <Button as={Link} to="/contact" className="mt-8">Bicara dengan ahli kami</Button>
         </Container></main>
       )}
     </QueryState>
@@ -328,7 +328,7 @@ export function BlogListPage() {
   return (
     <QueryState query={q}>
       <main id="main">
-        <PageHero title="Latest insights" />
+        <PageHero title="Wawasan terbaru" />
         <Container className="section-y">
         <div data-reveal-group className="grid gap-x-12 gap-y-10 md:grid-cols-2">{q.data?.map((p) => <BlogCard key={p.id} post={p} />)}</div>
       </Container></main>
@@ -346,7 +346,7 @@ export function BlogPostPage() {
           <p className="text-sm text-accent">{q.data.category} · {q.data.date}</p>
           <h1 className="mt-2 text-3xl lg:text-h2">{q.data.title}</h1>
           <Media src={q.data.image} alt="" className="mt-8 aspect-[16/9] w-full" />
-          <div className="mt-8 whitespace-pre-line">{q.data.body || q.data.excerpt || 'This article does not have content yet.'}</div>
+          <div className="mt-8 whitespace-pre-line">{q.data.body || q.data.excerpt || 'Artikel ini belum memiliki isi.'}</div>
         </Container></main>
       )}
     </QueryState>
@@ -359,7 +359,7 @@ export function TermsPage() {
     <QueryState query={q}>
       {q.data && (
         <main id="main">
-          <PageHero title={q.data.title || 'Terms & conditions'} />
+          <PageHero title={q.data.title || 'Syarat & ketentuan'} />
           <Container className="section-y">
             <div className="max-w-2xl space-y-14">
               {(q.data.sections ?? []).map((sec, i) => (

@@ -19,7 +19,7 @@ export const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 },
   fileFilter: (_req, file, cb) =>
-    ACCEPTED.has(file.mimetype) ? cb(null, true) : cb(httpError(400, 'Only JPG, PNG, WebP or GIF images are allowed', 'INVALID_FILE')),
+    ACCEPTED.has(file.mimetype) ? cb(null, true) : cb(httpError(400, 'Hanya gambar JPG, PNG, WebP, atau GIF yang diperbolehkan', 'INVALID_FILE')),
 })
 
 // Pasang setelah upload.single(): ubah ke WebP (GIF animasi tetap animasi), perkecil bila > 1920 px,
@@ -40,6 +40,6 @@ export async function optimizeImage(req, _res, next) {
     req.file.buffer = undefined
     next()
   } catch {
-    next(httpError(400, 'The file is not a valid image', 'INVALID_FILE'))
+    next(httpError(400, 'File bukan gambar yang valid', 'INVALID_FILE'))
   }
 }

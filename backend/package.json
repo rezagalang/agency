@@ -10,6 +10,7 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "node --env-file=.env prisma/seed.js",
+    "db:seed:force": "node --env-file=.env prisma/seed.js --force",
     "db:studio": "prisma studio",
     "test": "node --env-file=.env --test"
   },

@@ -49,9 +49,9 @@ function FooterSearch() {
   }
   return (
     <form role="search" className="relative mt-6" onSubmit={submit}>
-      <label htmlFor="footer-search" className="sr-only">Search</label>
-      <input id="footer-search" type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search..." className="h-11 w-full border border-line bg-white px-4 pr-11 text-sm" />
-      <button type="submit" className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center" aria-label="Search"><Search size={16} /></button>
+      <label htmlFor="footer-search" className="sr-only">Cari</label>
+      <input id="footer-search" type="search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Cari..." className="h-11 w-full border border-line bg-white px-4 pr-11 text-sm" />
+      <button type="submit" className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center" aria-label="Cari"><Search size={16} /></button>
     </form>
   )
 }
@@ -67,12 +67,12 @@ export default function Footer() {
             <div className="text-sm">
               <Logo className="text-2xl lg:text-3xl" />
               {f.description && <p className="mt-4 max-w-xs">{f.description}</p>}
-              {f.phone && <p className="mt-6 font-medium text-accent">Call: <a href={`tel:${f.phone}`}>{f.phone}</a></p>}
+              {f.phone && <p className="mt-6 font-medium text-accent">Telepon: <a href={`tel:${f.phone}`}>{f.phone}</a></p>}
               {f.email && <p className="mt-2"><a href={`mailto:${f.email}`}>{f.email}</a></p>}
               {f.address && <p className="mt-2 max-w-[220px]">{f.address}</p>}
             </div>
             {col('Info', f.info)}
-            {col('Services', f.services)}
+            {col('Layanan', f.services)}
             <div>
               <ul className="flex gap-4 text-sm lg:justify-end">
                 {(f.social ?? []).map((s) => {

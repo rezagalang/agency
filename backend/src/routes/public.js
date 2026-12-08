@@ -10,7 +10,7 @@ import { contactDefaults } from '../config/contactDefaults.js'
 
 const router = Router()
 const live = { where: { published: true }, orderBy: { sortOrder: 'asc' } }
-const fmtDate = (d) => new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(d)
+const fmtDate = (d) => new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(d)
 const postCard = (p) => ({ id: p.id, title: p.title, slug: p.slug, category: p.category, date: fmtDate(p.publishedAt), image: p.image })
 
 // Bentuknya sama persis dengan frontend/src/data/homeContent.js
@@ -42,7 +42,7 @@ router.get('/home', async (_req, res) => {
       id: n.id, label: n.label, href: n.href,
       // Dropdown Services otomatis dari tabel Service (published, urut sortOrder)
       children: n.href === '/services'
-        ? [{ id: 'all-services', label: 'All services', href: '/services' }, ...services.map((x) => ({ id: x.id, label: x.title, href: `/services/${x.slug}` }))]
+        ? [{ id: 'all-services', label: 'Semua layanan', href: '/services' }, ...services.map((x) => ({ id: x.id, label: x.title, href: `/services/${x.slug}` }))]
         : n.children.map((c) => ({ id: c.id, label: c.label, href: c.href })),
     })),
     hero: s.hero ?? null,
@@ -110,7 +110,7 @@ router.get('/services', async (_req, res) => {
 
 router.get('/services/:slug', async (req, res) => {
   const row = await prisma.service.findFirst({ where: { slug: req.params.slug, published: true } })
-  if (!row) throw httpError(404, 'Service not found', 'NOT_FOUND')
+  if (!row) throw httpError(404, 'Layanan tidak ditemukan', 'NOT_FOUND')
   res.json(row)
 })
 
@@ -134,7 +134,7 @@ router.get('/cases', async (_req, res) => {
 
 router.get('/cases/:slug', async (req, res) => {
   const r = await prisma.caseProject.findFirst({ where: { slug: req.params.slug, published: true }, include: { categories: caseCats } })
-  if (!r) throw httpError(404, 'Case study not found', 'NOT_FOUND')
+  if (!r) throw httpError(404, 'Studi kasus tidak ditemukan', 'NOT_FOUND')
   res.json({
     id: r.id, title: r.title, slug: r.slug, description: r.description, image: r.image,
     industry: r.industry, location: r.location, website: r.website, clientAbout: r.clientAbout,
@@ -151,7 +151,7 @@ router.get('/blog-posts', async (_req, res) => {
 
 router.get('/blog-posts/:slug', async (req, res) => {
   const row = await prisma.blogPost.findFirst({ where: { slug: req.params.slug, published: true } })
-  if (!row) throw httpError(404, 'Article not found', 'NOT_FOUND')
+  if (!row) throw httpError(404, 'Artikel tidak ditemukan', 'NOT_FOUND')
   res.json({ ...row, date: fmtDate(row.publishedAt) })
 })
 

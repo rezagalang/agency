@@ -31,20 +31,20 @@ describe('ContactPage', () => {
     const user = userEvent.setup()
     renderPage()
 
-    await user.type(screen.getByLabelText('Full name'), 'QA Tester')
-    await user.type(screen.getByLabelText('Email address'), 'qa@example.com')
-    await user.type(screen.getByLabelText('Phone number'), '+1 555 0100')
-    await user.type(screen.getByLabelText('Company / business name'), 'QA Co')
-    await user.type(screen.getByLabelText('Your message'), 'Hello there')
-    await user.click(screen.getByLabelText(/I agree to the/))
-    await user.click(screen.getByRole('button', { name: 'Send message' }))
+    await user.type(screen.getByLabelText('Nama lengkap'), 'QA Tester')
+    await user.type(screen.getByLabelText('Alamat email'), 'qa@example.com')
+    await user.type(screen.getByLabelText('Nomor telepon'), '+1 555 0100')
+    await user.type(screen.getByLabelText('Perusahaan / nama bisnis'), 'QA Co')
+    await user.type(screen.getByLabelText('Pesan Anda'), 'Hello there')
+    await user.click(screen.getByLabelText(/Saya menyetujui/))
+    await user.click(screen.getByRole('button', { name: 'Kirim pesan' }))
 
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/public/contact', {
       name: 'QA Tester', email: 'qa@example.com', phone: '+1 555 0100', company: 'QA Co', message: 'Hello there', consent: true,
     }))
-    expect(await screen.findByText('Message sent successfully!')).toBeInTheDocument()
+    expect(await screen.findByText('Pesan berhasil terkirim!')).toBeInTheDocument()
     // Form resets after success.
-    expect(screen.getByLabelText('Full name')).toHaveValue('')
+    expect(screen.getByLabelText('Nama lengkap')).toHaveValue('')
   })
 
   it('shows phone, email and address from the footer settings', async () => {
@@ -55,21 +55,21 @@ describe('ContactPage', () => {
     expect(screen.getByRole('link', { name: 'info@mywebsite.com' })).toHaveAttribute('href', 'mailto:info@mywebsite.com')
     expect(screen.getByText(/100 Business Plaza, Suite 200/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', 'https://example.com/fb')
-    expect(screen.getByText('Business hours')).toBeInTheDocument()
+    expect(screen.getByText('Jam operasional')).toBeInTheDocument()
   })
 
   it('shows an error state when the API rejects the submission', async () => {
-    api.post.mockRejectedValue({ response: { data: { error: { message: 'Invalid input' } } } })
+    api.post.mockRejectedValue({ response: { data: { error: { message: 'Input tidak valid' } } } })
     const user = userEvent.setup()
     renderPage()
 
-    await user.type(screen.getByLabelText('Full name'), 'QA')
-    await user.type(screen.getByLabelText('Email address'), 'qa@example.com')
-    await user.type(screen.getByLabelText('Your message'), 'Hello')
-    await user.click(screen.getByLabelText(/I agree to the/))
-    await user.click(screen.getByRole('button', { name: 'Send message' }))
+    await user.type(screen.getByLabelText('Nama lengkap'), 'QA')
+    await user.type(screen.getByLabelText('Alamat email'), 'qa@example.com')
+    await user.type(screen.getByLabelText('Pesan Anda'), 'Hello')
+    await user.click(screen.getByLabelText(/Saya menyetujui/))
+    await user.click(screen.getByRole('button', { name: 'Kirim pesan' }))
 
-    expect(await screen.findByText('Failed to send message. Please try again.')).toBeInTheDocument()
+    expect(await screen.findByText('Gagal mengirim pesan. Silakan coba lagi.')).toBeInTheDocument()
   })
 
   it('disables the submit button while the request is in flight', async () => {
@@ -78,14 +78,14 @@ describe('ContactPage', () => {
     const user = userEvent.setup()
     renderPage()
 
-    await user.type(screen.getByLabelText('Full name'), 'QA')
-    await user.type(screen.getByLabelText('Email address'), 'qa@example.com')
-    await user.type(screen.getByLabelText('Your message'), 'Hello')
-    await user.click(screen.getByLabelText(/I agree to the/))
-    await user.click(screen.getByRole('button', { name: 'Send message' }))
+    await user.type(screen.getByLabelText('Nama lengkap'), 'QA')
+    await user.type(screen.getByLabelText('Alamat email'), 'qa@example.com')
+    await user.type(screen.getByLabelText('Pesan Anda'), 'Hello')
+    await user.click(screen.getByLabelText(/Saya menyetujui/))
+    await user.click(screen.getByRole('button', { name: 'Kirim pesan' }))
 
-    expect(await screen.findByRole('button', { name: 'Sending...' })).toBeDisabled()
+    expect(await screen.findByRole('button', { name: 'Mengirim...' })).toBeDisabled()
     resolvePost({ status: 201, data: { ok: true } })
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled())
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Kirim pesan' })).toBeEnabled())
   })
 })

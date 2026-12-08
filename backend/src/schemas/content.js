@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 const img = z.string().max(500).nullable().optional()
-const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and hyphens')
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Gunakan huruf kecil, angka, dan tanda hubung')
 const base = { published: z.boolean().optional(), sortOrder: z.number().int().optional() }
 const text = (max = 2000) => z.string().trim().min(1).max(max)
 const optText = (max = 4000) => z.string().max(max).nullable().optional()

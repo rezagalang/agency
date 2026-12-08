@@ -17,7 +17,7 @@ const strip = ({ items, testimonial, stats, ...rest }) => rest
 
 // Shape produced by GET /api/public/home (see backend/src/routes/public.js).
 const homeFixture = {
-  nav: [{ id: 'n1', label: 'Home', href: '/', children: [] }],
+  nav: [{ id: 'n1', label: 'Beranda', href: '/', children: [] }],
   hero: h.hero,
   trust: h.trust.map((t, i) => ({ id: `t${i}`, ...t })),
   services: { ...strip(h.services), items: h.services.items },
@@ -30,9 +30,9 @@ const homeFixture = {
   partners: { ...strip(h.partners), items: h.partners.items },
   blog: { ...strip(h.blog), items: h.blog.items },
   footer: { ...h.footer, social: h.footer.social.map((p) => ({ platform: p, url: 'https://example.com' })) },
-  general: { siteName: 'Business', ctaLabel: 'Book a consultation', ctaHref: '/contact' },
+  general: { siteName: 'Business', ctaLabel: 'Jadwalkan konsultasi', ctaHref: '/contact' },
   branding: {},
-  seo: { title: 'Business — Financial guidance', description: 'Test description' },
+  seo: { title: 'Business — Panduan keuangan', description: 'Test description' },
 }
 
 const renderHome = () => {
@@ -121,14 +121,14 @@ describe('HomePage', () => {
   it('shows the loading state while the request is pending', () => {
     api.get.mockReturnValue(new Promise(() => {}))
     renderHome()
-    expect(screen.getByLabelText('Loading')).toBeInTheDocument()
+    expect(screen.getByLabelText('Memuat')).toBeInTheDocument()
   })
 
   it('shows the error state with a retry button when the API fails', async () => {
     api.get.mockRejectedValue(new Error('network down'))
     renderHome()
-    expect(await screen.findByText('We couldn’t load this page')).toBeInTheDocument()
-    const retry = screen.getByRole('button', { name: 'Try again' })
+    expect(await screen.findByText('Halaman ini tidak dapat dimuat')).toBeInTheDocument()
+    const retry = screen.getByRole('button', { name: 'Coba lagi' })
     api.get.mockResolvedValue({ data: homeFixture })
     retry.click()
     expect(await screen.findByRole('heading', { level: 1, name: h.hero.title })).toBeInTheDocument()

@@ -12,7 +12,7 @@ export default function ServiceCard({ service }) {
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-h3">{service.title}</h3>
         <p className="mt-3 flex-1 text-sm">{service.description}</p>
-        <Button as={Link} to={`/services/${service.slug}`} size="sm" className="mt-6 self-start">Learn more</Button>
+        <Button as={Link} to={`/services/${service.slug}`} size="sm" className="mt-6 self-start">Selengkapnya</Button>
       </div>
     </article>
   )

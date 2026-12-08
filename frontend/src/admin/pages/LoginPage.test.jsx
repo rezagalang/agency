@@ -33,13 +33,13 @@ describe('LoginPage', () => {
     const user = userEvent.setup()
     renderLogin()
 
-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
-    expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Masuk' }))
+    expect(await screen.findByText('Masukkan alamat email yang valid')).toBeInTheDocument()
     expect(api.post).not.toHaveBeenCalled()
 
     await user.type(screen.getByLabelText('Email'), 'not-an-email')
-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
-    expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Masuk' }))
+    expect(await screen.findByText('Masukkan alamat email yang valid')).toBeInTheDocument()
     expect(api.post).not.toHaveBeenCalled()
   })
 
@@ -49,8 +49,8 @@ describe('LoginPage', () => {
     renderLogin()
 
     await user.type(screen.getByLabelText('Email'), 'admin@example.com')
-    await user.type(screen.getByLabelText('Password'), 'secret-password')
-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
+    await user.type(screen.getByLabelText('Kata sandi'), 'secret-password')
+    await user.click(screen.getByRole('button', { name: 'Masuk' }))
 
     await waitFor(() => expect(api.post).toHaveBeenCalledWith('/auth/login', {
       email: 'admin@example.com', password: 'secret-password',
@@ -59,15 +59,15 @@ describe('LoginPage', () => {
   })
 
   it('shows the server error for bad credentials and stays on the login page', async () => {
-    api.post.mockRejectedValue({ response: { data: { error: { code: 'INVALID_CREDENTIALS', message: 'Email or password is incorrect' } } } })
+    api.post.mockRejectedValue({ response: { data: { error: { code: 'INVALID_CREDENTIALS', message: 'Email atau kata sandi salah' } } } })
     const user = userEvent.setup()
     renderLogin()
 
     await user.type(screen.getByLabelText('Email'), 'admin@example.com')
-    await user.type(screen.getByLabelText('Password'), 'wrong-password')
-    await user.click(screen.getByRole('button', { name: 'Sign in' }))
+    await user.type(screen.getByLabelText('Kata sandi'), 'wrong-password')
+    await user.click(screen.getByRole('button', { name: 'Masuk' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Email or password is incorrect')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Email atau kata sandi salah')
     expect(screen.queryByText('dashboard reached')).not.toBeInTheDocument()
   })
 })

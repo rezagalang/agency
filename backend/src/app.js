@@ -1,4 +1,5 @@
 import express from 'express'
+import { z } from 'zod'
 import cors from 'cors'
 import helmet from 'helmet'
 import cookieParser from 'cookie-parser'
@@ -6,6 +7,8 @@ import path from 'node:path'
 import { env } from './config/env.js'
 import routes from './routes/index.js'
 import { notFound, errorHandler } from './middleware/errorHandler.js'
+
+z.config(z.locales.id()) // pesan validasi Zod dalam Bahasa Indonesia
 
 const app = express()
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }))

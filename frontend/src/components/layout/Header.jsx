@@ -14,13 +14,13 @@ export default function Header() {
   const scrolled = useHeaderScrolled()
   const { data } = useHomeContent()
   const items = data?.nav ?? []
-  const cta = { label: data?.general?.ctaLabel || 'Book a consultation', href: data?.general?.ctaHref || '/contact' }
+  const cta = { label: data?.general?.ctaLabel || 'Jadwalkan konsultasi', href: data?.general?.ctaHref || '/contact' }
 
   return (
     <header className={`sticky top-0 z-40 border-b border-line bg-white transition-shadow duration-300 ${scrolled ? 'shadow-card' : ''}`}>
       <Container className="flex h-[72px] items-center justify-between">
         <Logo />
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label="Utama" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {items.map((i) => (
             <div key={i.id} className="group relative" onMouseLeave={() => setClosedId((id) => (id === i.id ? null : id))}>
               <NavLink to={i.href} className="relative flex items-center gap-1 py-6 text-sm text-heading transition-colors duration-200 after:absolute after:bottom-[18px] after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-accent hover:after:scale-x-100 focus-visible:after:scale-x-100">
@@ -38,7 +38,7 @@ export default function Header() {
           ))}
           <Button as={Link} to={cta.href} size="sm" className="h-10">{cta.label}</Button>
         </nav>
-        <button className="p-2 lg:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+        <button className="p-2 lg:hidden" aria-label="Buka menu" aria-expanded={open} onClick={() => setOpen(true)}>
           <Menu size={24} />
         </button>
       </Container>

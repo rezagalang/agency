@@ -1,6 +1,13 @@
 // Link footer lama disimpan sebagai teks saja. Label dipetakan ke rute yang ada;
 // label tanpa halaman dibiarkan href kosong (dirender sebagai teks, bukan link mati).
 const LEGACY_ROUTES = {
+  'tentang kami': '/about',
+  'studi kasus': '/case-studies',
+  'berita & artikel': '/blog',
+  kontak: '/contact',
+  'syarat & ketentuan': '/terms',
+  beranda: '/',
+  layanan: '/services',
   'about us': '/about',
   'case studies': '/case-studies',
   'news & articles': '/blog',

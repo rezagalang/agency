@@ -3,14 +3,14 @@ import { buildSchema, errMsg, getIn, setIn, toDefaults, toPayload } from './lib.
 
 describe('errMsg', () => {
   it('prefers the first zod field error', () => {
-    const e = { response: { data: { error: { message: 'Invalid input', details: { fieldErrors: { title: ['This field is required'], slug: ['Bad'] } } } } } }
-    expect(errMsg(e)).toBe('title: This field is required')
+    const e = { response: { data: { error: { message: 'Input tidak valid', details: { fieldErrors: { title: ['Wajib diisi'], slug: ['Bad'] } } } } } }
+    expect(errMsg(e)).toBe('title: Wajib diisi')
   })
 
   it('falls back to the server message, then the axios message', () => {
-    expect(errMsg({ response: { data: { error: { message: 'Email or password is incorrect' } } } })).toBe('Email or password is incorrect')
+    expect(errMsg({ response: { data: { error: { message: 'Email atau kata sandi salah' } } } })).toBe('Email atau kata sandi salah')
     expect(errMsg(new Error('Network Error'))).toBe('Network Error')
-    expect(errMsg({})).toBe('Something went wrong')
+    expect(errMsg({})).toBe('Terjadi kesalahan')
   })
 })
 

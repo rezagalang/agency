@@ -1,50 +1,50 @@
-// Isi default halaman Terms & conditions (dipakai seed dan sebagai fallback bila setting belum ada).
+// Isi default halaman Syarat & ketentuan (dipakai seed dan sebagai fallback bila setting belum ada).
 // body: paragraf dipisah baris kosong.
 export const defaultTerms = {
-  title: 'Terms & conditions',
+  title: 'Syarat & ketentuan',
   sections: [
-    { heading: 'Who we are', body: 'Our website address is: https://website-address.com.' },
+    { heading: 'Siapa kami', body: 'Alamat situs web kami adalah: https://website-address.com.' },
     {
-      heading: 'Comments',
+      heading: 'Komentar',
       body: [
-        'When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection.',
-        'An anonymized string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service privacy policy is available here: https://automattic.com/privacy/. After approval of your comment, your profile picture is visible to the public in the context of your comment.',
+        'Ketika pengunjung memberikan komentar pada situs, kami mengumpulkan data yang ditampilkan pada formulir komentar, serta alamat IP dan string user agent browser pengunjung untuk membantu mendeteksi spam.',
+        'String anonim yang dibuat dari alamat email Anda (disebut juga hash) dapat diberikan kepada layanan Gravatar untuk memeriksa apakah Anda menggunakannya. Kebijakan privasi layanan Gravatar tersedia di sini: https://automattic.com/privacy/. Setelah komentar Anda disetujui, foto profil Anda akan terlihat oleh publik di samping komentar Anda.',
       ].join('\n\n'),
     },
     {
       heading: 'Media',
       body: [
-        'If you upload images to the website, you should avoid uploading images with embedded location data (EXIF GPS) included. Visitors to the website can download and extract any location data from images on the website.',
-        'If you leave a comment on our site you may opt-in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year.',
+        'Jika Anda mengunggah gambar ke situs web, sebaiknya hindari mengunggah gambar yang menyertakan data lokasi tertanam (EXIF GPS). Pengunjung situs web dapat mengunduh dan mengambil data lokasi apa pun dari gambar di situs web.',
+        'Jika Anda meninggalkan komentar di situs kami, Anda dapat memilih untuk menyimpan nama, alamat email, dan situs web Anda di cookie. Ini demi kenyamanan Anda agar tidak perlu mengisi ulang data saat memberikan komentar lagi. Cookie ini berlaku selama satu tahun.',
       ].join('\n\n'),
     },
     {
-      heading: 'Cookies',
+      heading: 'Cookie',
       body: [
-        'If you visit our login page, we will set a temporary cookie to determine if your browser accepts cookies. This cookie contains no personal data and is discarded when you close your browser.',
-        'When you log in, we will also set up several cookies to save your login information and your screen display choices. Login cookies last for two days, and screen options cookies last for a year. If you select “Remember Me”, your login will persist for two weeks. If you log out of your account, the login cookies will be removed.',
-        'If you edit or publish an article, an additional cookie will be saved in your browser. This cookie includes no personal data and simply indicates the post ID of the article you just edited. It expires after 1 day.',
+        'Jika Anda mengunjungi halaman login kami, kami akan menyetel cookie sementara untuk menentukan apakah browser Anda menerima cookie. Cookie ini tidak berisi data pribadi dan akan dihapus saat Anda menutup browser.',
+        'Saat Anda login, kami juga akan menyetel beberapa cookie untuk menyimpan informasi login dan pilihan tampilan layar Anda. Cookie login berlaku selama dua hari, dan cookie pilihan layar berlaku selama satu tahun. Jika Anda memilih “Ingat saya”, login Anda akan bertahan selama dua minggu. Jika Anda keluar dari akun, cookie login akan dihapus.',
+        'Jika Anda menyunting atau menerbitkan artikel, cookie tambahan akan disimpan di browser Anda. Cookie ini tidak berisi data pribadi dan hanya menunjukkan ID pos dari artikel yang baru saja Anda sunting. Cookie ini kedaluwarsa setelah 1 hari.',
       ].join('\n\n'),
     },
     {
-      heading: 'Embedded content from other websites',
+      heading: 'Konten tersemat dari situs web lain',
       body: [
-        'Articles on this site may include embedded content (e.g. videos, images, articles, etc.). Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website.',
-        'These websites may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content, including tracking your interaction with the embedded content if you have an account and are logged in to that website.',
+        'Artikel di situs ini dapat menyertakan konten tersemat (misalnya video, gambar, artikel, dan sebagainya). Konten tersemat dari situs web lain berperilaku persis sama seperti ketika pengunjung mengunjungi situs web lain tersebut.',
+        'Situs web ini dapat mengumpulkan data tentang Anda, menggunakan cookie, menyematkan pelacak pihak ketiga tambahan, dan memantau interaksi Anda dengan konten tersemat tersebut, termasuk melacak interaksi Anda jika Anda memiliki akun dan sedang login di situs web tersebut.',
       ].join('\n\n'),
     },
-    { heading: 'Who we share your data with', body: 'If you request a password reset, your IP address will be included in the reset email.' },
+    { heading: 'Dengan siapa kami membagikan data Anda', body: 'Jika Anda meminta pengaturan ulang kata sandi, alamat IP Anda akan disertakan dalam email pengaturan ulang tersebut.' },
     {
-      heading: 'How long we retain your data',
+      heading: 'Berapa lama kami menyimpan data Anda',
       body: [
-        'If you leave a comment, the comment and its metadata are retained indefinitely. This is so we can recognize and approve any follow-up comments automatically instead of holding them in a moderation queue.',
-        'For users that register on our website (if any), we also store the personal information they provide in their user profile. All users can see, edit, or delete their personal information at any time (except they cannot change their username). Website administrators can also see and edit that information.',
+        'Jika Anda meninggalkan komentar, komentar tersebut beserta metadatanya disimpan tanpa batas waktu. Hal ini agar kami dapat mengenali dan menyetujui komentar lanjutan secara otomatis, tanpa menahannya dalam antrean moderasi.',
+        'Untuk pengguna yang mendaftar di situs web kami (jika ada), kami juga menyimpan informasi pribadi yang mereka berikan pada profil pengguna. Semua pengguna dapat melihat, menyunting, atau menghapus informasi pribadi mereka kapan saja (kecuali mereka tidak dapat mengubah nama pengguna). Administrator situs web juga dapat melihat dan menyunting informasi tersebut.',
       ].join('\n\n'),
     },
     {
-      heading: 'What rights you have over your data',
-      body: 'If you have an account on this site, or have left comments, you can request to receive an exported file of the personal data we hold about you, including any data you have provided to us. You can also request that we erase any personal data we hold about you. This does not include any data we are obliged to keep for administrative, legal, or security purposes.',
+      heading: 'Hak apa yang Anda miliki atas data Anda',
+      body: 'Jika Anda memiliki akun di situs ini, atau pernah meninggalkan komentar, Anda dapat meminta file ekspor berisi data pribadi yang kami simpan tentang Anda, termasuk data yang telah Anda berikan kepada kami. Anda juga dapat meminta kami menghapus data pribadi apa pun yang kami simpan tentang Anda. Ini tidak mencakup data yang wajib kami simpan untuk keperluan administratif, hukum, atau keamanan.',
     },
-    { heading: 'Where your data is sent', body: 'Visitor comments may be checked through an automated spam detection service.' },
+    { heading: 'Ke mana data Anda dikirim', body: 'Komentar pengunjung dapat diperiksa melalui layanan deteksi spam otomatis.' },
   ],
 }

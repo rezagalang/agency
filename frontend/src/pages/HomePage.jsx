@@ -25,14 +25,14 @@ export default function HomePage() {
   }, [data])
 
   if (isLoading) {
-    return <main id="main" aria-busy="true" className="flex min-h-[60vh] items-center justify-center"><Loader2 className="animate-spin text-accent" aria-label="Loading" /></main>
+    return <main id="main" aria-busy="true" className="flex min-h-[60vh] items-center justify-center"><Loader2 className="animate-spin text-accent" aria-label="Memuat" /></main>
   }
   if (isError || !data) {
     return (
       <main id="main"><Container className="section-y text-center">
-        <h1 className="text-h2">We couldn’t load this page</h1>
-        <p className="mt-3">Check your connection and try again.</p>
-        <Button className="mt-8" onClick={() => refetch()}>Try again</Button>
+        <h1 className="text-h2">Halaman ini tidak dapat dimuat</h1>
+        <p className="mt-3">Periksa koneksi internet Anda lalu coba lagi.</p>
+        <Button className="mt-8" onClick={() => refetch()}>Coba lagi</Button>
       </Container></main>
     )
   }

@@ -88,7 +88,7 @@ router.get('/media', async (req, res) => {
   res.json({ items, total, page, pageSize })
 })
 router.post('/media', upload.single('file'), optimizeImage, async (req, res) => {
-  if (!req.file) throw httpError(400, 'Choose an image to upload', 'NO_FILE')
+  if (!req.file) throw httpError(400, 'Pilih gambar untuk diunggah', 'NO_FILE')
   const alt = typeof req.body.alt === 'string' ? req.body.alt.slice(0, 200) : null
   const media = await prisma.media.create({
     data: { filename: req.file.originalname.slice(0, 200), path: `/uploads/${req.file.filename}`, mimeType: req.file.mimetype, size: req.file.size, alt },

@@ -3,7 +3,7 @@ import Icon from '../common/Icon.jsx'
 
 export default function TrustIndicators({ items }) {
   return (
-    <section aria-label="Why clients trust us" className="border-b border-line bg-white">
+    <section aria-label="Alasan klien memercayai kami" className="border-b border-line bg-white">
       <Container as="ul" data-reveal-group className="grid gap-5 py-7 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((t) => (
           <li key={t.text} className="group flex items-center gap-4">

@@ -9,8 +9,8 @@ export default function DashboardPage() {
   const q = useQuery({ queryKey: ['admin', 'dashboard'], queryFn: () => api.get('/admin/dashboard').then((r) => r.data) })
   return (
     <div>
-      <h1 className="text-2xl">Dashboard</h1>
-      <p className="mt-1 text-sm">Manage everything shown on the website. Changes appear on the site right after you save.</p>
+      <h1 className="text-2xl">Dasbor</h1>
+      <p className="mt-1 text-sm">Kelola semua yang tampil di situs web. Perubahan langsung muncul di situs setelah Anda menyimpan.</p>
       {q.isLoading ? <Spinner /> : q.isError ? <ErrorState error={q.error} onRetry={q.refetch} /> : (
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {Object.entries(modules).map(([k, m]) => (
