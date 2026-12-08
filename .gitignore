@@ -71,9 +71,9 @@ backups/
 tmp/
 *.tmp
 
-# --- Catatan internal QA / handoff (opsional, lihat jawaban sebelumnya) ---
-/FINAL_REPORT.md
-/BUG_REPORT.md
-/IMPLEMENTATION_STATUS.md
-/HANDOFF.md
-/TEST_CHECKLIST.md
+# --- Catatan internal QA / handoff ---
+FINAL_REPORT.md
+BUG_REPORT.md
+IMPLEMENTATION_STATUS.md
+HANDOFF.md
+TEST_CHECKLIST.md
