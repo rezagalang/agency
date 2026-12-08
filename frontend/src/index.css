@@ -4,14 +4,17 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy: #10265d;
-  --color-navy-deep: #0b1e50;
-  --color-accent: #2366e8;
-  --color-accent-dark: #1b53c4;
-  --color-soft: #f6f8fb;
-  --color-line: #e4e9f2;
-  --color-body: #667085;
-  --color-heading: #172033;
+  --color-navy: #11296c;
+  --color-navy-deep: #101e4c;
+  --color-navy-curve: #133a9a;
+  --color-accent: #165dfc;
+  --color-accent-dark: #0f49d1;
+  --color-accent-light: #53a3ff; /* aksen di atas latar navy (eyebrow, centang) */
+  --color-accent-soft: #badaff;  /* garis penghubung timeline */
+  --color-soft: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-body: #47566b;
+  --color-heading: #0f172a;
 
   --container-site: 1280px;
 
@@ -23,11 +26,21 @@
   --text-h3--line-height: 1.35;
 
   --radius-ui: 2px;
-  --shadow-card: 0 1px 2px rgb(16 38 93 / 0.06), 0 8px 24px rgb(16 38 93 / 0.06);
+  --shadow-card: 0 1px 2px rgb(16 30 76 / 0.06), 0 8px 24px rgb(16 30 76 / 0.06);
+
+  /* Animasi CSS ringan untuk panel menu mobile */
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-slide-in-right: slide-in-right 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+  /* Marquee logo partner: durasi diatur per komponen lewat --marquee-duration */
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
     font-family: var(--font-sans);
     color: var(--color-body);
@@ -42,3 +55,30 @@
 /* Section vertical rhythm */
 .section-y { padding-block: 5rem; }
 @media (min-width: 1024px) { .section-y { padding-block: 7rem; } }
+
+/* Transisi ringan saat halaman dimuat / berpindah (hanya konten publik, bukan /admin). */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  #main { animation: page-in 0.45s ease-out backwards; }
+}
+
+/* Hormati pengguna yang mengurangi animasi. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tepi kiri-kanan marquee memudar; dimatikan saat reduced-motion (logo tampil statis). */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-mask { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none !important; }
+}

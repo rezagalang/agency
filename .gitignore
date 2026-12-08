@@ -1,9 +1,79 @@
+# --- Dependencies ---
 node_modules/
+.pnp
+.pnp.*
+
+# --- Build output & cache ---
 dist/
+dist-ssr/
+build/
+.vite/
+.cache/
+.turbo/
+*.tsbuildinfo
+
+# --- Environment variables ---
 .env
 .env.*
 !.env.example
+
+# --- Uploads runtime (file hasil upload tetap lokal) ---
 backend/uploads/*
 !backend/uploads/.gitkeep
+
+# --- Logs ---
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Test & coverage output ---
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+e2e/.auth/
+
+# --- Editor & OS ---
 .DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# --- Miscellaneous ---
+.eslintcache
+.stylelintcache
+*.pid
+*.seed
+*.zip
+*.local
+
+# --- Rahasia & kredensial ---
+cookies.txt
+*.pem
+*.key
+*.crt
+
+# --- Backup database / data lokal ---
+backups/
+*.dump
+*.sqlite
+
+# --- File sementara ---
+tmp/
+*.tmp
+
+# --- Catatan internal QA / handoff (opsional, lihat jawaban sebelumnya) ---
+/FINAL_REPORT.md
+/BUG_REPORT.md
+/IMPLEMENTATION_STATUS.md
+/HANDOFF.md
+/TEST_CHECKLIST.md

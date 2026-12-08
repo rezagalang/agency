@@ -17,7 +17,7 @@ router.post('/login', rateLimit({ windowMs: 15 * 60_000, max: 10 }), async (req,
   const { email, password } = loginSchema.parse(req.body)
   const user = await prisma.user.findUnique({ where: { email } })
   const ok = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH)
-  if (!user || !ok) throw httpError(401, 'Email or password is incorrect', 'INVALID_CREDENTIALS')
+  if (!user || !ok) throw httpError(401, 'Email atau kata sandi salah', 'INVALID_CREDENTIALS')
   const token = jwt.sign({ role: user.role }, env.jwtSecret, { subject: user.id, expiresIn: '7d' })
   res.cookie('token', token, { ...cookieOpts, maxAge: 7 * 24 * 3600_000 })
   res.json({ user: { id: user.id, email: user.email, name: user.name, role: user.role } })
@@ -30,7 +30,7 @@ router.post('/logout', (_req, res) => {
 
 router.get('/me', requireAuth, async (req, res) => {
   const user = await prisma.user.findUnique({ where: { id: req.user.id }, select: { id: true, email: true, name: true, role: true } })
-  if (!user) throw httpError(401, 'Account no longer exists', 'UNAUTHENTICATED')
+  if (!user) throw httpError(401, 'Akun sudah tidak ada', 'UNAUTHENTICATED')
   res.json({ user })
 })
 

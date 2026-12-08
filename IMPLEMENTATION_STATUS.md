@@ -1,6 +1,6 @@
 # Agency Project Implementation Status
 
-## Current Date: December 3, 2026
+## Current Date: December 5, 2026
 
 ### PHASE A: Security & Structure Audit ✓ COMPLETE
 
@@ -111,7 +111,7 @@
 
 ---
 
-### PHASE E: Admin CMS Functionality ⏳ PENDING TEST
+### PHASE E: Admin CMS Functionality ✓ TESTED (automated)
 
 **Expected Features:**
 - Login/logout with JWT auth ✓
@@ -134,7 +134,7 @@
 - /admin/sections/:key
 - /admin/settings/:key
 
-**Status:** Requires manual testing after dev server starts
+**Status:** ✓ Tested end-to-end with Playwright (`e2e/admin.spec.js`, 8 tests) and the API harness — login, guard redirects, CRUD lifecycle, section edit → public verification, search/filter, media upload/delete, logout.
 
 ---
 
@@ -146,7 +146,7 @@
 - Database seeded successfully ✓
 
 **Seed Data:**
-- Admin user: admin@example.com / ChangeMe123!@#
+- Admin user: see `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `backend/.env` (never commit real credentials)
 - 4 services
 - 4 trust indicators
 - 3 target clients
@@ -174,29 +174,20 @@
 
 ---
 
-### PHASE G: Visual Regression Testing 🔴 TODO
+### PHASE G: Visual Regression Testing 🟡 PARTIAL
 
-**Required Screenshots at:**
-- 1440 x 900 (desktop)
-- 1280 x 800 (tablet wide)
-- 768 x 1024 (tablet portrait)
-- 375 x 812 (mobile)
+**Automated (done):**
+- Horizontal-overflow checks at 1440/1280/768/390/360 px (Playwright)
+- Broken-image detection (`naturalWidth`) at every breakpoint
+- Console-error tracking on every page load
+- Layout/section presence assertions on the homepage
 
-**To Compare Against:**
-- https://the7.io/fse-business/
-
-**Checks Needed:**
-- Section heights
-- Spacing/padding
-- Typography sizing
-- Image cropping
-- Grid proportions
-- Horizontal overflow
-- Mobile layout
+**Still manual:**
+- Pixel comparison against https://the7.io/fse-business/ (section heights, spacing, typography, image cropping, grid proportions)
 
 ---
 
-### PHASE H: Production Readiness 🔴 TODO
+### PHASE H: Production Readiness 🟡 PARTIAL
 
 **Before Deployment:**
 - [ ] Remove template passwords and JWT secrets
@@ -206,12 +197,41 @@
 - [ ] Enable HTTPS/SSL
 - [ ] Configure CORS for production domain
 - [ ] Set NODE_ENV=production
-- [ ] Run frontend production build test
-- [ ] Enable Helmet security headers (already configured)
+- [x] Run frontend production build test — succeeds, no warnings (vendor split, see BUG-008)
+- [x] Enable Helmet security headers (configured; verified in API tests)
 - [ ] Test backend error handling in production mode
 - [ ] Set up logging/monitoring
 - [ ] Database backup strategy
 - [ ] Email integration for contact forms (optional)
+
+---
+
+## QA AUDIT (December 4–5, 2026) ✓ COMPLETE
+
+**Automated suites (all run against the live app):**
+
+| suite | command | result |
+|---|---|---|
+| API harness (124 checks) | `node api-audit.mjs` (live server) | **124/124 PASS** |
+| Backend integration tests | `npm run test:backend` | **43/43 PASS** |
+| Frontend unit tests | `npm run test:frontend` | **31/31 PASS** |
+| Playwright E2E | `npm run test:e2e` | **15/15 PASS** |
+| Production build | `npm run build` | success, no warnings |
+| Dependency audit | `npm audit` (backend + frontend) | **0 vulnerabilities** |
+
+**Bugs found & fixed:** 10 - see `BUG_REPORT.md` for full details:
+1. BUG-001 wrong credentials in docs (MEDIUM) → docs now reference `backend/.env`
+2. BUG-002 homepage white-screen when a section loses nested CTA fields (HIGH) → defensive rendering + regression test
+3. BUG-003 8 px horizontal overflow at 1280 px (MEDIUM) → carousel arrows shown only ≥1400 px
+4. BUG-004 all seeded blog articles had empty bodies (MEDIUM) → seed data + non-destructive backfill + UI fallback
+5. BUG-005 footer links pointed to `#` (LOW) → label→route mapping, plain text otherwise
+6. BUG-006 `dotenv` imported but never declared — backend crashed after `npm audit fix` (HIGH) → explicit dependency
+7. BUG-007 same carousel root cause as BUG-003
+8. BUG-008 740 kB bundle bloat from `import * as lucide-react` (MEDIUM, perf) → 187-icon registry + lazy full-catalog fallback; first-load 1,074 kB → 375 kB
+9. BUG-009 dependency CVEs incl. 1 critical (HIGH) → zod 4, bcrypt 6, resolvers 7, prisma lockfile fix
+10. BUG-010 dev server EBUSY crash watching `frontend.zip` (LOW, Windows) → archives excluded from the HMR watcher
+
+**Test infrastructure added:** root `npm test` / `test:backend` / `test:frontend` / `test:e2e`, `playwright.config.js`, `backend/test/api.test.js`, 7 Vitest suites, `e2e/` specs.
 
 ---
 
@@ -262,6 +282,5 @@ npm run db:studio     # Open Prisma Studio
 
 ### Admin Login
 - URL: http://localhost:5173/admin/login
-- Email: admin@example.com
-- Password: ChangeMe123!@#
+- Email / Password: read `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `backend/.env`
 

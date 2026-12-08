@@ -32,6 +32,20 @@ model Media {
   createdAt DateTime @default(now())
 }
 
+// Pesan dari formulir Contact di website; dibaca dan dikelola dari admin (menu Messages).
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([read, createdAt])
+}
+
 // Key/value groups: general, branding, seo.home, footer, contact, social
 model Setting {
   key       String   @id
@@ -60,6 +74,15 @@ model NavItem {
   location  String    @default("header")
   published Boolean   @default(true)
   sortOrder Int       @default(0)
+}
+
+// Gambar slider hero beranda (maks. 5). Teks hero (judul, deskripsi, tombol) tetap di Section `hero`.
+model HeroSlide {
+  id        String  @id @default(cuid())
+  image     String
+  alt       String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
 }
 
 model TrustIndicator {
@@ -120,6 +143,37 @@ model CaseStudy {
   updatedAt   DateTime @updatedAt
 }
 
+model CaseCategory {
+  id        String        @id @default(cuid())
+  name      String
+  slug      String        @unique
+  published Boolean       @default(true)
+  sortOrder Int           @default(0)
+  cases     CaseProject[]
+}
+
+model CaseProject {
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  description     String
+  image           String?
+  industry        String?
+  location        String?
+  website         String?
+  clientAbout     String?
+  challengesIntro String?
+  challenges      Json?
+  approachIntro   String?
+  approach        Json?
+  results         String?
+  categories      CaseCategory[]
+  published       Boolean        @default(true)
+  sortOrder       Int            @default(0)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
 model Partner {
   id        String  @id @default(cuid())
   name      String
@@ -144,6 +198,26 @@ model BlogPost {
   seoDesc     String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+// About page: team carousel and history timeline
+model TeamMember {
+  id        String  @id @default(cuid())
+  name      String
+  role      String
+  photo     String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
+model Milestone {
+  id        String  @id @default(cuid())
+  year      String
+  title     String
+  body      String
+  image     String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
 }
 
 model SocialLink {

@@ -7,7 +7,7 @@ export function rateLimit({ windowMs, max }) {
     const now = Date.now()
     const rec = hits.get(req.ip)
     if (!rec || rec.reset < now) hits.set(req.ip, { count: 1, reset: now + windowMs })
-    else if (++rec.count > max) throw httpError(429, 'Too many attempts. Try again later', 'RATE_LIMITED')
+    else if (++rec.count > max) throw httpError(429, 'Terlalu banyak percobaan. Coba lagi nanti', 'RATE_LIMITED')
     next()
   }
 }
