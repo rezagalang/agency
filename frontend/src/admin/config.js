@@ -8,6 +8,9 @@ const cta = (p, label) => [t(`${p}.label`, `Teks ${label}`), t(`${p}.href`, `URL
 
 // Koleksi (CRUD)
 export const modules = {
+  'hero-slides': { title: 'Gambar hero', singular: 'gambar hero', icon: 'Image', reorder: true, max: 5,
+    columns: [{ key: 'image', type: 'image' }, { key: 'alt', label: 'Teks alternatif' }],
+    fields: [{ ...img('image', 'Gambar'), required: true }, t('alt', 'Teks alternatif', { hint: 'Deskripsi singkat gambar untuk pembaca layar. Boleh dikosongkan.' }), pub] },
   services: { title: 'Layanan', singular: 'layanan', icon: 'Briefcase', reorder: true,
     columns: [{ key: 'image', type: 'image' }, { key: 'title', label: 'Judul' }, { key: 'slug', label: 'Slug' }],
     fields: [t('title', 'Judul', { required: true }), slug, area('description', 'Deskripsi', { required: true }), img('image'), pub] },
@@ -68,7 +71,7 @@ export const modules = {
 
 // Section beranda (konten JSON per key)
 export const sectionDefs = {
-  hero: { title: 'Hero', fields: [t('eyebrow', 'Teks pembuka'), t('title', 'Judul utama', { required: true }), area('description', 'Deskripsi'), ...cta('primaryCta', 'tombol utama'), ...cta('secondaryCta', 'tombol kedua'), img('image', 'Gambar hero')] },
+  hero: { title: 'Hero', fields: [t('eyebrow', 'Teks pembuka'), t('title', 'Judul utama', { required: true }), area('description', 'Deskripsi'), ...cta('primaryCta', 'tombol utama'), ...cta('secondaryCta', 'tombol kedua'), { ...img('image', 'Gambar cadangan'), hint: 'Dipakai hanya jika belum ada gambar di Koleksi → Gambar hero.' }] },
   servicesIntro: { title: 'Judul layanan', fields: [t('eyebrow', 'Teks pembuka'), t('title', 'Judul', { required: true })] },
   about: { title: 'Tentang', fields: [t('eyebrow', 'Teks pembuka'), t('title', 'Judul', { required: true }), area('description', 'Deskripsi', { rows: 5 }), { name: 'bullets', label: 'Poin-poin', type: 'stringList' }, { name: 'images', label: 'Gambar kolase', type: 'imageList', count: 3 }] },
   targetClientsIntro: { title: 'Pengantar target klien', fields: [t('eyebrow', 'Teks pembuka'), t('title', 'Judul', { required: true }), area('description', 'Deskripsi', { rows: 5 })] },

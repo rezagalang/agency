@@ -15,8 +15,9 @@ const postCard = (p) => ({ id: p.id, title: p.title, slug: p.slug, category: p.c
 
 // Bentuknya sama persis dengan frontend/src/data/homeContent.js
 router.get('/home', async (_req, res) => {
-  const [sections, settings, trust, services, clients, benefits, stats, cases, partners, posts, social, nav] = await Promise.all([
+  const [sections, heroSlides, settings, trust, services, clients, benefits, stats, cases, partners, posts, social, nav] = await Promise.all([
     prisma.section.findMany({ where: { published: true } }),
+    prisma.heroSlide.findMany({ ...live, take: 5 }),
     prisma.setting.findMany(),
     prisma.trustIndicator.findMany(live),
     prisma.service.findMany(live),
@@ -45,7 +46,15 @@ router.get('/home', async (_req, res) => {
         ? [{ id: 'all-services', label: 'Semua layanan', href: '/services' }, ...services.map((x) => ({ id: x.id, label: x.title, href: `/services/${x.slug}` }))]
         : n.children.map((c) => ({ id: c.id, label: c.label, href: c.href })),
     })),
-    hero: s.hero ?? null,
+    // Slide hero dari tabel HeroSlide; jika belum ada, pakai gambar tunggal lama di Section hero.
+    hero: s.hero
+      ? {
+          ...s.hero,
+          slides: heroSlides.length
+            ? heroSlides.map(({ id, image, alt }) => ({ id, image, alt: alt ?? '' }))
+            : s.hero.image ? [{ id: 'default', image: s.hero.image, alt: '' }] : [],
+        }
+      : null,
     trust: trust.map(({ id, icon, text }) => ({ id, icon, text })),
     services: withItems(s.servicesIntro, { items: services.map(({ id, title, slug, description, image }) => ({ id, title, slug, description, image })) }),
     about: s.about ?? null,

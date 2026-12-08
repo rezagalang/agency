@@ -9,6 +9,7 @@ const blocks = z.array(z.object({ heading: z.string().trim().min(1).max(200), bo
 
 export const schemas = {
   service: z.object({ title: text(200), slug, description: text(), image: img, ...base }),
+  heroSlide: z.object({ image: z.string().trim().min(1).max(500), alt: z.string().max(200).nullable().optional(), ...base }),
   trustIndicator: z.object({ icon: text(60), text: text(200), ...base }),
   targetClient: z.object({ title: text(200), description: text(), icon: text(60), ...base }),
   benefit: z.object({ title: text(200), description: text(), ...base }),

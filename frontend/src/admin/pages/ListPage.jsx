@@ -81,12 +81,13 @@ function ModuleList({ path, mod }) {
   const total = list.data?.total ?? 0
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
   const filtered = !!(dq || pub)
+  const atLimit = !!mod.max && !filtered && total >= mod.max
 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl">{mod.title}</h1>
-        <Btn onClick={() => setEditing({ row: null })}><Plus size={16} aria-hidden="true" />Tambah {mod.singular}</Btn>
+        <Btn disabled={atLimit} onClick={() => setEditing({ row: null })}><Plus size={16} aria-hidden="true" />Tambah {mod.singular}</Btn>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -149,6 +150,7 @@ function ModuleList({ path, mod }) {
           </div>
         )}
       </div>
+      {mod.max && <p className="mt-3 text-xs">Maksimal {mod.max} {mod.singular}. Gambar bergantian otomatis sesuai urutan di daftar ini.</p>}
       {mod.reorder && <p className="mt-3 text-xs">Pengurutan hanya tersedia saat tidak ada pencarian atau filter yang aktif. Urutan baru langsung tampil di situs web.</p>}
 
       {editing && (

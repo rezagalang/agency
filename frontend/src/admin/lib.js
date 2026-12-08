@@ -52,7 +52,7 @@ export function buildSchema(fields) {
     let s
     switch (f.type) {
       case 'checkbox': s = z.boolean(); break
-      case 'image': s = z.string().nullable(); break
+      case 'image': s = f.required ? z.string().nullable().refine((v) => !!v, 'Gambar wajib diisi') : z.string().nullable(); break
       case 'stringList': s = z.array(z.string()); break
       case 'linkList': s = z.array(z.object({
         label: z.string().trim().min(1, 'Label wajib diisi'),

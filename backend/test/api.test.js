@@ -262,7 +262,7 @@ for (const [method, path, body] of [
 test('GET /api/admin/dashboard counts every module', async () => {
   const r = await req('GET', '/admin/dashboard', { token: adminToken })
   assert.equal(r.status, 200)
-  for (const key of ['services', 'trust-indicators', 'benefits', 'case-studies', 'partners', 'blog-posts', 'nav-items', 'team-members', 'milestones']) {
+  for (const key of ['services', 'hero-slides', 'trust-indicators', 'benefits', 'case-studies', 'partners', 'blog-posts', 'nav-items', 'team-members', 'milestones']) {
     assert.equal(typeof r.data[key], 'number', `${key} count`)
   }
 })
@@ -357,6 +357,7 @@ test('services CRUD lifecycle: create, read, update, delete', async () => {
 // --------------------------------------------------- remaining modules smoke
 
 const smokeModules = [
+  ['hero-slides', { image: 'https://example.com/qa-hero.jpg', alt: 'QA hero' }],
   ['trust-indicators', { icon: 'star', text: 'QA smoke' }],
   ['target-clients', { title: 'QA client', description: 'desc', icon: 'user' }],
   ['benefits', { title: 'QA benefit', description: 'desc' }],
@@ -387,6 +388,32 @@ for (const [mod, payload] of smokeModules) {
     assert.equal((await req('GET', `/admin/${mod}/${id}`, { token: adminToken })).status, 404)
   })
 }
+
+// ------------------------------------------------------------- hero slides
+
+test('hero-slides: maksimal 5, tampil berurutan di /public/home', async () => {
+  const made = []
+  try {
+    const before = (await req('GET', '/admin/hero-slides?pageSize=100', { token: adminToken })).data.total
+    for (let i = before; i < 5; i++) {
+      const r = await req('POST', '/admin/hero-slides', { token: adminToken, body: { image: `https://example.com/qa-${i}.jpg` } })
+      assert.equal(r.status, 201, JSON.stringify(r.data))
+      made.push(r.data.id)
+    }
+    const sixth = await req('POST', '/admin/hero-slides', { token: adminToken, body: { image: 'https://example.com/qa-6.jpg' } })
+    assert.equal(sixth.status, 400)
+    assert.equal(sixth.data.error.code, 'LIMIT_REACHED')
+
+    const home = await req('GET', '/public/home')
+    assert.equal(home.data.hero.slides.length, 5)
+    assert.ok(home.data.hero.slides.every((x) => x.image && typeof x.alt === 'string'))
+
+    const bad = await req('POST', '/admin/hero-slides', { token: adminToken, body: { image: '' } })
+    assert.equal(bad.status, 400)
+  } finally {
+    for (const id of made) await req('DELETE', `/admin/hero-slides/${id}`, { token: adminToken })
+  }
+})
 
 // ------------------------------------------------------- sections & settings
 

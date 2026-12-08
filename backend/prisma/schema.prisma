@@ -76,6 +76,15 @@ model NavItem {
   sortOrder Int       @default(0)
 }
 
+// Gambar slider hero beranda (maks. 5). Teks hero (judul, deskripsi, tombol) tetap di Section `hero`.
+model HeroSlide {
+  id        String  @id @default(cuid())
+  image     String
+  alt       String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+}
+
 model TrustIndicator {
   id        String  @id @default(cuid())
   icon      String

@@ -49,6 +49,7 @@ async function main() {
   await prisma.setting.upsert({ where: { key: 'seo' }, update: FORCE ? { value: seo } : {}, create: { key: 'seo', value: seo } })
   await prisma.setting.upsert({ where: { key: 'general' }, update: FORCE ? { value: general } : {}, create: { key: 'general', value: general } })
 
+  await seedList('heroSlide', h.hero.image ? [{ image: h.hero.image, alt: null }] : [])
   await seedList('trustIndicator', h.trust)
   await seedList('service', h.services.items.map(({ id, ...r }) => r))
   await seedList('targetClient', h.targetClients.items.map(({ id, ...r }) => r))

@@ -16,6 +16,7 @@ router.use(requireAuth)
 
 // Modul daftar (CRUD + reorder + publish/unpublish lewat field `published`)
 const modules = {
+  'hero-slides': { model: 'heroSlide', schema: schemas.heroSlide, searchField: 'alt', maxItems: 5 },
   'services': { model: 'service', schema: schemas.service, searchField: 'title' },
   'trust-indicators': { model: 'trustIndicator', schema: schemas.trustIndicator, searchField: 'text' },
   'target-clients': { model: 'targetClient', schema: schemas.targetClient, searchField: 'title' },
